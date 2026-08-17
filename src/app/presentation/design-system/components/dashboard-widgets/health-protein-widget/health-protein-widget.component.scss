@@ -1,0 +1,94 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.protein {
+  display: grid;
+  gap: 12px;
+  height: 100%;
+  min-height: 210px;
+  padding: 16px;
+  border: 1px solid
+    color-mix(in srgb, var(--health-color-primary) 35%, var(--health-color-outline-variant));
+  border-radius: var(--health-shape-extra-large);
+  color: var(--health-color-on-surface);
+  background: var(--health-color-surface-container-low);
+}
+header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: center;
+}
+header > div {
+  display: grid;
+  gap: 3px;
+}
+header span {
+  color: var(--health-color-on-surface-variant);
+  font-size: 0.78rem;
+}
+header strong {
+  font-size: 1.65rem;
+}
+.protein__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  color: var(--health-color-on-primary);
+  background: var(--health-color-primary);
+}
+.protein__icon ion-icon {
+  font-size: 1.3rem;
+}
+.protein__track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--health-color-surface-container-highest);
+}
+.protein__track span {
+  display: block;
+  width: 0;
+  max-width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    120deg,
+    var(--health-color-primary) 0 8px,
+    color-mix(in srgb, var(--health-color-primary) 76%, white) 8px 12px
+  );
+}
+.protein__labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--health-color-on-surface-variant);
+  font-size: 0.76rem;
+}
+a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding: 12px;
+  border-radius: var(--health-shape-medium);
+  color: inherit;
+  background: var(--health-color-primary-container);
+  text-decoration: none;
+}
+a > span {
+  display: grid;
+  gap: 2px;
+}
+a small {
+  color: inherit;
+  opacity: 0.72;
+}
+a > ion-icon {
+  flex: none;
+  color: var(--health-color-primary);
+}

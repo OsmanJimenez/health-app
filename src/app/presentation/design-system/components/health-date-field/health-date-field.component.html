@@ -1,0 +1,22 @@
+<label [for]="buttonId">{{ label() }}</label>
+<ion-button
+  [id]="buttonId"
+  fill="outline"
+  class="date-trigger"
+  [class.date-trigger--empty]="!value"
+>
+  {{ displayValue }}
+</ion-button>
+<ion-modal [trigger]="buttonId" cssClass="health-calendar-modal" [keepContentsMounted]="true"
+  ><ng-template
+    ><ion-datetime
+      [id]="datetimeId"
+      presentation="date"
+      [value]="value"
+      [max]="max()"
+      [min]="min()"
+      [showDefaultButtons]="true"
+      doneText="Aceptar"
+      cancelText="Cancelar"
+      (ionChange)="changed($event.detail.value)" /></ng-template
+></ion-modal>

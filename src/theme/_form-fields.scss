@@ -1,0 +1,56 @@
+// _form-fields.scss
+// Shared Ionic outline input styling aligned with M3 tokens.
+
+@mixin health-outline-input() {
+  min-height: 58px;
+  color: var(--health-color-on-surface);
+  --background: transparent;
+  --border-color: var(--health-color-outline);
+  --border-color-focused: var(--health-color-primary);
+  --border-color-invalid: var(--health-color-error);
+  --color: var(--health-color-on-surface);
+  --highlight-color-focused: var(--health-color-primary);
+  --highlight-color-invalid: var(--health-color-error);
+  --label-color: var(--health-color-on-surface-variant);
+  --padding-bottom: 8px;
+  --padding-start: 16px;
+  --padding-top: 8px;
+  --placeholder-color: var(--health-color-on-surface-variant);
+  --placeholder-opacity: 0.72;
+  transition:
+    color var(--health-motion-duration-short) var(--health-motion-easing-standard),
+    opacity var(--health-motion-duration-short) var(--health-motion-easing-standard);
+}
+
+@mixin health-field-item() {
+  width: 100%;
+  overflow: visible;
+  color: var(--health-color-on-surface);
+  --background: transparent;
+  --border-color: transparent;
+  --inner-border-width: 0;
+  --inner-padding-end: 0;
+  --min-height: 0;
+  --padding-end: 0;
+  --padding-start: 0;
+
+  &::part(native) {
+    overflow: visible;
+    padding: 0;
+  }
+
+  ion-input,
+  ion-textarea,
+  ion-select {
+    @include health-outline-input();
+  }
+}
+
+@mixin health-field-invalid() {
+  ion-input.ion-touched.ion-invalid,
+  ion-textarea.ion-touched.ion-invalid,
+  ion-select.ion-touched.ion-invalid {
+    --border-color: var(--health-color-error);
+    --highlight-color-focused: var(--health-color-error);
+  }
+}

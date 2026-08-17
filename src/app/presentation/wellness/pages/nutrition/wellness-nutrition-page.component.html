@@ -1,0 +1,23 @@
+<ion-content [fullscreen]="true"
+  ><app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Nutrición inteligente"
+      title="Alimentación"
+      subtitle="Encuentra productos que te ayuden a acercarte a tus objetivos."
+      backHref="/app/wellness"
+      backLabel="Volver a bienestar"
+    />
+    <app-product-recommendations
+      nutrient="protein"
+      title="Alimentos para tus objetivos"
+      description="Productos con alto aporte nutricional disponibles en tu catálogo."
+      [limit]="8"
+    />
+    <nav class="nutrient-shortcuts" aria-label="Explorar por nutriente">
+      <ion-button fill="outline" routerLink="/app/wellness/recommendations/fiber">Fibra</ion-button
+      ><ion-button fill="outline" routerLink="/app/wellness/recommendations/carbohydrates"
+        >Carbohidratos</ion-button
+      ><ion-button fill="outline" routerLink="/app/wellness/recommendations/fat">Grasas</ion-button>
+    </nav>
+  </app-health-page-scaffold></ion-content
+>

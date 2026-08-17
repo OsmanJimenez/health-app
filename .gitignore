@@ -1,0 +1,84 @@
+# OS
+*~
+*.sw[mnpcod]
+.DS_Store
+Thumbs.db
+$RECYCLE.BIN/
+
+# Logs
+*.log
+log.txt
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Temp
+.tmp
+*.tmp
+*.tmp.*
+
+# Angular / Ionic
+/.sourcemaps
+/.versions
+/.ionic
+/www
+/platforms
+/plugins
+/dist
+/tmp
+/out-tsc
+/bazel-out
+/.cache
+/.nx
+
+# Coverage
+/coverage
+
+# Android (generated native files — keep gradle wrapper)
+/android/.gradle
+/android/app/build
+/android/build
+/android/local.properties
+/android/.idea
+*.apk
+*.aab
+*.apks
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+
+# Node
+/node_modules
+.npm
+.pnpm-store
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+/supabase/.temp/
+/supabase/.branches/
+supabase/.env
+supabase/.env.*
+
+# IDE
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Angular cache
+.angular/cache
+
+# Local tool and OS state
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+*.orig
+*.rej

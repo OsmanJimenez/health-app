@@ -1,0 +1,15 @@
+<ion-item
+  button
+  detail
+  lines="none"
+  class="health-list-card"
+  [attr.aria-label]="accessibleLabel"
+  (click)="selected.emit()"
+>
+  <div slot="start" class="health-list-card__visual">
+    <ng-content select="[healthListVisual]" />
+  </div>
+  <div class="health-list-card__content">
+    <ng-content />
+  </div>
+</ion-item>

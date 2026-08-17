@@ -1,0 +1,25 @@
+<ion-card
+  [class.health-card-elevated]="variant === 'elevated'"
+  [class.health-card-filled]="variant === 'filled'"
+  [class.health-card-interactive]="interactive"
+  [button]="interactive"
+  [attr.role]="interactive ? 'button' : null"
+  [attr.tabindex]="interactive ? 0 : null"
+  (click)="onClick()"
+  (keydown.enter)="onClick()"
+  (keydown.space)="onClick()"
+>
+  @if (header) {
+    <ion-card-header>
+      <ion-card-subtitle>{{ header }}</ion-card-subtitle>
+    </ion-card-header>
+  }
+  <ion-card-content>
+    <p class="health-title-medium">{{ title }}</p>
+    @if (subtitle) {
+      <p class="health-body-medium">{{ subtitle }}</p>
+    }
+    <ng-content />
+  </ion-card-content>
+  <ng-content select="[slot=actions]" />
+</ion-card>

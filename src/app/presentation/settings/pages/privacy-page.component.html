@@ -1,0 +1,45 @@
+<ion-content [fullscreen]="true">
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Datos y privacidad"
+      title="Tu privacidad"
+      subtitle="Cómo tratamos tu información dentro de Health App."
+      backHref="/app/profile"
+      backLabel="Volver al perfil"
+    />
+    <article class="privacy-content">
+      <p class="draft">Resumen de privacidad</p>
+      <section>
+        <h2>Datos almacenados</h2>
+        <p>
+          Guardamos tu cuenta, perfil, preferencias, productos personales, imágenes, diario,
+          snapshots nutricionales, objetivos, favoritos y productos recientes.
+        </p>
+      </section>
+      <section>
+        <h2>Finalidad</h2>
+        <p>
+          Los datos se utilizan exclusivamente para ofrecer seguimiento nutricional, historial y
+          sincronización de tu cuenta. La aplicación no realiza diagnósticos ni sustituye atención
+          profesional.
+        </p>
+      </section>
+      <section>
+        <h2>Tratamiento</h2>
+        <p>
+          Los datos privados se sincronizan con Supabase y están aislados mediante autenticación y
+          Row Level Security. No vendemos tus datos. El dispositivo puede conservar datos locales
+          necesarios para disponibilidad y sincronización.
+        </p>
+      </section>
+      <section>
+        <h2>Tus opciones</h2>
+        <p>
+          Desde Configuración puedes consultar la administración de datos. La exportación contiene
+          información personal y debe guardarse cuidadosamente. La eliminación definitiva de cuenta
+          requerirá confirmación explícita.
+        </p>
+      </section>
+    </article>
+  </app-health-page-scaffold>
+</ion-content>

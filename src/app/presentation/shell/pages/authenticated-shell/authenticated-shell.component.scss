@@ -1,0 +1,281 @@
+:host {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Espacio reservado para la navegación inferior */
+
+ion-router-outlet {
+  top: 0;
+  bottom: 0;
+}
+
+/* Contenedor inferior */
+
+.app-navigation {
+  position: fixed;
+  z-index: 20;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  overflow: visible;
+
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+
+  pointer-events: none;
+}
+
+/* Barra con cinco columnas */
+
+.app-navigation ion-tab-bar {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+
+  width: min(calc(100% - 32px), 720px);
+  max-width: 100%;
+  min-height: 68px;
+  margin: 0 auto;
+
+  padding: 4px 0 calc(4px + env(safe-area-inset-bottom));
+
+  overflow: visible;
+  contain: none;
+
+  border: 0;
+  border-radius: 28px 28px 0 0;
+
+  background: color-mix(
+    in srgb,
+    var(--health-color-surface-container-high) 88%,
+    var(--health-color-primary-container)
+  );
+
+  --background: color-mix(
+    in srgb,
+    var(--health-color-surface-container-high) 88%,
+    var(--health-color-primary-container)
+  );
+  --border: 0;
+
+  box-shadow: 0 -4px 16px color-mix(in srgb, var(--health-color-on-surface) 10%, transparent);
+
+  pointer-events: auto;
+}
+
+/* Elementos de navegación */
+
+.app-navigation .navigation-item {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  max-inline-size: 100%;
+  min-height: 58px;
+
+  opacity: 1;
+
+  --background: transparent;
+  --color: var(--health-color-on-surface-variant);
+  --color-selected: var(--health-color-primary);
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+.app-navigation .navigation-item::part(native) {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  overflow: visible;
+  opacity: 1;
+
+  transition:
+    color var(--health-motion-duration-short) var(--health-motion-easing-standard),
+    transform var(--health-motion-duration-short) var(--health-motion-easing-standard);
+}
+
+.app-navigation .navigation-item:not(.navigation-item--placeholder):active::part(native) {
+  transform: scale(0.92);
+}
+
+/* Iconos laterales */
+
+.app-navigation .navigation-item:not(.navigation-item--main) > .tab-icon {
+  box-sizing: content-box;
+
+  display: block;
+
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+
+  border-radius: var(--health-shape-full);
+
+  color: var(--health-color-on-surface-variant);
+
+  transition:
+    color var(--health-motion-duration-medium) var(--health-motion-easing-standard),
+    background-color var(--health-motion-duration-medium) var(--health-motion-easing-standard),
+    transform var(--health-motion-duration-short) var(--health-motion-easing-standard);
+}
+
+/* Navegación lateral seleccionada */
+
+.app-navigation .navigation-item:not(.navigation-item--main).tab-selected > .tab-icon {
+  color: var(--health-color-primary);
+
+  background: color-mix(in srgb, var(--health-color-primary) 12%, transparent);
+
+  transform: translateY(-2px);
+}
+
+/* Línea indicadora */
+
+.app-navigation .navigation-item:not(.navigation-item--main).tab-selected::after {
+  content: '';
+
+  position: absolute;
+  z-index: 2;
+  bottom: 1px;
+  left: 50%;
+
+  width: 28px;
+  height: 3px;
+
+  border-radius: var(--health-shape-full);
+  background: var(--health-color-primary);
+
+  transform: translateX(-50%);
+}
+
+/*
+ * Opciones futuras:
+ * se ven normalmente, pero no reciben clics ni foco.
+ */
+
+.app-navigation .navigation-item--placeholder {
+  opacity: 1;
+  pointer-events: none;
+  cursor: default;
+}
+
+.app-navigation .navigation-item--placeholder::part(native) {
+  opacity: 1;
+}
+
+.app-navigation .navigation-item--placeholder > .tab-icon {
+  color: var(--health-color-on-surface-variant);
+  opacity: 0.78;
+}
+
+/* Botón central */
+
+.app-navigation .navigation-item--main {
+  z-index: 3;
+}
+
+.app-navigation .navigation-item--main::part(native) {
+  padding: 0;
+}
+
+.main-navigation-button {
+  position: relative;
+  z-index: 3;
+
+  display: grid;
+  place-items: center;
+
+  width: 58px;
+  height: 58px;
+
+  border: 0;
+  border-radius: var(--health-shape-full);
+
+  color: var(--health-color-on-primary);
+  background: var(--health-color-primary);
+
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--health-color-primary) 32%, transparent);
+
+  transform: translateY(-17px);
+
+  transition:
+    transform var(--health-motion-duration-short) var(--health-motion-easing-standard),
+    box-shadow var(--health-motion-duration-medium) var(--health-motion-easing-standard);
+}
+
+.main-navigation-button ion-icon {
+  display: block;
+
+  width: 28px;
+  height: 28px;
+
+  color: var(--health-color-on-primary);
+}
+
+.navigation-item--main:active .main-navigation-button {
+  transform: translateY(-17px) scale(0.94);
+}
+
+.navigation-item--main.tab-selected .main-navigation-button {
+  box-shadow:
+    0 10px 30px color-mix(in srgb, var(--health-color-primary) 52%, transparent),
+    0 0 0 5px color-mix(in srgb, var(--health-color-primary) 14%, transparent);
+}
+
+/* Móvil */
+
+@media (max-width: 719px) {
+  .app-navigation ion-tab-bar {
+    width: 100%;
+    padding-inline: max(4px, env(safe-area-inset-left)) max(4px, env(safe-area-inset-right));
+    border-radius: 28px 28px 0 0;
+  }
+
+  .main-navigation-button {
+    width: 56px;
+    height: 56px;
+
+    transform: translateY(-16px);
+  }
+
+  .navigation-item--main:active .main-navigation-button {
+    transform: translateY(-16px) scale(0.94);
+  }
+
+  .main-navigation-button ion-icon {
+    width: 27px;
+    height: 27px;
+  }
+}
+
+/* Dispositivos estrechos */
+
+@media (max-width: 360px) {
+  .app-navigation .navigation-item:not(.navigation-item--main) > .tab-icon {
+    width: 25px;
+    height: 25px;
+    padding: 4px;
+  }
+
+  .main-navigation-button {
+    width: 54px;
+    height: 54px;
+  }
+}

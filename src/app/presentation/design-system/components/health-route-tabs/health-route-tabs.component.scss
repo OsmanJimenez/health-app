@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  margin-bottom: var(--health-spacing-5, 20px);
+}
+ion-segment {
+  --background: var(--health-color-surface-variant);
+  padding: 4px;
+}
+ion-segment-button {
+  --border-radius: var(--health-shape-full);
+  min-height: 44px;
+}
+ion-segment-button::part(indicator-background) {
+  background: var(--health-color-surface);
+  box-shadow: var(--health-elevation-1);
+}

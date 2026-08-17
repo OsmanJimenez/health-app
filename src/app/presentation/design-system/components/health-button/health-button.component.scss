@@ -1,0 +1,40 @@
+:host {
+  display: inline-flex;
+  min-height: var(--health-touch-target);
+  align-items: center;
+}
+
+:host(.health-button--block) {
+  display: flex;
+  width: 100%;
+}
+
+ion-button {
+  margin: 0;
+  min-height: var(--health-touch-target);
+  --border-radius: 999px;
+  --box-shadow: none;
+  --padding-start: var(--health-spacing-4);
+  --padding-end: var(--health-spacing-4);
+  transition: opacity var(--health-motion-duration-short) var(--health-motion-easing-standard);
+
+  ion-icon {
+    font-size: 1.125rem;
+  }
+
+  ion-spinner {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-inline-end: var(--health-spacing-2);
+  }
+}
+
+.health-btn-block {
+  width: 100%;
+}
+
+.health-btn-tonal {
+  --background: var(--health-color-secondary-container);
+  --color: var(--health-color-on-secondary-container);
+  --background-hover: color-mix(in srgb, var(--health-color-secondary-container) 90%, black);
+}

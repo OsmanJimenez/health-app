@@ -1,0 +1,41 @@
+<article class="reminders">
+  <header>
+    <div>
+      <span>Hábitos del día</span>
+      <h2>Recordatorios</h2>
+    </div>
+    <app-health-share-button [text]="model.shareText" label="Copiar recordatorios" />
+  </header>
+  @if (model.reminders.length) {
+    <div class="reminders__list">
+      @for (reminder of model.reminders; track reminder.id) {
+        <button
+          type="button"
+          [class.active]="reminder.active"
+          [attr.aria-pressed]="reminder.active"
+          [attr.aria-label]="
+            reminder.title + ', ' + reminder.time + ', ' + (reminder.active ? 'activo' : 'pausado')
+          "
+          (click)="reminderToggle.emit(reminder.id)"
+        >
+          <ion-icon
+            [name]="reminder.active ? 'checkmark-circle-outline' : 'ellipse-outline'"
+          /><span
+            ><strong>{{ reminder.title }}</strong
+            ><small>{{ reminder.time }}</small></span
+          ><small>{{ reminder.active ? 'Activo' : 'Pausado' }}</small>
+        </button>
+      }
+    </div>
+  } @else {
+    <div class="reminders__empty">
+      <ion-icon name="alarm-outline" /><span
+        ><strong>Sin recordatorios</strong
+        ><small>Crea hábitos para hidratación, comidas o bienestar.</small></span
+      >
+    </div>
+  }
+  <a [routerLink]="model.route"
+    >Gestionar recordatorios <ion-icon name="chevron-forward-outline"
+  /></a>
+</article>

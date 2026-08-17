@@ -1,0 +1,101 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.mood {
+  display: grid;
+  gap: 14px;
+  height: 100%;
+  min-height: 220px;
+  padding: 16px;
+  border-radius: var(--health-shape-extra-large);
+  color: var(--health-color-on-tertiary-container);
+  background: linear-gradient(
+    145deg,
+    var(--health-color-tertiary-container),
+    color-mix(
+      in srgb,
+      var(--health-color-secondary-container) 72%,
+      var(--health-color-tertiary-container)
+    )
+  );
+}
+.mood header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mood header span,
+.mood header h2 {
+  margin: 0;
+}
+.mood header span {
+  font-size: 0.74rem;
+  opacity: 0.72;
+}
+.mood header h2 {
+  margin-top: 2px;
+  font-size: 1.2rem;
+}
+.mood__picker {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+.mood__picker button {
+  display: grid;
+  place-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 7px 2px;
+  border: 0;
+  border-radius: 99px;
+  color: inherit;
+  background: color-mix(in srgb, var(--health-color-surface) 35%, transparent);
+  font: inherit;
+  cursor: pointer;
+}
+.mood__picker button.selected {
+  outline: 3px solid var(--health-color-tertiary);
+  background: var(--health-color-surface-container);
+}
+.mood__picker button span {
+  font-size: 1.25rem;
+}
+.mood__picker button small {
+  overflow: hidden;
+  width: 100%;
+  font-size: 0.58rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mood__week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+.mood__week span {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+}
+.mood__week i {
+  width: 8px;
+  height: calc(4px + var(--mood) * 4px);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--health-color-on-tertiary-container) 18%, transparent);
+}
+.mood__week .has-value i {
+  background: var(--health-color-tertiary);
+}
+.mood__week small {
+  font-size: 0.62rem;
+}
+.mood > a {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}

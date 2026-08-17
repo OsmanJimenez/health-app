@@ -1,0 +1,30 @@
+<article class="favorites">
+  <header>
+    <span><ion-icon name="heart-outline" />Favoritos</span
+    ><app-health-share-button [text]="model.shareText" label="Copiar favoritos" />
+  </header>
+  @if (model.products.length) {
+    <div class="favorites__mosaic" aria-label="Productos favoritos">
+      @for (product of model.products; track product.id; let first = $first) {
+        <a [class.featured]="first" [routerLink]="product.route"
+          ><app-product-food-icon
+            [iconKey]="product.iconKey ?? undefined"
+            [colorHex]="product.colorHex ?? undefined"
+            [label]="product.name"
+          /><span
+            ><strong>{{ product.name }}</strong
+            ><small>{{ product.caloriesLabel }}</small></span
+          ></a
+        >
+      }
+    </div>
+  } @else {
+    <div class="favorites__empty">
+      <strong>Guarda tus alimentos preferidos</strong
+      ><span>Así podrás encontrarlos y registrarlos más rápido.</span>
+    </div>
+  }
+  <a class="favorites__all" [routerLink]="model.route"
+    >Abrir favoritos <ion-icon name="chevron-forward-outline"
+  /></a>
+</article>

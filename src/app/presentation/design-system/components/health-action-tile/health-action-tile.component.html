@@ -1,0 +1,14 @@
+<a
+  class="health-action-tile"
+  [class.health-action-tile--compact]="layout === 'compact'"
+  [routerLink]="route"
+>
+  <span class="icon-container"><ion-icon [name]="icon" /></span>
+  <span class="copy">
+    <strong>{{ title }}</strong>
+    @if (supportingText) {
+      <small>{{ supportingText }}</small>
+    }
+  </span>
+  <ion-icon class="trailing-icon" name="chevron-forward-outline" aria-hidden="true" />
+</a>

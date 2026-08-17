@@ -1,0 +1,9 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="defaultHref" [attr.aria-label]="backLabel" />
+    </ion-buttons>
+    <ion-title>{{ title }}</ion-title>
+    <ng-content select="[healthHeaderEnd]" />
+  </ion-toolbar>
+</ion-header>

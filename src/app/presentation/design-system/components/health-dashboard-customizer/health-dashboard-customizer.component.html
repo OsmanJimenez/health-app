@@ -1,0 +1,37 @@
+<section class="customizer" aria-labelledby="dashboard-customizer-title">
+  <div class="customizer__heading">
+    <div>
+      <p>Personaliza tu inicio</p>
+      <h2 id="dashboard-customizer-title">Tus bloques</h2>
+    </div>
+  </div>
+  @for (widget of widgets; track widget.id; let index = $index) {
+    <div class="customizer__item">
+      <ion-checkbox
+        [checked]="widget.visible"
+        (ionChange)="visibilityChange.emit({ id: widget.id, visible: $event.detail.checked })"
+      >
+        <strong>{{ widget.label }}</strong
+        ><small>{{ widget.description }}</small>
+      </ion-checkbox>
+      <div class="customizer__moves">
+        <ion-button
+          fill="clear"
+          size="small"
+          [disabled]="index === 0"
+          [attr.aria-label]="'Subir ' + widget.label"
+          (click)="move.emit({ id: widget.id, direction: -1 })"
+          ><ion-icon name="chevron-up-outline" aria-hidden="true"
+        /></ion-button>
+        <ion-button
+          fill="clear"
+          size="small"
+          [disabled]="index === widgets.length - 1"
+          [attr.aria-label]="'Bajar ' + widget.label"
+          (click)="move.emit({ id: widget.id, direction: 1 })"
+          ><ion-icon name="chevron-down-outline" aria-hidden="true"
+        /></ion-button>
+      </div>
+    </div>
+  }
+</section>

@@ -1,0 +1,34 @@
+<article class="weight">
+  <header>
+    <span><ion-icon name="body-outline" />Peso</span
+    ><app-health-share-button [text]="model.shareText" label="Copiar peso" />
+  </header>
+  <div class="weight__value">
+    <strong>{{ model.currentKg === null ? '—' : model.currentKg + ' kg' }}</strong
+    ><span>
+      @if (model.changeKg !== null) {
+        {{ model.changeKg > 0 ? '+' : '' }}{{ model.changeKg }} kg en el periodo
+      } @else {
+        Registra tu peso para crear una tendencia
+      }
+    </span>
+  </div>
+  @if (model.points.length) {
+    <div
+      class="weight__bars"
+      role="img"
+      [attr.aria-label]="
+        model.changeKg === null
+          ? 'Tendencia de peso sin cambios calculados'
+          : 'Cambio de peso de ' + model.changeKg + ' kilogramos'
+      "
+    >
+      @for (point of model.points; track point.date) {
+        <i aria-hidden="true" [style.height.%]="height(point.value)"></i>
+      }
+    </div>
+  }
+  <a [routerLink]="model.route"
+    >Actualizar seguimiento <ion-icon name="chevron-forward-outline"
+  /></a>
+</article>

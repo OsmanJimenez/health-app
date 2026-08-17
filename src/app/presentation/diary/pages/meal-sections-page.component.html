@@ -1,0 +1,67 @@
+<ion-content [fullscreen]="true">
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Tu diario"
+      title="Momentos de comida"
+      subtitle="Personaliza las secciones según tu rutina diaria."
+      backHref="/app/diary"
+      backLabel="Volver al diario"
+    />
+    <section class="editor-card">
+      <div class="section-heading">
+        <p>Personalización</p>
+        <h2>{{ editing() ? 'Editar momento' : 'Agregar otro momento' }}</h2>
+      </div>
+      <app-health-text-field
+        fieldLabel="Nombre del momento"
+        placeholder="Ej. Media mañana"
+        [(ngModel)]="name"
+      />
+      <div class="editor-actions">
+        <app-health-button
+          [loading]="saving()"
+          [label]="editing() ? 'Guardar cambios' : 'Agregar sección'"
+          (clicked)="save()"
+        />
+        @if (editing()) {
+          <app-health-button variant="text" label="Cancelar edición" (clicked)="cancel()" />
+        }
+      </div>
+    </section>
+    <section class="sections-card" aria-labelledby="sections-title">
+      <div class="section-heading">
+        <p>Tu organización</p>
+        <h2 id="sections-title">Secciones personalizadas</h2>
+      </div>
+      <ion-list lines="none">
+        @for (section of sections(); track section.id) {
+          <ion-item class="section-item"
+            ><ion-label
+              ><strong>{{ section.name }}</strong>
+              <p>Sección personalizada</p></ion-label
+            >
+            <div class="item-actions" slot="end">
+              <app-health-button
+                variant="text"
+                label="Editar"
+                (clicked)="edit(section)"
+              /><app-health-button
+                variant="text"
+                label="Quitar"
+                (clicked)="deactivate(section)"
+              /></div
+          ></ion-item>
+        } @empty {
+          <app-health-state
+            variant="empty"
+            stateTitle="Aún no agregaste secciones"
+            description="Las secciones base seguirán disponibles siempre."
+          />
+        }
+      </ion-list>
+    </section>
+    @if (error()) {
+      <p role="alert" class="error">{{ error() }}</p>
+    }
+  </app-health-page-scaffold>
+</ion-content>

@@ -1,0 +1,51 @@
+<ion-content>
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Referencias personales"
+      title="Objetivos nutricionales"
+      subtitle="Valores diarios de referencia para acompañar tu seguimiento."
+      backHref="/app/wellness"
+      backLabel="Volver a bienestar"
+    />
+    @if (store.status() === 'loading') {
+      <app-health-state variant="loading" stateTitle="Cargando objetivos" />
+    } @else if (store.status() === 'notConfigured') {
+      <section class="empty-goals">
+        <h2>Todavía no has configurado objetivos nutricionales.</h2>
+        <p>Cuando los definas, podrás comparar el progreso diario desde el resumen.</p>
+        <ion-button routerLink="/app/wellness/goals/edit">Configurar objetivos</ion-button>
+      </section>
+    } @else if (store.goals(); as goals) {
+      <section class="goals-card">
+        <div class="goals-card__heading">
+          <div>
+            <p class="eyebrow">Vigentes desde {{ goals.effectiveLabel }}</p>
+            <h2>Objetivos actuales</h2>
+          </div>
+          <ion-button routerLink="/app/wellness/goals/edit"
+            ><ion-icon slot="start" name="create-outline" />Editar</ion-button
+          >
+        </div>
+        <div class="values">
+          @for (value of goals.values; track value.code) {
+            <app-health-metric-card
+              [label]="value.label"
+              [value]="value.amount"
+              [support]="value.comparisonLabel"
+              [tone]="$index % 3 === 0 ? 'primary' : $index % 3 === 2 ? 'tertiary' : 'secondary'"
+            />
+          }
+        </div>
+      </section>
+    } @else if (store.error()) {
+      <app-health-state
+        variant="error"
+        stateTitle="No pudimos cargar tus objetivos"
+        [description]="store.error()"
+        hasAction
+        actionLabel="Reintentar"
+        (actionClicked)="store.retry()"
+      />
+    }
+  </app-health-page-scaffold>
+</ion-content>

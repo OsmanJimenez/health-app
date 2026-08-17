@@ -1,0 +1,43 @@
+<main class="auth-page">
+  <section class="auth-card">
+    <div class="auth-brand">
+      <img class="auth-brand__mark" src="assets/branding/icon.png" alt="Health App" />
+      <div>
+        <h1>Qué bueno verte</h1>
+        <p>Continúa con tu bienestar diario.</p>
+      </div>
+    </div>
+    @if (store.error(); as error) {
+      <div class="auth-error" role="alert" tabindex="-1">{{ error.message }}</div>
+    }
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+      <app-health-text-field
+        fieldLabel="Correo"
+        fieldType="email"
+        formControlName="email"
+        [errorMessage]="error('email')"
+        [forceError]="showValidation()"
+      />
+      <app-health-text-field
+        fieldLabel="Contraseña"
+        fieldType="password"
+        revealable
+        formControlName="password"
+        [errorMessage]="error('password')"
+        [forceError]="showValidation()"
+      />
+      @if (showValidation() && form.invalid) {
+        <div class="auth-error" role="alert">Revisa los campos marcados.</div>
+      }
+      <app-health-button
+        type="submit"
+        label="Iniciar sesión"
+        [loading]="store.loadingAction() === 'signIn'"
+      />
+    </form>
+    <nav class="auth-links">
+      <a routerLink="/auth/forgot-password">Olvidé mi contraseña</a
+      ><a routerLink="/auth/register">Crear una cuenta</a>
+    </nav>
+  </section>
+</main>

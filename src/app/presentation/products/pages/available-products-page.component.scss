@@ -1,0 +1,103 @@
+.library-shortcuts {
+  margin-top: var(--health-spacing-6);
+  margin-bottom: var(--health-spacing-8);
+}
+
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--health-spacing-4);
+  margin-top: var(--health-spacing-4);
+}
+.search-panel {
+  display: grid;
+  gap: var(--health-spacing-4);
+  padding: clamp(14px, 4vw, 24px);
+  border-radius: var(--health-shape-extra-large);
+  border: 1px solid var(--health-color-outline-variant);
+  background: var(--health-color-surface-container-low);
+  margin-bottom: var(--health-spacing-6);
+}
+.search-panel__heading h2,
+.search-panel__heading p,
+.search-panel__heading span {
+  margin: 0;
+}
+.search-panel__heading h2 {
+  margin-top: var(--health-spacing-1);
+  font-size: 1.35rem;
+}
+.search-panel__heading span {
+  display: block;
+  margin-top: var(--health-spacing-1);
+  color: var(--health-color-on-surface-variant);
+}
+.search-panel__eyebrow {
+  color: var(--health-color-primary);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--health-spacing-3);
+}
+legend {
+  font-weight: 700;
+  margin-bottom: var(--health-spacing-2);
+}
+.categories {
+  display: flex;
+  gap: var(--health-spacing-2);
+  overflow-x: auto;
+  padding: 2px;
+}
+.categories > * {
+  flex: none;
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--health-spacing-3);
+}
+.results {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--health-spacing-1);
+  margin-bottom: var(--health-spacing-3);
+  color: var(--health-color-on-surface-variant);
+}
+.results p {
+  margin: 0;
+  color: var(--health-color-on-surface);
+  font-weight: 680;
+}
+.page-error {
+  color: var(--health-color-error);
+}
+@media (max-width: 760px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-links {
+    display: flex;
+    margin-inline: calc(var(--health-spacing-2) * -1);
+    padding: 2px var(--health-spacing-2) var(--health-spacing-2);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .quick-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .quick-links app-health-action-tile {
+    flex: 0 0 min(280px, 82vw);
+    scroll-snap-align: start;
+  }
+}

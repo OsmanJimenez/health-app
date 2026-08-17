@@ -1,0 +1,20 @@
+<header class="subpage-header">
+  <ion-button
+    class="subpage-header__back"
+    fill="clear"
+    [routerLink]="backHref"
+    [attr.aria-label]="backLabel"
+  >
+    <ion-icon name="arrow-back-outline" />
+  </ion-button>
+  <div class="subpage-header__copy">
+    @if (eyebrow) {
+      <p>{{ eyebrow }}</p>
+    }
+    <h1>{{ title }}</h1>
+    @if (subtitle) {
+      <span>{{ subtitle }}</span>
+    }
+  </div>
+  <div class="subpage-header__actions"><ng-content select="[healthSubpageAction]" /></div>
+</header>

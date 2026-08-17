@@ -1,0 +1,669 @@
+{
+  "foods": [
+    {
+      "description": "Strawberries, raw",
+      "fdcId": 167762,
+      "nutrients": {
+        "carbohydrates": 7.68,
+        "energyKcal": 32.0,
+        "fat": 0.300,
+        "fiber": 2.00,
+        "protein": 0.670,
+        "sodium": 1.00,
+        "sugar": 4.89
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Watermelon, raw",
+      "fdcId": 167765,
+      "nutrients": {
+        "carbohydrates": 7.55,
+        "energyKcal": 30.0,
+        "fat": 0.150,
+        "fiber": 0.400,
+        "protein": 0.610,
+        "sodium": 1.00,
+        "sugar": 6.20
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Plantains, green, raw",
+      "fdcId": 168215,
+      "nutrients": {
+        "carbohydrates": 36.7,
+        "energyKcal": 152,
+        "fat": 0.070,
+        "fiber": 2.20,
+        "protein": 1.25,
+        "sodium": 2.00,
+        "sugar": 2.29
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Cucumber, with peel, raw",
+      "fdcId": 168409,
+      "nutrients": {
+        "carbohydrates": 3.63,
+        "energyKcal": 15.0,
+        "fat": 0.110,
+        "fiber": 0.500,
+        "protein": 0.650,
+        "sodium": 2.00,
+        "sugar": 1.67
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Spinach, raw",
+      "fdcId": 168462,
+      "nutrients": {
+        "carbohydrates": 3.63,
+        "energyKcal": 23.0,
+        "fat": 0.390,
+        "fiber": 2.20,
+        "protein": 2.86,
+        "sodium": 79.0,
+        "sugar": 0.420
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Quinoa, cooked",
+      "fdcId": 168917,
+      "nutrients": {
+        "carbohydrates": 21.3,
+        "energyKcal": 120,
+        "fat": 1.92,
+        "fiber": 2.80,
+        "protein": 4.40,
+        "sodium": 7.00,
+        "sugar": 0.870
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Oranges, raw, all commercial varieties",
+      "fdcId": 169097,
+      "nutrients": {
+        "carbohydrates": 11.8,
+        "energyKcal": 47.0,
+        "fat": 0.120,
+        "fiber": 2.40,
+        "protein": 0.940,
+        "sodium": 0.000,
+        "sugar": 9.35
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Tangerines, (mandarin oranges), raw",
+      "fdcId": 169105,
+      "nutrients": {
+        "carbohydrates": 13.3,
+        "energyKcal": 53.0,
+        "fat": 0.310,
+        "fiber": 1.80,
+        "protein": 0.810,
+        "sodium": 2.00,
+        "sugar": 10.6
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Pears, raw",
+      "fdcId": 169118,
+      "nutrients": {
+        "carbohydrates": 15.2,
+        "energyKcal": 57.0,
+        "fat": 0.140,
+        "fiber": 3.10,
+        "protein": 0.360,
+        "sodium": 1.00,
+        "sugar": 9.75
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Pineapple, raw, all varieties",
+      "fdcId": 169124,
+      "nutrients": {
+        "carbohydrates": 13.1,
+        "energyKcal": 50.0,
+        "fat": 0.120,
+        "fiber": 1.40,
+        "protein": 0.540,
+        "sodium": 1.00,
+        "sugar": 9.85
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Plantains, yellow, raw",
+      "fdcId": 169130,
+      "nutrients": {
+        "carbohydrates": 31.9,
+        "energyKcal": 122,
+        "fat": 0.350,
+        "fiber": 1.70,
+        "protein": 1.30,
+        "sodium": 4.00,
+        "sugar": 17.5
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Beets, raw",
+      "fdcId": 169145,
+      "nutrients": {
+        "carbohydrates": 9.56,
+        "energyKcal": 43.0,
+        "fat": 0.170,
+        "fiber": 2.80,
+        "protein": 1.61,
+        "sodium": 78.0,
+        "sugar": 6.76
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Garlic, raw",
+      "fdcId": 169230,
+      "nutrients": {
+        "carbohydrates": 33.1,
+        "energyKcal": 149,
+        "fat": 0.500,
+        "fiber": 2.10,
+        "protein": 6.36,
+        "sodium": 17.0,
+        "sugar": 1.00
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Lettuce, green leaf, raw",
+      "fdcId": 169249,
+      "nutrients": {
+        "carbohydrates": 2.87,
+        "energyKcal": 15.0,
+        "fat": 0.150,
+        "fiber": 1.30,
+        "protein": 1.36,
+        "sodium": 28.0,
+        "sugar": 0.780
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Mushrooms, white, raw",
+      "fdcId": 169251,
+      "nutrients": {
+        "carbohydrates": 3.26,
+        "energyKcal": 22.0,
+        "fat": 0.340,
+        "fiber": 1.00,
+        "protein": 3.09,
+        "sodium": 5.00,
+        "sugar": 1.98
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+      "fdcId": 169704,
+      "nutrients": {
+        "carbohydrates": 25.6,
+        "energyKcal": 123,
+        "fat": 0.970,
+        "fiber": 1.60,
+        "protein": 2.74,
+        "sodium": 4.00,
+        "sugar": 0.240
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Mangos, raw",
+      "fdcId": 169910,
+      "nutrients": {
+        "carbohydrates": 15.0,
+        "energyKcal": 60.0,
+        "fat": 0.380,
+        "fiber": 1.60,
+        "protein": 0.820,
+        "sodium": 1.00,
+        "sugar": 13.7
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Papayas, raw",
+      "fdcId": 169926,
+      "nutrients": {
+        "carbohydrates": 10.8,
+        "energyKcal": 43.0,
+        "fat": 0.260,
+        "fiber": 1.70,
+        "protein": 0.470,
+        "sodium": 8.00,
+        "sugar": 7.82
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Peaches, yellow, raw",
+      "fdcId": 169928,
+      "nutrients": {
+        "carbohydrates": 9.54,
+        "energyKcal": 39.0,
+        "fat": 0.250,
+        "fiber": 1.50,
+        "protein": 0.910,
+        "sodium": 0.000,
+        "sugar": 8.39
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Cabbage, raw",
+      "fdcId": 169975,
+      "nutrients": {
+        "carbohydrates": 5.80,
+        "energyKcal": 25.0,
+        "fat": 0.100,
+        "fiber": 2.50,
+        "protein": 1.28,
+        "sodium": 18.0,
+        "sugar": 3.20
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Cassava, raw",
+      "fdcId": 169985,
+      "nutrients": {
+        "carbohydrates": 38.1,
+        "energyKcal": 160,
+        "fat": 0.280,
+        "fiber": 1.80,
+        "protein": 1.36,
+        "sodium": 14.0,
+        "sugar": 1.70
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Cauliflower, raw",
+      "fdcId": 169986,
+      "nutrients": {
+        "carbohydrates": 4.97,
+        "energyKcal": 25.0,
+        "fat": 0.280,
+        "fiber": 2.00,
+        "protein": 1.92,
+        "sodium": 30.0,
+        "sugar": 1.91
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Celery, raw",
+      "fdcId": 169988,
+      "nutrients": {
+        "carbohydrates": 2.97,
+        "energyKcal": 14.0,
+        "fat": 0.170,
+        "fiber": 1.60,
+        "protein": 0.690,
+        "sodium": 80.0,
+        "sugar": 1.34
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Corn, sweet, yellow, raw",
+      "fdcId": 169998,
+      "nutrients": {
+        "carbohydrates": 18.7,
+        "energyKcal": 86.0,
+        "fat": 1.35,
+        "fiber": 2.00,
+        "protein": 3.27,
+        "sodium": 15.0,
+        "sugar": 6.26
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Onions, raw",
+      "fdcId": 170000,
+      "nutrients": {
+        "carbohydrates": 9.34,
+        "energyKcal": 40.0,
+        "fat": 0.100,
+        "fiber": 1.70,
+        "protein": 1.10,
+        "sodium": 4.00,
+        "sugar": 4.24
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Potatoes, flesh and skin, raw",
+      "fdcId": 170026,
+      "nutrients": {
+        "carbohydrates": 17.5,
+        "energyKcal": 77.0,
+        "fat": 0.090,
+        "fiber": 2.10,
+        "protein": 2.05,
+        "sodium": 6.00,
+        "sugar": 0.820
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Peppers, sweet, red, raw",
+      "fdcId": 170108,
+      "nutrients": {
+        "carbohydrates": 6.03,
+        "energyKcal": 26.0,
+        "fat": 0.300,
+        "fiber": 2.10,
+        "protein": 0.990,
+        "sodium": 4.00,
+        "sugar": 4.20
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Broccoli, raw",
+      "fdcId": 170379,
+      "nutrients": {
+        "carbohydrates": 6.64,
+        "energyKcal": 34.0,
+        "fat": 0.370,
+        "fiber": 2.60,
+        "protein": 2.82,
+        "sodium": 33.0,
+        "sugar": 1.70
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Carrots, raw",
+      "fdcId": 170393,
+      "nutrients": {
+        "carbohydrates": 9.58,
+        "energyKcal": 41.0,
+        "fat": 0.240,
+        "fiber": 2.80,
+        "protein": 0.930,
+        "sodium": 69.0,
+        "sugar": 4.74
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Tomatoes, red, ripe, raw, year round average",
+      "fdcId": 170457,
+      "nutrients": {
+        "carbohydrates": 3.89,
+        "energyKcal": 18.0,
+        "fat": 0.200,
+        "fiber": 1.20,
+        "protein": 0.880,
+        "sodium": 5.00,
+        "sugar": 2.63
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Cheese, mozzarella, whole milk",
+      "fdcId": 170845,
+      "nutrients": {
+        "carbohydrates": 2.40,
+        "energyKcal": 299,
+        "fat": 22.1,
+        "fiber": 0.000,
+        "protein": 22.2,
+        "sodium": 486,
+        "sugar": 0.000
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "fdcId": 171265,
+      "nutrients": {
+        "carbohydrates": 4.80,
+        "energyKcal": 61.0,
+        "fat": 3.25,
+        "fiber": 0.000,
+        "protein": 3.15,
+        "sodium": 43.0,
+        "sugar": 5.05
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Yogurt, plain, whole milk",
+      "fdcId": 171284,
+      "nutrients": {
+        "carbohydrates": 4.66,
+        "energyKcal": 61.0,
+        "fat": 3.25,
+        "fiber": 0.000,
+        "protein": 3.47,
+        "sodium": 46.0,
+        "sugar": 4.66
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Egg, whole, raw, fresh",
+      "fdcId": 171287,
+      "nutrients": {
+        "carbohydrates": 0.720,
+        "energyKcal": 143,
+        "fat": 9.51,
+        "fiber": 0.000,
+        "protein": 12.6,
+        "sodium": 142,
+        "sugar": 0.370
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Avocados, raw, all commercial varieties",
+      "fdcId": 171705,
+      "nutrients": {
+        "carbohydrates": 8.53,
+        "energyKcal": 160,
+        "fat": 14.7,
+        "fiber": 6.70,
+        "protein": 2.00,
+        "sodium": 7.00,
+        "sugar": 0.660
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Chicken, broilers or fryers, thigh, meat only, cooked, roasted",
+      "fdcId": 172388,
+      "nutrients": {
+        "carbohydrates": 0.000,
+        "energyKcal": 179,
+        "fat": 8.15,
+        "fiber": 0.000,
+        "protein": 24.8,
+        "sodium": 106,
+        "sugar": 0.000
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Lentils, mature seeds, cooked, boiled, without salt",
+      "fdcId": 172421,
+      "nutrients": {
+        "carbohydrates": 20.1,
+        "energyKcal": 116,
+        "fat": 0.380,
+        "fiber": 7.90,
+        "protein": 9.02,
+        "sodium": 2.00,
+        "sugar": 1.80
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Guavas, common, raw",
+      "fdcId": 173044,
+      "nutrients": {
+        "carbohydrates": 14.3,
+        "energyKcal": 68.0,
+        "fat": 0.950,
+        "fiber": 5.40,
+        "protein": 2.55,
+        "sodium": 2.00,
+        "sugar": 8.92
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",
+      "fdcId": 173414,
+      "nutrients": {
+        "carbohydrates": 3.37,
+        "energyKcal": 403,
+        "fat": 33.3,
+        "fiber": 0.000,
+        "protein": 22.9,
+        "sodium": 653,
+        "sugar": 0.480
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)",
+      "fdcId": 173709,
+      "nutrients": {
+        "carbohydrates": 0.000,
+        "energyKcal": 86.0,
+        "fat": 0.960,
+        "fiber": 0.000,
+        "protein": 19.4,
+        "sodium": 247,
+        "sugar": 0.000
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Beans, black, mature seeds, cooked, boiled, without salt",
+      "fdcId": 173735,
+      "nutrients": {
+        "carbohydrates": 23.7,
+        "energyKcal": 132,
+        "fat": 0.540,
+        "fiber": 8.70,
+        "protein": 8.86,
+        "sodium": 1.00,
+        "sugar": 0.320
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "fdcId": 173757,
+      "nutrients": {
+        "carbohydrates": 27.4,
+        "energyKcal": 164,
+        "fat": 2.59,
+        "fiber": 7.60,
+        "protein": 8.86,
+        "sodium": 7.00,
+        "sugar": 4.80
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Beef, ground, 90% lean meat / 10% fat, raw",
+      "fdcId": 174030,
+      "nutrients": {
+        "carbohydrates": 0.000,
+        "energyKcal": 176,
+        "fat": 10.0,
+        "fiber": 0.000,
+        "protein": 20.0,
+        "sodium": 66.0,
+        "sugar": 0.000
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Grapefruit, raw, pink and red, all areas",
+      "fdcId": 174673,
+      "nutrients": {
+        "carbohydrates": 10.7,
+        "energyKcal": 42.0,
+        "fat": 0.140,
+        "fiber": 1.60,
+        "protein": 0.770,
+        "sodium": 0.000,
+        "sugar": 6.89
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Fish, salmon, Atlantic, farmed, raw",
+      "fdcId": 175167,
+      "nutrients": {
+        "carbohydrates": 0.000,
+        "energyKcal": 208,
+        "fat": 13.4,
+        "fiber": 0.000,
+        "protein": 20.4,
+        "sodium": 59.0,
+        "sugar": 0.000
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Fish, tilapia, raw",
+      "fdcId": 175176,
+      "nutrients": {
+        "carbohydrates": 0.000,
+        "energyKcal": 96.0,
+        "fat": 1.70,
+        "fiber": 0.000,
+        "protein": 20.1,
+        "sodium": 52.0,
+        "sugar": 0.000
+      },
+      "publicationDate": "4/1/2019"
+    },
+    {
+      "description": "Beans, kidney, red, mature seeds, cooked, boiled, without salt",
+      "fdcId": 175194,
+      "nutrients": {
+        "carbohydrates": 22.8,
+        "energyKcal": 127,
+        "fat": 0.500,
+        "fiber": 7.40,
+        "protein": 8.67,
+        "sodium": 2.00,
+        "sugar": 0.320
+      },
+      "publicationDate": "4/1/2019"
+    }
+  ],
+  "source": {
+    "downloadUrl": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+    "license": "CC0 1.0 Universal",
+    "name": "USDA FoodData Central",
+    "release": "SR Legacy 2018",
+    "url": "https://fdc.nal.usda.gov/"
+  }
+}

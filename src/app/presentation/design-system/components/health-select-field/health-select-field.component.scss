@@ -1,0 +1,9 @@
+@use '../../../../../theme/form-fields' as fields;
+:host {
+  display: block;
+  min-width: 0;
+}
+ion-select {
+  @include fields.health-outline-input();
+  width: 100%;
+}

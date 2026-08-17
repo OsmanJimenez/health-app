@@ -1,0 +1,112 @@
+[
+  {
+    "externalId": "fdc:172892",
+    "name": "Sopa de papa con pollo y verduras",
+    "description": "Sopa de papa con pollo, verduras y queso, lista para servir. Fuente USDA FoodData Central, FDC 172892.",
+    "verificationStatus": "verified",
+    "nutrients": { "energyKcal": 65, "protein": 1.16, "carbohydrates": 5.2, "fat": 4.46, "fiber": 0.3, "sugar": 0.64, "sodium": 416 },
+    "serving": { "label": "1 taza", "value": 245 },
+    "iconKey": "soup",
+    "colorHex": "#C68A3A"
+  },
+  {
+    "externalId": "fdc:172900",
+    "name": "Sopa de verduras",
+    "description": "Sopa de verduras de huerta, lista para servir. Fuente USDA FoodData Central, FDC 172900.",
+    "verificationStatus": "verified",
+    "nutrients": { "energyKcal": 51, "protein": 2.13, "carbohydrates": 10, "fat": 0.21, "fiber": 1.9, "sugar": 2.13, "sodium": 195 },
+    "serving": { "label": "1 taza", "value": 245 },
+    "iconKey": "soup",
+    "colorHex": "#558B2F"
+  },
+  {
+    "externalId": "fdc:174545",
+    "name": "Sopa de pasta con pollo",
+    "description": "Sopa de pollo con fideos, lista para servir. Fuente USDA FoodData Central, FDC 174545.",
+    "verificationStatus": "verified",
+    "nutrients": { "energyKcal": 41, "protein": 3.69, "carbohydrates": 5.2, "fat": 0.63, "fiber": 0.8, "sugar": 0.57, "sodium": 195 },
+    "serving": { "label": "1 taza", "value": 245 },
+    "iconKey": "soup",
+    "colorHex": "#E0A84B"
+  },
+  {
+    "externalId": "fdc:2708380",
+    "name": "Sopa espesa de avena",
+    "description": "Preparación cocida de avena usada como referencia para sopa espesa de avena. Fuente USDA FoodData Central FNDDS, FDC 2708380.",
+    "verificationStatus": "unverified",
+    "nutrients": { "energyKcal": 76, "protein": 2.18, "carbohydrates": 11.2, "fat": 2.63, "fiber": 1.7, "sugar": 0.17, "sodium": 81 },
+    "serving": { "label": "1 taza", "value": 234 },
+    "iconKey": "soup",
+    "colorHex": "#A1887F"
+  },
+  {
+    "externalId": "fdc:174073",
+    "name": "Sopa de cebada con carne",
+    "description": "Sopa de cebada con carne, lista para servir. Fuente USDA FoodData Central, FDC 174073.",
+    "verificationStatus": "verified",
+    "nutrients": { "energyKcal": 52, "protein": 2.81, "carbohydrates": 7.94, "fat": 0.96, "fiber": 0.9, "sugar": 1.22, "sodium": 297 },
+    "serving": { "label": "1 taza", "value": 245 },
+    "iconKey": "soup",
+    "colorHex": "#8D6E63"
+  },
+  {
+    "externalId": "fdc:174942",
+    "name": "Gansito, pastelito de chocolate con relleno",
+    "description": "Pastelito relleno y cubierto de chocolate; perfil de referencia para productos tipo Gansito. Fuente USDA FoodData Central, FDC 174942; puede variar según la etiqueta comercial.",
+    "verificationStatus": "unverified",
+    "nutrients": { "energyKcal": 399, "protein": 3.63, "carbohydrates": 60.31, "fat": 15.93, "fiber": 3.2, "sugar": 37.76, "sodium": 332 },
+    "serving": { "label": "1 unidad", "value": 50 },
+    "iconKey": "candy",
+    "colorHex": "#D32F2F"
+  },
+  {
+    "externalId": "label:ramo:chocoramo-65g:2024",
+    "name": "Chocoramo 65 g",
+    "description": "Bizcocho Ramo con cobertura sabor a chocolate. Valores convertidos a 100 g desde la etiqueta de una unidad de 65 g; la formulación comercial puede cambiar.",
+    "verificationStatus": "unverified",
+    "nutrients": { "energyKcal": 446.15, "protein": 6.15, "carbohydrates": 52.31, "fat": 23.08, "fiber": 3.08, "sugar": 32.31, "sodium": 123.08 },
+    "serving": { "label": "1 unidad", "value": 65 },
+    "iconKey": "candy",
+    "colorHex": "#F57C00"
+  },
+  {
+    "externalId": "fdc:2012832",
+    "name": "Salchichón tipo latino",
+    "description": "Salchichón cocido tipo salami. Fuente USDA FoodData Central, producto Goya, FDC 2012832.",
+    "verificationStatus": "verified",
+    "nutrients": { "energyKcal": 393, "protein": 21.43, "carbohydrates": 3.57, "fat": 32.14, "fiber": 0, "sugar": 0, "sodium": 1536 },
+    "serving": { "label": "1 tajada", "value": 28 },
+    "iconKey": "ham",
+    "colorHex": "#9B2C2C"
+  },
+  {
+    "externalId": "recipe:co:changua-sin-pan:v1",
+    "name": "Changua colombiana",
+    "description": "Changua de leche, agua, huevo y cebolla, sin pan. Perfil calculado por 100 g a partir de ingredientes con composición USDA; puede variar según la receta y la cantidad de sal.",
+    "verificationStatus": "unverified",
+    "nutrients": { "energyKcal": 48.7, "protein": 3.3, "carbohydrates": 2.4, "fat": 2.81, "fiber": 0.07, "sugar": 2.24, "sodium": 196.5 },
+    "serving": { "label": "1 plato", "value": 300 },
+    "iconKey": "soup",
+    "colorHex": "#F5E6C8"
+  },
+  {
+    "externalId": "recipe:co:caldo-papa:v1",
+    "name": "Caldo con papa",
+    "description": "Caldo colombiano sencillo de papa y cebolla. Perfil calculado por 100 g a partir de ingredientes con composición USDA; puede variar según la receta y la cantidad de sal.",
+    "verificationStatus": "unverified",
+    "nutrients": { "energyKcal": 22.54, "protein": 0.6, "carbohydrates": 5.13, "fat": 0.03, "fiber": 0.64, "sugar": 0.37, "sodium": 136.8 },
+    "serving": { "label": "1 plato", "value": 300 },
+    "iconKey": "soup",
+    "colorHex": "#D8B26E"
+  },
+  {
+    "externalId": "recipe:co:caldo-papa-huevo:v1",
+    "name": "Caldo con papa y huevo",
+    "description": "Caldo colombiano de papa, cebolla y huevo. Perfil calculado por 100 g a partir de ingredientes con composición USDA; puede variar según la receta y la cantidad de sal.",
+    "verificationStatus": "unverified",
+    "nutrients": { "energyKcal": 37.1, "protein": 2.02, "carbohydrates": 4.6, "fat": 1.17, "fiber": 0.56, "sugar": 0.37, "sodium": 137.5 },
+    "serving": { "label": "1 plato", "value": 320 },
+    "iconKey": "soup",
+    "colorHex": "#E5A93D"
+  }
+]

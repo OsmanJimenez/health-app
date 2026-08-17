@@ -1,0 +1,115 @@
+<ion-content [fullscreen]="true">
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      [eyebrow]="
+        product()
+          ? product()?.source === 'global'
+            ? 'Producto global'
+            : 'Producto personal'
+          : 'Tu diario'
+      "
+      [title]="product()?.name || 'Agregar alimento'"
+      [subtitle]="
+        product()
+          ? 'Configura la cantidad y el momento del registro.'
+          : 'Selecciona cómo quieres registrar este alimento.'
+      "
+      [backHref]="picker"
+      backLabel="Volver a seleccionar producto"
+    >
+      @if (product()) {
+        <ion-button healthSubpageAction fill="clear" [routerLink]="picker">
+          Cambiar producto
+        </ion-button>
+      }
+    </app-health-subpage-header>
+    @if (loading()) {
+      <app-health-state variant="loading" stateTitle="Cargando producto" />
+    } @else if (product(); as item) {
+      <form class="entry-form" [formGroup]="form" (ngSubmit)="save()">
+        <p class="entry-form__reference">
+          Referencia: {{ item.nutritionProfile.referenceQuantity.value }}
+          {{ unit(item.nutritionProfile.referenceQuantity.unit) }}
+        </p>
+        <app-health-date-field label="Fecha" formControlName="date" [max]="today" />
+        <app-health-select-field fieldLabel="Comida" formControlName="meal">
+          <ion-select-option value="breakfast">Desayuno</ion-select-option>
+          <ion-select-option value="lunch">Almuerzo</ion-select-option>
+          <ion-select-option value="dinner">Cena</ion-select-option>
+          <ion-select-option value="snack">Snacks</ion-select-option>
+          @for (section of sections(); track section.id) {
+            <ion-select-option [value]="section.mealType">{{ section.name }}</ion-select-option>
+          }
+        </app-health-select-field>
+        <fieldset class="entry-form__card">
+          <legend>Modalidad</legend>
+          <ion-radio-group formControlName="mode"
+            ><ion-radio value="referenceAmount">Cantidad</ion-radio>
+            @if (compatibleServings().length) {
+              <ion-radio value="servingCount">Porción</ion-radio>
+            }
+          </ion-radio-group>
+        </fieldset>
+        @if (form.controls.mode.value === 'servingCount') {
+          <app-health-select-field fieldLabel="Porción" formControlName="servingId">
+            @for (serving of compatibleServings(); track serving.key) {
+              <ion-select-option [value]="serving.key">
+                {{ serving.label }} = {{ serving.equivalentQuantity.value }}
+                {{ unit(serving.equivalentQuantity.unit) }}
+              </ion-select-option>
+            }
+          </app-health-select-field>
+        }
+        <app-health-text-field
+          [fieldLabel]="
+            form.controls.mode.value === 'servingCount'
+              ? 'Cantidad de porciones'
+              : 'Cantidad consumida'
+          "
+          fieldType="number"
+          [min]="0.0001"
+          [max]="100000"
+          [step]="0.01"
+          formControlName="quantity"
+          [errorMessage]="quantityError()"
+          [forceError]="showValidation()"
+        />
+        @if (preview(); as nutrients) {
+          <section class="preview entry-form__card">
+            <h2>Para esta cantidad</h2>
+            @for (nutrient of nutrients; track nutrient.code) {
+              <div>
+                <span>{{ nutrientLabel(nutrient.code) }}</span
+                ><strong
+                  >{{ format(nutrient.value) }}
+                  {{ nutrient.unit === 'kilocalorie' ? 'kcal' : unit(nutrient.unit) }}</strong
+                >
+              </div>
+            }
+          </section>
+        }
+        @if (error()) {
+          <p class="error">{{ error() }}</p>
+        }
+        @if (showValidation() && form.invalid) {
+          <p class="error" role="alert">
+            Revisa la fecha, la comida, la porción y la cantidad indicadas.
+          </p>
+        }
+        <app-health-button
+          block
+          label="Agregar al diario"
+          [loading]="saving()"
+          (clicked)="save()"
+        />
+      </form>
+    } @else {
+      <section class="load-error entry-form__card">
+        <h1>No pudimos abrir el producto</h1>
+        <p>{{ loadError() }}</p>
+        <ion-button (click)="retryLoad()">Reintentar</ion-button
+        ><ion-button fill="clear" [routerLink]="picker">Elegir otro producto</ion-button>
+      </section>
+    }
+  </app-health-page-scaffold>
+</ion-content>

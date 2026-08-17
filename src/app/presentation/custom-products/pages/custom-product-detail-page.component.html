@@ -1,0 +1,129 @@
+<ion-content [fullscreen]="true">
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Producto personal"
+      [title]="store.product()?.name || 'Detalle del producto'"
+      [subtitle]="store.product()?.brandName || store.product()?.categoryName || null"
+      backHref="/app/products/mine"
+      backLabel="Volver a mis productos"
+    />
+    @if (store.status() === 'loading') {
+      <app-health-state variant="loading" stateTitle="Cargando producto" />
+    } @else if (store.status() === 'notFound') {
+      <app-health-state variant="empty" stateTitle="Este producto no está disponible" />
+    } @else if (store.product(); as product) {
+      <section class="product-heading">
+        <div class="visual">
+          @if (product.imageUrl && !imageFailed) {
+            <img
+              [src]="product.imageUrl"
+              [alt]="'Fotografía de ' + product.name"
+              (error)="imageFailed = true"
+            />
+          } @else {
+            <app-product-food-icon
+              [iconKey]="product.iconKey"
+              [colorHex]="product.colorHex"
+              [label]="'Icono de ' + product.name"
+            />
+          }
+        </div>
+        <div class="heading-copy">
+          <p class="category">{{ product.categoryName }}</p>
+          <div class="product-actions">
+            <app-health-button
+              leadingIcon="create-outline"
+              label="Editar producto"
+              (clicked)="edit(product.id)"
+            />
+            <app-health-button
+              variant="outlined"
+              leadingIcon="add-outline"
+              label="Agregar al diario"
+              (clicked)="addToDiary(product.id)"
+            />
+            <app-health-button
+              variant="text"
+              leadingIcon="heart-outline"
+              [label]="favorite() ? 'Quitar de favoritos' : 'Agregar a favoritos'"
+              (clicked)="toggleFavorite(product.id)"
+            />
+          </div>
+        </div>
+      </section>
+      @if (product.description) {
+        <section class="surface">
+          <h2>Descripción</h2>
+          <p>{{ product.description }}</p>
+        </section>
+      }
+      <section class="surface">
+        <div class="section-title">
+          <div>
+            <h2>Información nutricional</h2>
+            <p>{{ product.referenceLabel }}</p>
+          </div>
+          <ion-icon name="analytics-outline" />
+        </div>
+        <dl>
+          @for (nutrient of product.nutrients; track nutrient.label) {
+            <div>
+              <dt>{{ nutrient.label }}</dt>
+              <dd>{{ nutrient.value }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+      @if (product.servings.length) {
+        <section class="surface">
+          <h2>Porciones</h2>
+          <ul>
+            @for (serving of product.servings; track serving.label) {
+              <li>
+                <span>{{ serving.label }}</span
+                ><span
+                  >{{ serving.equivalent }}
+                  @if (serving.isDefault) {
+                    <strong>· Predeterminada</strong>
+                  }
+                </span>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+      <section class="metadata">
+        @if (product.barcode) {
+          <p>
+            <span>Código de barras</span><strong>{{ product.barcode }}</strong>
+          </p>
+        }
+        <p>
+          <span>Actualizado</span><strong>{{ product.updatedAtLabel }}</strong>
+        </p>
+      </section>
+      <app-product-recommendations
+        [productId]="product.id"
+        productSource="custom"
+        title="Alternativas similares"
+        description="Compara con productos globales y personales que pueden sustituir esta opción."
+      />
+      @if (store.error()) {
+        <p role="alert" class="error">{{ store.error()?.message }}</p>
+      }
+      <div class="danger-zone">
+        <div>
+          <strong>Eliminar producto</strong>
+          <p>Se conservarán las referencias de tus registros anteriores.</p>
+        </div>
+        <app-health-button
+          variant="outlined"
+          leadingIcon="trash-outline"
+          label="Eliminar"
+          [loading]="store.status() === 'deactivating'"
+          (clicked)="remove()"
+        />
+      </div>
+    }
+  </app-health-page-scaffold>
+</ion-content>

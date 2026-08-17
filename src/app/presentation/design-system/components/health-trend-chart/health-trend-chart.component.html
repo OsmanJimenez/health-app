@@ -1,0 +1,34 @@
+<div class="chart" tabindex="0" [attr.aria-label]="'Tendencia de ' + label()">
+  <svg [attr.viewBox]="'0 0 ' + width() + ' 210'" role="img">
+    <title>Evolución de {{ label() }}</title>
+    <line class="axis" x1="30" y1="166" [attr.x2]="width() - 16" y2="166" />
+    @if (geometry().targetY !== null) {
+      <line
+        class="target"
+        x1="30"
+        [attr.x2]="width() - 16"
+        [attr.y1]="geometry().targetY"
+        [attr.y2]="geometry().targetY"
+      >
+        <title>Objetivo promedio: {{ geometry().target }} {{ unit() }}</title>
+      </line>
+    }
+    @for (bar of bars(); track bar.accessibleLabel) {
+      <rect
+        [attr.x]="bar.x"
+        [attr.y]="bar.y"
+        [attr.width]="geometry().barWidth"
+        [attr.height]="bar.height"
+        [class.empty]="bar.value === undefined"
+      >
+        <title>{{ bar.accessibleLabel }}</title>
+      </rect>
+      @if (bar.showLabel) {
+        <text [attr.x]="bar.centerX" y="190">{{ bar.label }}</text>
+      }
+    }
+  </svg>
+</div>
+<div class="legend">
+  <span><i></i>Registrado</span><span><i class="goal"></i>Objetivo</span>
+</div>

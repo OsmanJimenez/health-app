@@ -1,0 +1,14 @@
+<article class="tip">
+  <div class="tip__sparkles">
+    <ion-icon name="sparkles-outline" /><ion-icon name="leaf-outline" />
+  </div>
+  <div class="tip__copy">
+    <span>{{ model.eyebrow }}</span>
+    <h2>{{ model.title }}</h2>
+    <p>{{ model.description }}</p>
+    <a [routerLink]="model.route"
+      >{{ model.actionLabel }} <ion-icon name="chevron-forward-outline"
+    /></a>
+  </div>
+  <app-health-share-button [text]="model.shareText" label="Copiar consejo" />
+</article>

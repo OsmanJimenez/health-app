@@ -1,0 +1,149 @@
+<ion-content>
+  @if (editing) {
+    <app-health-page-scaffold>
+      <app-health-subpage-header
+        eyebrow="Tu espacio"
+        title="Editar perfil"
+        subtitle="Actualiza tus datos personales y las preferencias de seguimiento."
+        backHref="/app/profile"
+        backLabel="Volver al perfil"
+      />
+      <section class="auth-card profile-edit-content">
+        <ng-container [ngTemplateOutlet]="profileForm" />
+      </section>
+    </app-health-page-scaffold>
+  } @else {
+    <main class="auth-page profile-page">
+      <section class="auth-card">
+        <ng-container [ngTemplateOutlet]="profileForm" />
+      </section>
+    </main>
+  }
+
+  <ng-template #profileForm>
+    <div class="step-indicator" [style.--step-progress]="step() * 33.333 + '%'">
+      <span></span
+      >{{
+        editing ? (step() === 2 ? 'Datos personales' : 'Preferencias') : 'Paso ' + step() + ' de 3'
+      }}
+    </div>
+    @if (store.error()) {
+      <div class="auth-error" role="alert">{{ store.error() }}</div>
+    }
+    @if (showValidation() && form.invalid) {
+      <div class="auth-error" role="alert">Revisa los campos marcados antes de continuar.</div>
+    }
+    @if (step() === 1) {
+      <h1>Bienvenido a Health App</h1>
+      <p>
+        Personalizaremos tu seguimiento. Esto no sustituye consejo médico y los datos opcionales
+        pueden omitirse o editarse después.
+      </p>
+    } @else if (step() === 2) {
+      @if (!editing) {
+        <h1>Cuéntanos sobre ti</h1>
+      }
+      <p>
+        Esto nos ayuda a adaptar el diario y tus objetivos. Los campos marcados como opcionales se
+        pueden omitir.
+      </p>
+      <form class="auth-form" [formGroup]="form">
+        <app-health-text-field
+          fieldLabel="Nombre visible"
+          formControlName="displayName"
+          [errorMessage]="fieldError('displayName')"
+          [forceError]="showValidation()"
+        />
+        <app-health-select-field fieldLabel="Nivel de actividad" formControlName="activityLevel">
+          <ion-select-option value="sedentary">Sedentario</ion-select-option
+          ><ion-select-option value="light">Ligero</ion-select-option
+          ><ion-select-option value="moderate">Moderado</ion-select-option
+          ><ion-select-option value="active">Activo</ion-select-option
+          ><ion-select-option value="veryActive">Muy activo</ion-select-option>
+        </app-health-select-field>
+        <app-health-select-field fieldLabel="Objetivo general" formControlName="primaryGoal">
+          <ion-select-option value="maintainWeight">Mantener peso</ion-select-option
+          ><ion-select-option value="loseWeight">Perder peso</ion-select-option
+          ><ion-select-option value="gainWeight">Ganar peso</ion-select-option
+          ><ion-select-option value="gainMuscle">Ganar músculo</ion-select-option
+          ><ion-select-option value="improveHabits">Mejorar hábitos</ion-select-option>
+        </app-health-select-field>
+        <p class="form-section-title">Datos opcionales</p>
+        <app-health-date-field
+          label="Fecha de nacimiento"
+          formControlName="birthDate"
+          [max]="today"
+        />
+        <app-health-text-field
+          fieldLabel="Estatura en cm (opcional)"
+          fieldType="number"
+          [min]="50"
+          [max]="300"
+          formControlName="height"
+          [errorMessage]="fieldError('height')"
+          [forceError]="showValidation()"
+        />
+        <app-health-text-field
+          fieldLabel="Peso en kg (opcional)"
+          fieldType="number"
+          [min]="20"
+          [max]="500"
+          formControlName="weight"
+          [errorMessage]="fieldError('weight')"
+          [forceError]="showValidation()"
+        />
+        <app-health-textarea-field
+          fieldLabel="Biografía (opcional)"
+          [maxlength]="240"
+          formControlName="biography"
+        />
+      </form>
+    } @else {
+      <h1>Preferencias</h1>
+      <form class="auth-form" [formGroup]="form">
+        <app-health-select-field fieldLabel="Sistema de unidades" formControlName="unitSystem">
+          <ion-select-option value="metric">Métrico</ion-select-option>
+          <ion-select-option value="imperial">Imperial</ion-select-option>
+        </app-health-select-field>
+        <app-health-select-field fieldLabel="Tema" formControlName="theme">
+          <ion-select-option value="system">Sistema</ion-select-option>
+          <ion-select-option value="light">Claro</ion-select-option>
+          <ion-select-option value="dark">Oscuro</ion-select-option>
+        </app-health-select-field>
+        <fieldset class="palette-fieldset">
+          <legend>Color de acento</legend>
+          <app-health-palette-picker
+            [value]="theme.palette()"
+            (valueChange)="theme.setPalette($event)"
+          />
+        </fieldset>
+        <p>Revisa tu configuración antes de finalizar.</p>
+      </form>
+    }
+    <div class="auth-actions">
+      <app-health-button
+        [label]="
+          step() === 3
+            ? editing
+              ? 'Guardar preferencias'
+              : 'Finalizar configuración'
+            : step() === 1
+              ? 'Comenzar'
+              : editing
+                ? 'Guardar y continuar'
+                : 'Continuar'
+        "
+        [loading]="store.isSaving()"
+        (clicked)="next()"
+      />
+      @if (step() > 1 && (!editing || step() > 2)) {
+        <app-health-button
+          variant="text"
+          leadingIcon="arrow-back-outline"
+          label="Paso anterior"
+          (clicked)="back()"
+        />
+      }
+    </div>
+  </ng-template>
+</ion-content>

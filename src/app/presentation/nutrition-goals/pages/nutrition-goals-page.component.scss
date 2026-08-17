@@ -1,0 +1,60 @@
+.goals-card,
+.empty-goals {
+  display: grid;
+  gap: var(--health-spacing-5);
+  margin-top: var(--health-spacing-6);
+  padding: clamp(var(--health-spacing-4), 4vw, var(--health-spacing-6));
+  border: 1px solid var(--health-color-outline-variant);
+  border-radius: var(--health-shape-extra-large);
+  background: var(--health-color-surface-container-low);
+}
+
+.goals-card__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--health-spacing-3);
+}
+
+.goals-card h2,
+.empty-goals h2,
+.empty-goals p,
+.eyebrow,
+.page-status {
+  margin: 0;
+}
+
+.eyebrow {
+  margin-bottom: var(--health-spacing-1);
+  color: var(--health-color-primary);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--health-spacing-3);
+}
+
+.empty-goals p,
+.page-status {
+  color: var(--health-color-on-surface-variant);
+}
+
+.empty-goals ion-button {
+  justify-self: start;
+}
+
+.page-status {
+  margin-top: var(--health-spacing-6);
+}
+
+@media (max-width: 560px) {
+  .goals-card__heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

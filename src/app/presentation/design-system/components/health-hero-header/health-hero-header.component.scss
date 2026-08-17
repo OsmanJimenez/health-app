@@ -1,0 +1,60 @@
+:host {
+  display: block;
+}
+
+.health-hero-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--health-spacing-4);
+}
+
+.health-hero-header__copy {
+  min-width: 0;
+}
+
+.health-hero-header__eyebrow,
+.health-hero-header__subtitle,
+h1 {
+  margin: 0;
+}
+
+.health-hero-header__eyebrow {
+  margin-bottom: var(--health-spacing-1);
+  color: var(--health-color-primary);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+h1 {
+  color: var(--health-color-on-surface);
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  font-weight: 720;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.health-hero-header__subtitle {
+  margin-top: var(--health-spacing-2);
+  color: var(--health-color-on-surface-variant);
+}
+
+.health-hero-header__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--health-spacing-2);
+}
+
+@media (max-width: 480px) {
+  .health-hero-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .health-hero-header__actions:empty {
+    display: none;
+  }
+}

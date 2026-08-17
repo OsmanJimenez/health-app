@@ -1,0 +1,72 @@
+<ion-content
+  ><ion-refresher slot="fixed" (ionRefresh)="refresh($event)"
+    ><ion-refresher-content
+  /></ion-refresher>
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Tu biblioteca"
+      title="Mis productos"
+      subtitle="Crea alimentos con tus propias porciones e información nutricional."
+      backHref="/app/products"
+      backLabel="Volver a productos"
+    >
+      <ion-button healthSubpageAction routerLink="/app/products/mine/new"
+        ><ion-icon slot="start" name="add-outline" />Crear producto</ion-button
+      >
+    </app-health-subpage-header>
+    <app-health-route-tabs active="mine" ariaLabel="Tipo de catálogo" [tabs]="catalogTabs" />
+    <section class="filters" aria-labelledby="my-product-search-title">
+      <div class="filters__heading">
+        <p>Tu catálogo personal</p>
+        <h2 id="my-product-search-title">Busca o filtra tus alimentos</h2>
+      </div>
+      <app-health-text-field
+        fieldLabel="Buscar en mis productos"
+        placeholder="Buscar por nombre"
+        prefixIcon="search-outline"
+        [ngModel]="store.query()"
+        (ngModelChange)="store.search($event)"
+      />
+      <div class="categories" aria-label="Filtrar por categoría">
+        @for (category of store.categories(); track category.id) {
+          <app-health-chip
+            [chipLabel]="category.label"
+            [selected]="store.selectedCategoryId() === category.id"
+            (selectionChange)="store.selectCategory(category.id)"
+          />
+        }
+      </div>
+    </section>
+    <p class="result-status" aria-live="polite">
+      {{ store.products().length }}
+      {{ store.products().length === 1 ? 'producto guardado' : 'productos guardados' }}
+    </p>
+    @if (store.status() === 'loading') {
+      <app-health-state variant="loading" stateTitle="Cargando tus productos" />
+    } @else if (store.status() === 'error') {
+      <app-health-state
+        variant="error"
+        stateTitle="No pudimos cargar tus productos"
+        hasAction
+        (actionClicked)="store.retry()"
+      />
+    } @else if (store.status() === 'empty') {
+      <app-health-state
+        variant="empty"
+        stateTitle="Todavía no has creado productos"
+        description="Guarda tus alimentos habituales con sus porciones e información nutricional."
+        hasAction
+        actionLabel="Crear mi primer producto"
+        (actionClicked)="create()"
+      />
+    } @else {
+      <section class="products" aria-label="Mis productos">
+        @for (product of store.products(); track product.id) {
+          <app-custom-product-card [product]="product" (selected)="open($event)" />
+        }
+      </section>
+    }
+    <ion-infinite-scroll [disabled]="!store.hasMore()" (ionInfinite)="more($event)"
+      ><ion-infinite-scroll-content loadingText="Cargando más" /></ion-infinite-scroll
+  ></app-health-page-scaffold>
+</ion-content>

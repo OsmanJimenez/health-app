@@ -1,0 +1,109 @@
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content />
+  </ion-refresher>
+  <app-health-page-scaffold>
+    <app-health-hero-header
+      eyebrow="Tu catálogo"
+      title="Productos"
+      subtitle="Busca, guarda y organiza tus alimentos."
+    >
+      <ion-button healthHeroAction routerLink="/app/products/mine/new"
+        ><ion-icon slot="start" name="add-outline" />Crear producto</ion-button
+      >
+    </app-health-hero-header>
+
+    <section class="library-shortcuts" aria-label="Tu biblioteca de productos">
+      <app-health-section-header
+        eyebrow="Tu biblioteca"
+        title="Accesos rápidos"
+        description="Retoma productos guardados o administra los que creaste."
+      />
+      <div class="quick-links">
+        @for (link of quickLinks; track link.route) {
+          <app-health-action-tile
+            [route]="link.route"
+            [icon]="link.icon"
+            [title]="link.title"
+            [supportingText]="link.description"
+          />
+        }
+      </div>
+    </section>
+    <section class="search-panel" aria-labelledby="product-search-title">
+      <div class="search-panel__heading">
+        <div>
+          <p class="search-panel__eyebrow">Catálogo unificado</p>
+          <h2 id="product-search-title">Encuentra un alimento</h2>
+          <span>Busca en productos verificados y personales desde un solo lugar.</span>
+        </div>
+      </div>
+      <app-health-text-field
+        fieldLabel="Buscar productos"
+        placeholder="Buscar productos"
+        prefixIcon="search-outline"
+        [ngModel]="store.query()"
+        (ngModelChange)="store.search($event)"
+      />
+      <fieldset>
+        <legend>Origen</legend>
+        <app-health-segmented-control
+          ariaLabel="Origen del producto"
+          [options]="sources"
+          [value]="store.sourceFilter()"
+          (valueChange)="sourceChanged($event)"
+        />
+      </fieldset>
+      <div class="categories" aria-label="Categoría">
+        @for (category of store.categories(); track category.id) {
+          <app-health-chip
+            [chipLabel]="category.label"
+            [selected]="store.selectedCategoryId() === category.id"
+            (selectionChange)="store.selectCategory(category.id)"
+          />
+        }
+      </div>
+    </section>
+    <div class="results" aria-live="polite">
+      <p>{{ resultLabel() }}</p>
+      @if (store.query()) {
+        <span>para “{{ store.query() }}”</span>
+      }
+    </div>
+    @if (store.status() === 'loading') {
+      <app-health-state variant="loading" stateTitle="Buscando productos" />
+    } @else if (store.status() === 'error') {
+      <app-health-state
+        variant="error"
+        stateTitle="No pudimos cargar los productos"
+        hasAction
+        (actionClicked)="store.retry()"
+      />
+    } @else if (store.status() === 'empty') {
+      <app-health-state
+        variant="empty"
+        [stateTitle]="
+          store.query()
+            ? 'No encontramos productos con esos filtros'
+            : 'No hay productos disponibles para este filtro'
+        "
+        description="Puedes crear un producto personal con tu propia información nutricional."
+        hasAction
+        actionLabel="Crear producto personal"
+        (actionClicked)="createFromSearch()"
+      />
+    } @else {
+      <section class="products" aria-label="Resultados de productos">
+        @for (product of store.products(); track product.key) {
+          <app-available-product-card [product]="product" (selected)="open($event)" />
+        }
+      </section>
+      @if (store.error()) {
+        <p class="page-error" role="alert">{{ store.error()?.message }}</p>
+      }
+    }
+    <ion-infinite-scroll [disabled]="!store.hasMore()" (ionInfinite)="more($event)"
+      ><ion-infinite-scroll-content loadingText="Cargando más productos"
+    /></ion-infinite-scroll>
+  </app-health-page-scaffold>
+</ion-content>

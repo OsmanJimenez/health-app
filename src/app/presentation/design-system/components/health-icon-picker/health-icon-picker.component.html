@@ -1,0 +1,32 @@
+<ion-searchbar
+  aria-label="Buscar iconos"
+  placeholder="Buscar icono"
+  [debounce]="100"
+  [value]="query"
+  (ionInput)="setQuery($event.detail.value)"
+/>
+<ion-segment [scrollable]="true" [value]="category" (ionChange)="setCategory($event.detail.value)">
+  <ion-segment-button value="all"><ion-label>Todos</ion-label></ion-segment-button>
+  <ion-segment-button value="food"><ion-label>Alimentos</ion-label></ion-segment-button>
+  <ion-segment-button value="health"><ion-label>Salud</ion-label></ion-segment-button>
+  <ion-segment-button value="objects"><ion-label>Objetos</ion-label></ion-segment-button>
+  <ion-segment-button value="nature"><ion-label>Naturaleza</ion-label></ion-segment-button>
+</ion-segment>
+<div class="results" role="radiogroup" aria-label="Iconos disponibles">
+  @for (icon of filtered; track icon.name) {
+    <ion-button
+      type="button"
+      fill="clear"
+      [class.selected]="value === key(icon.name)"
+      [attr.aria-checked]="value === key(icon.name)"
+      [attr.aria-label]="icon.label"
+      role="radio"
+      (click)="select(icon.name)"
+    >
+      <ion-icon [name]="icon.name" />
+      <span>{{ icon.label }}</span>
+    </ion-button>
+  } @empty {
+    <p>No encontramos iconos con esa búsqueda.</p>
+  }
+</div>

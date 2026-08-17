@@ -1,0 +1,27 @@
+// _utilities.scss
+// Global utility classes actually used across the application.
+
+// Touch target helper — ensures minimum 48x48px interactive area
+.health-touch-target {
+  min-width: var(--health-touch-target);
+  min-height: var(--health-touch-target);
+}
+
+// Visually hidden but accessible to screen readers
+.health-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Focus ring override for keyboard navigation
+:focus-visible {
+  outline: 2px solid var(--health-color-primary);
+  outline-offset: 2px;
+}

@@ -1,0 +1,12 @@
+.search-surface {
+  margin-top: var(--health-spacing-5);
+  padding: var(--health-spacing-4);
+  border: 1px solid var(--health-color-outline-variant);
+  border-radius: var(--health-shape-extra-large);
+  background: var(--health-color-surface-container-low);
+}
+.list {
+  display: grid;
+  gap: var(--health-spacing-3);
+  margin-top: var(--health-spacing-4);
+}

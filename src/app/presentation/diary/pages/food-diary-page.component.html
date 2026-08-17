@@ -1,0 +1,113 @@
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content />
+  </ion-refresher>
+  <app-health-page-scaffold>
+    <app-health-hero-header
+      eyebrow="Tu alimentación"
+      title="Diario"
+      subtitle="Registra y organiza tus alimentos por momento del día."
+    />
+
+    <app-health-date-navigator
+      [value]="store.selectedDate()"
+      [today]="today"
+      [max]="today"
+      [disabledNext]="store.isToday()"
+      (previous)="previous()"
+      (next)="next()"
+      (todaySelected)="goToToday()"
+      (dateSelected)="selectDate($event)"
+    />
+
+    @if (store.status() === 'loading') {
+      <app-health-state variant="loading" stateTitle="Cargando diario" />
+    } @else if (store.status() === 'error') {
+      <app-health-state
+        variant="error"
+        stateTitle="No pudimos cargar el diario"
+        [description]="store.error()"
+        hasAction
+        actionLabel="Reintentar"
+        (actionClicked)="store.retry()"
+      />
+    } @else if (store.day(); as day) {
+      <section class="diary-overview" aria-label="Actividad del día">
+        <div class="diary-overview__icon"><ion-icon name="restaurant-outline" /></div>
+        <div class="diary-overview__copy">
+          <span>Actividad del día</span>
+          <strong>{{ entryCount() }} {{ entryCount() === 1 ? 'registro' : 'registros' }}</strong>
+          <small>
+            {{ populatedMealCount() }}
+            {{ populatedMealCount() === 1 ? 'momento organizado' : 'momentos organizados' }}
+          </small>
+        </div>
+        <app-health-button
+          leadingIcon="add-outline"
+          label="Agregar alimento"
+          (clicked)="add('snack')"
+        />
+      </section>
+
+      <section class="diary-meals" aria-label="Momentos del día">
+        <app-health-section-header
+          eyebrow="Registro"
+          title="Momentos del día"
+          description="Añade cada alimento en el momento que corresponda."
+        >
+          <app-health-icon-button
+            healthSectionAction
+            icon="options-outline"
+            accessibleLabel="Organizar momentos del día"
+            variant="tonal"
+            (clicked)="organizeMeals()"
+          />
+        </app-health-section-header>
+
+        <div class="meal-grid">
+          @for (meal of day.meals; track meal.type) {
+            <section class="meal" [class.meal--empty]="!meal.entries.length">
+              <header>
+                <div>
+                  <span class="meal__eyebrow">
+                    {{ meal.entries.length }}
+                    {{ meal.entries.length === 1 ? 'alimento' : 'alimentos' }}
+                  </span>
+                  <h2>{{ meal.label }}</h2>
+                  @if (meal.entries.length) {
+                    <p>{{ meal.energyLabel }}</p>
+                  }
+                </div>
+                <ion-button
+                  class="meal__add"
+                  fill="clear"
+                  [attr.aria-label]="'Agregar alimento a ' + meal.label"
+                  (click)="add(meal.type)"
+                >
+                  <ion-icon name="add-outline" />
+                  <span>Agregar</span>
+                </ion-button>
+              </header>
+              @if (meal.entries.length) {
+                <div class="entries">
+                  @for (entry of meal.entries; track entry.id) {
+                    <app-food-diary-entry-card
+                      [entry]="entry"
+                      (edit)="edit($event)"
+                      (remove)="remove($event)"
+                    />
+                  }
+                </div>
+              } @else {
+                <button type="button" class="meal-empty-action" (click)="add(meal.type)">
+                  <ion-icon [icon]="addCircleOutlineIcon" />
+                  <span>Registrar en {{ meal.label.toLowerCase() }}</span>
+                </button>
+              }
+            </section>
+          }
+        </div>
+      </section>
+    }
+  </app-health-page-scaffold>
+</ion-content>

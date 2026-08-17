@@ -1,0 +1,70 @@
+.wellness-module {
+  display: grid;
+  gap: var(--health-spacing-4);
+  margin-top: var(--health-spacing-5);
+  padding: clamp(var(--health-spacing-4), 4vw, var(--health-spacing-6));
+  border: 1px solid var(--health-color-outline-variant);
+  border-radius: var(--health-shape-extra-large);
+  background: var(--health-color-surface-container-low);
+}
+
+.wellness-module__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--health-spacing-3);
+}
+
+.wellness-module__icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--health-shape-large);
+  color: var(--health-color-on-primary-container);
+  background: var(--health-color-primary-container);
+  font-size: 1.35rem;
+}
+
+.wellness-module__heading p,
+.wellness-module__heading h2 {
+  margin: 0;
+}
+
+.wellness-module__heading p {
+  color: var(--health-color-primary);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wellness-module__actions,
+.wellness-module__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--health-spacing-3);
+}
+
+.wellness-module__form app-health-text-field {
+  flex: 1 1 220px;
+}
+
+.wellness-error {
+  margin-top: var(--health-spacing-4);
+  color: var(--health-color-error);
+}
+
+@media (max-width: 479px) {
+  .wellness-module__actions > *,
+  .wellness-module__form > ion-button,
+  .wellness-module__form > app-health-button {
+    flex: 1 1 auto;
+  }
+
+  .wellness-module__form > ion-button,
+  .wellness-module__form > app-health-button {
+    width: 100%;
+  }
+}

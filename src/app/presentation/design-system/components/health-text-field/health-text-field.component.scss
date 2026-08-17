@@ -1,0 +1,20 @@
+@use '../../../../../theme/form-fields' as fields;
+
+:host {
+  display: block;
+}
+
+.health-field {
+  @include fields.health-outline-input();
+  transition:
+    color var(--health-motion-duration-short) var(--health-motion-easing-standard),
+    opacity var(--health-motion-duration-short) var(--health-motion-easing-standard);
+}
+
+ion-button {
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  --padding-start: 8px;
+  --padding-end: 8px;
+}

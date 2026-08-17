@@ -1,0 +1,95 @@
+<ion-content [fullscreen]="true">
+  <app-health-page-scaffold>
+    <app-health-hero-header
+      eyebrow="Tu cuenta"
+      title="Perfil"
+      subtitle="Administra tu identidad, preferencias y privacidad."
+    />
+
+    <section class="profile-summary" aria-label="Resumen de perfil">
+      <span class="profile-summary__avatar" aria-hidden="true">
+        {{ (store.profile()?.displayName || 'H').slice(0, 1).toUpperCase() }}
+      </span>
+      <div class="profile-summary__identity">
+        <strong>{{ store.profile()?.displayName || 'Tu perfil' }}</strong>
+        <span>{{ auth.user()?.email?.value }}</span>
+      </div>
+      <app-health-button label="Editar perfil" variant="outlined" (clicked)="editProfile()" />
+    </section>
+
+    <section class="profile-facts" aria-label="Preferencias del perfil">
+      <div>
+        <span>Objetivo general</span>
+        <strong>{{ goalLabel() }}</strong>
+      </div>
+      <div>
+        <span>Actividad</span>
+        <strong>{{ activityLabel() }}</strong>
+      </div>
+      <div>
+        <span>Unidades</span>
+        <strong>{{
+          store.profile()?.unitSystem === 'imperial' ? 'Imperiales' : 'Métricas'
+        }}</strong>
+      </div>
+    </section>
+
+    <section class="profile-section" aria-label="Cuenta y preferencias">
+      <app-health-section-header
+        eyebrow="Tu cuenta"
+        title="Información y preferencias"
+        description="Mantén actualizados tus datos y personaliza la aplicación."
+      />
+      <nav class="profile-links" aria-label="Opciones del perfil">
+        <app-health-action-tile
+          route="/app/profile/edit"
+          icon="person-outline"
+          title="Información personal"
+          supportingText="Datos, objetivo y unidades"
+        />
+        <app-health-action-tile
+          route="/app/profile/settings"
+          icon="settings-outline"
+          title="Configuración"
+          supportingText="Tema y color de acento"
+        />
+      </nav>
+    </section>
+
+    <section class="profile-section" aria-label="Privacidad y datos">
+      <app-health-section-header
+        eyebrow="Control"
+        title="Privacidad y datos"
+        description="Consulta cómo se usa tu información y qué se sincroniza."
+      />
+      <nav class="profile-links" aria-label="Opciones de privacidad">
+        <app-health-action-tile
+          route="/app/profile/data"
+          icon="file-tray-outline"
+          title="Tus datos"
+          supportingText="Información almacenada y sincronización"
+        />
+        <app-health-action-tile
+          route="/app/profile/privacy"
+          icon="lock-closed-outline"
+          title="Privacidad"
+          supportingText="Tratamiento y protección de información"
+        />
+      </nav>
+    </section>
+
+    <section class="session-card" aria-label="Sesión">
+      <div>
+        <strong>Sesión</strong>
+        <p>Cierra tu sesión únicamente en este dispositivo.</p>
+      </div>
+      <app-health-button
+        variant="outlined"
+        leadingIcon="log-out-outline"
+        label="Cerrar sesión"
+        [loading]="auth.loadingAction() === 'signOut'"
+        (clicked)="signOut()"
+      />
+    </section>
+  </app-health-page-scaffold>
+</ion-content>

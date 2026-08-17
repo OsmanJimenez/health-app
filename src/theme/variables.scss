@@ -1,0 +1,93 @@
+// variables.scss — entry point for all Health App theme styles
+@use 'm3-palette';
+@use 'design-tokens';
+@use 'ionic-bridge' as bridge;
+@use 'typography';
+@use 'utilities';
+@use 'form-fields' as fields;
+
+// Apply Ionic bridge inside each theme class
+.health-theme-light {
+  @include bridge.apply-ionic-bridge-light();
+}
+
+.health-theme-dark {
+  @include bridge.apply-ionic-bridge-dark();
+}
+
+// Ionic uses RGB channels for state layers and ripples.
+.health-palette-blue {
+  --ion-color-primary-rgb: 0, 90, 193;
+}
+.health-theme-dark.health-palette-blue {
+  --ion-color-primary-rgb: 173, 198, 255;
+}
+.health-palette-violet {
+  --ion-color-primary-rgb: 111, 67, 192;
+}
+.health-theme-dark.health-palette-violet {
+  --ion-color-primary-rgb: 210, 187, 255;
+}
+.health-palette-coral {
+  --ion-color-primary-rgb: 156, 66, 63;
+}
+.health-theme-dark.health-palette-coral {
+  --ion-color-primary-rgb: 255, 179, 174;
+}
+
+.health-palette-teal {
+  --ion-color-primary-rgb: 0, 106, 96;
+}
+.health-theme-dark.health-palette-teal {
+  --ion-color-primary-rgb: 83, 219, 201;
+}
+.health-palette-cyan {
+  --ion-color-primary-rgb: 0, 104, 117;
+}
+.health-theme-dark.health-palette-cyan {
+  --ion-color-primary-rgb: 130, 211, 224;
+}
+.health-palette-indigo {
+  --ion-color-primary-rgb: 70, 93, 145;
+}
+.health-theme-dark.health-palette-indigo {
+  --ion-color-primary-rgb: 175, 198, 255;
+}
+.health-palette-magenta {
+  --ion-color-primary-rgb: 141, 60, 130;
+}
+.health-theme-dark.health-palette-magenta {
+  --ion-color-primary-rgb: 255, 172, 236;
+}
+.health-palette-rose {
+  --ion-color-primary-rgb: 155, 64, 95;
+}
+.health-theme-dark.health-palette-rose {
+  --ion-color-primary-rgb: 255, 177, 200;
+}
+.health-palette-orange {
+  --ion-color-primary-rgb: 139, 80, 0;
+}
+.health-theme-dark.health-palette-orange {
+  --ion-color-primary-rgb: 255, 184, 107;
+}
+.health-palette-amber {
+  --ion-color-primary-rgb: 116, 91, 0;
+}
+.health-theme-dark.health-palette-amber {
+  --ion-color-primary-rgb: 232, 196, 65;
+}
+.health-palette-lime {
+  --ion-color-primary-rgb: 83, 101, 0;
+}
+.health-theme-dark.health-palette-lime {
+  --ion-color-primary-rgb: 185, 210, 99;
+}
+
+// Shared Ionic outline field styling across the app
+ion-item:has(> ion-input[fill='outline']),
+ion-item:has(> ion-textarea[fill='outline']),
+ion-item:has(> ion-select[fill='outline']) {
+  @include fields.health-field-item();
+  @include fields.health-field-invalid();
+}

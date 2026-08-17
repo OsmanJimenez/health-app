@@ -1,0 +1,36 @@
+<article class="activity-widget">
+  <header class="activity-widget__header">
+    <span class="activity-widget__eyebrow">
+      <ion-icon name="sparkles-outline" aria-hidden="true" />
+      Actividad de hoy
+    </span>
+    <app-health-share-button [text]="model.shareText" label="Copiar actividad del día" />
+  </header>
+
+  <a
+    class="activity-widget__content"
+    [routerLink]="model.diaryRoute"
+    [attr.aria-label]="'Abrir diario: ' + model.entryCount + ' alimentos registrados'"
+  >
+    <div class="activity-widget__metric">
+      <strong>{{ model.entryCount }}</strong>
+      <span>{{ model.entryCount === 1 ? 'alimento registrado' : 'alimentos registrados' }}</span>
+      <small>{{ model.dateLabel }}</small>
+    </div>
+
+    <div
+      class="activity-widget__ring"
+      [style.--meal-progress]="mealProgress"
+      [attr.aria-label]="
+        model.completedMealCount + ' de ' + model.totalMealCount + ' momentos registrados'
+      "
+    >
+      <span>
+        <strong>{{ model.completedMealCount }}</strong>
+        <small>de {{ model.totalMealCount }}</small>
+      </span>
+    </div>
+
+    <ion-icon class="activity-widget__arrow" name="chevron-forward-outline" aria-hidden="true" />
+  </a>
+</article>

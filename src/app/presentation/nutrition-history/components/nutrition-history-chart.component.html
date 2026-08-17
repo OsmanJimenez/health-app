@@ -1,0 +1,24 @@
+<div class="scroll" tabindex="0" aria-label="Gráfica desplazable horizontalmente">
+  <svg
+    [attr.viewBox]="'0 0 ' + width() + ' 180'"
+    role="img"
+    [attr.aria-labelledby]="chartId + '-title ' + chartId + '-description'"
+  >
+    <title [id]="chartId + '-title'">Evolución diaria de {{ label() }}</title>
+    <desc [id]="chartId + '-description'">
+      Las barras sólidas representan días registrados. Las marcas vacías son días sin registros.
+    </desc>
+    <line x1="24" y1="150" [attr.x2]="width() - 12" y2="150" />
+    @for (bar of bars(); track bar.date) {
+      <rect
+        [attr.x]="bar.x"
+        [attr.y]="bar.y"
+        width="8"
+        [attr.height]="bar.height"
+        [class.empty]="!bar.hasEntries"
+      >
+        <title>{{ bar.date }}: {{ bar.text }}</title>
+      </rect>
+    }
+  </svg>
+</div>

@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+ion-card {
+  margin: 0;
+  border-radius: var(--health-shape-medium);
+}
+
+.health-card-elevated {
+  box-shadow: var(--health-elevation-1);
+  background: var(--health-color-surface-container-low);
+}
+
+.health-card-filled {
+  box-shadow: var(--health-elevation-0);
+  background: var(--health-color-surface-container-highest);
+}
+
+.health-card-interactive {
+  cursor: pointer;
+  transition: box-shadow var(--health-motion-duration-short) var(--health-motion-easing-standard);
+
+  &:hover {
+    box-shadow: var(--health-elevation-2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--health-color-primary);
+    outline-offset: 2px;
+  }
+}

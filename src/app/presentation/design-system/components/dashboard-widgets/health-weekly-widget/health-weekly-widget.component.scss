@@ -1,0 +1,95 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.weekly {
+  display: grid;
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+  gap: 14px 20px;
+  padding: 18px;
+  border-radius: var(--health-shape-extra-large);
+  color: var(--health-color-on-surface);
+  background: var(--health-color-surface-container-low);
+  box-shadow: var(--health-elevation-1);
+}
+.weekly header {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.weekly header span,
+.weekly header h2 {
+  margin: 0;
+}
+.weekly header span {
+  color: var(--health-color-primary);
+  font-size: 0.72rem;
+  font-weight: 760;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.weekly header h2 {
+  font-size: 1.3rem;
+}
+.weekly__summary {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  padding: 14px;
+  border-radius: var(--health-shape-large);
+  color: var(--health-color-on-primary-container);
+  background: var(--health-color-primary-container);
+}
+.weekly__summary strong {
+  font-size: 2rem;
+}
+.weekly__summary small {
+  opacity: 0.72;
+}
+.weekly__chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  height: 112px;
+}
+.weekly__chart > span {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 5px;
+  align-items: end;
+  justify-items: center;
+}
+.weekly__chart i {
+  width: min(100%, 18px);
+  min-height: 4px;
+  border-radius: 99px;
+  background: var(--health-color-primary);
+}
+.weekly__chart i.empty {
+  background: var(--health-color-surface-container-highest);
+}
+.weekly__chart small {
+  font-size: 0.65rem;
+}
+.weekly__chart .selected small {
+  color: var(--health-color-primary);
+  font-weight: 760;
+}
+.weekly > a {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  color: var(--health-color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (max-width: 460px) {
+  .weekly {
+    grid-template-columns: 1fr;
+  }
+  .weekly header,
+  .weekly > a {
+    grid-column: auto;
+  }
+}

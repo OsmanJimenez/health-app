@@ -1,0 +1,106 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.goal-list {
+  overflow: hidden;
+  border: 1px solid var(--health-color-outline-variant);
+  border-radius: var(--health-shape-large);
+  background: var(--health-color-surface-container);
+}
+
+.goal-list > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--health-spacing-3);
+  min-height: 72px;
+  padding: var(--health-spacing-3) var(--health-spacing-4);
+  cursor: pointer;
+  list-style: none;
+}
+
+.goal-list > summary::-webkit-details-marker {
+  display: none;
+}
+
+.goal-list > summary > span:first-child {
+  display: grid;
+  gap: 2px;
+}
+
+.goal-list > summary small,
+.goal-list__heading span,
+.goal-list__footer small {
+  color: var(--health-color-on-surface-variant);
+}
+
+.goal-list__expand {
+  display: flex;
+  align-items: center;
+  gap: var(--health-spacing-1);
+  color: var(--health-color-primary);
+  font-size: 0.78rem;
+  font-weight: 720;
+  white-space: nowrap;
+}
+
+.goal-list[open] .goal-list__expand ion-icon {
+  transform: rotate(180deg);
+}
+
+.goal-list__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--health-spacing-2);
+  padding: 0 var(--health-spacing-3) var(--health-spacing-3);
+}
+
+.goal-list__item {
+  display: grid;
+  gap: var(--health-spacing-2);
+  min-width: 0;
+  padding: var(--health-spacing-3);
+  border-radius: var(--health-shape-medium);
+  color: inherit;
+  background: var(--health-color-surface-container-high);
+  text-decoration: none;
+}
+
+.goal-list__heading,
+.goal-list__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--health-spacing-2);
+}
+
+.goal-list__heading span,
+.goal-list__footer small {
+  font-size: 0.75rem;
+}
+
+.goal-list__footer > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--health-color-primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+@media (max-width: 380px) {
+  .goal-list > summary {
+    align-items: flex-start;
+  }
+
+  .goal-list__expand {
+    font-size: 0;
+  }
+
+  .goal-list__expand ion-icon {
+    font-size: 1.1rem;
+  }
+}

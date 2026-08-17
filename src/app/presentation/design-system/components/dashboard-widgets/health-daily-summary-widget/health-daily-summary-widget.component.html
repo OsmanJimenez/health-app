@@ -1,0 +1,75 @@
+<article class="summary-widget" aria-labelledby="daily-summary-widget-title">
+  <header class="summary-widget__header">
+    <div>
+      <span>Consumo registrado</span>
+      <h2 id="daily-summary-widget-title">Resumen del día</h2>
+      <small>{{ model.dateLabel }}</small>
+    </div>
+    <div class="summary-widget__actions">
+      <a
+        class="summary-widget__history"
+        [routerLink]="model.historyRoute"
+        aria-label="Ver tendencias"
+      >
+        <ion-icon name="analytics-outline" aria-hidden="true" />
+      </a>
+      <app-health-share-button [text]="model.shareText" label="Copiar resumen del día" />
+    </div>
+  </header>
+
+  <section class="summary-widget__energy" aria-label="Energía consumida">
+    <div class="summary-widget__energy-copy">
+      <span>Energía</span>
+      <strong>{{ model.energy }}</strong>
+      <p>{{ model.energySupport }}</p>
+    </div>
+    <app-health-progress
+      mode="circular"
+      size="large"
+      [value]="model.energyProgress"
+      [accessibleLabel]="'Energía al ' + model.energyProgress + '% de la referencia'"
+      [supportText]="model.energyTargetLabel"
+    />
+  </section>
+
+  <div class="summary-widget__macros" aria-label="Macronutrientes">
+    @for (macro of model.macros; track macro.label) {
+      <article
+        class="summary-widget__macro"
+        [class]="'summary-widget__macro summary-widget__macro--' + macro.tone"
+      >
+        <span><ion-icon [name]="macro.icon" aria-hidden="true" />{{ macro.label }}</span>
+        <strong>{{ macro.value }}</strong>
+      </article>
+    }
+  </div>
+
+  @if (model.empty) {
+    <section class="summary-widget__empty">
+      <span class="summary-widget__empty-icon"><ion-icon name="restaurant-outline" /></span>
+      <div>
+        <strong>Empieza con tu primer registro</strong>
+        <p>Añade un alimento y este resumen se actualizará automáticamente.</p>
+      </div>
+      <a [routerLink]="model.diaryRoute">Abrir diario</a>
+    </section>
+  }
+
+  @if (model.goalStatus === 'loading') {
+    <p class="summary-widget__notice" role="status">Actualizando tus objetivos…</p>
+  } @else if (model.goalStatus === 'notConfigured') {
+    <section class="summary-widget__notice">
+      <div>
+        <strong>Completa tus referencias</strong>
+        <p>Configura objetivos para saber cuánto te falta cada día.</p>
+      </div>
+      @if (model.canConfigureGoals) {
+        <a [routerLink]="model.goalsEditRoute">Configurar</a>
+      }
+    </section>
+  } @else if (model.goalStatus === 'error') {
+    <p class="summary-widget__notice">No pudimos cargar la comparación de objetivos.</p>
+  } @else if (model.goals.length) {
+    <app-health-goal-progress-list [goals]="model.goals" />
+  }
+</article>

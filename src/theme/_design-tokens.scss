@@ -1,0 +1,70 @@
+// _design-tokens.scss
+// Health App design tokens as CSS custom properties.
+// Color tokens are defined in _m3-palette.scss per theme class.
+
+// ─── Spacing, shape, elevation, motion (theme-independent) ───────────────────
+:root {
+  // ─── Spacing (4px base grid) ───────────────────────────────────────────────
+  --health-spacing-0: 0px;
+  --health-spacing-1: 4px;
+  --health-spacing-2: 8px;
+  --health-spacing-3: 12px;
+  --health-spacing-4: 16px;
+  --health-spacing-5: 20px;
+  --health-spacing-6: 24px;
+  --health-spacing-8: 32px;
+  --health-spacing-10: 40px;
+  --health-spacing-12: 48px;
+
+  // Compatibility aliases. New components use the spacing/shape names above.
+  --health-space-1: var(--health-spacing-1);
+  --health-space-2: var(--health-spacing-2);
+  --health-space-3: var(--health-spacing-3);
+  --health-space-4: var(--health-spacing-4);
+  --health-space-6: var(--health-spacing-6);
+  --health-radius-sm: var(--health-shape-small);
+  --health-radius-md: var(--health-shape-medium);
+  --health-radius-lg: var(--health-shape-large);
+
+  // ─── Responsive layout ────────────────────────────────────────────────────
+  --health-page-gutter: clamp(16px, 3vw, 32px);
+  --health-page-max-width: 1120px;
+  --health-content-gap: clamp(12px, 2vw, 24px);
+
+  // ─── Shape (border-radius) ─────────────────────────────────────────────────
+  --health-shape-none: 0px;
+  --health-shape-extra-small: 4px;
+  --health-shape-small: 8px;
+  --health-shape-medium: 12px;
+  --health-shape-large: 16px;
+  --health-shape-extra-large: 28px;
+  --health-shape-full: 9999px;
+
+  // ─── Elevation (box-shadow) ────────────────────────────────────────────────
+  --health-elevation-0: none;
+  --health-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --health-elevation-2: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --health-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --health-elevation-4: 0 6px 10px 4px rgba(0, 0, 0, 0.15), 0 2px 3px rgba(0, 0, 0, 0.3);
+  --health-elevation-5: 0 8px 12px 6px rgba(0, 0, 0, 0.15), 0 4px 4px rgba(0, 0, 0, 0.3);
+
+  // ─── Motion ───────────────────────────────────────────────────────────────
+  --health-motion-duration-short: 100ms;
+  --health-motion-duration-medium: 250ms;
+  --health-motion-duration-long: 400ms;
+  --health-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --health-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --health-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+
+  // ─── Touch target ─────────────────────────────────────────────────────────
+  --health-touch-target: 48px;
+}
+
+// Respect reduced motion preference
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --health-motion-duration-short: 0ms;
+    --health-motion-duration-medium: 0ms;
+    --health-motion-duration-long: 0ms;
+  }
+}

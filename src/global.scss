@@ -1,0 +1,241 @@
+/* Core CSS required for Ionic components to work properly */
+@import '@ionic/angular/css/core.css';
+
+/* Basic CSS for apps built with Ionic */
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
+
+/* Optional CSS utils */
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
+
+/*
+ * Ionic dark palette — activated via .ion-palette-dark on <html>
+ * when ThemeService sets the dark theme.
+ */
+@import '@ionic/angular/css/palettes/dark.class.css';
+
+/* Global responsive foundation. Component styles can specialize the layout,
+ * while these rules keep spacing and overflow consistent at every viewport. */
+html {
+  min-width: 320px;
+  background: var(--health-color-surface);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  overflow-wrap: anywhere;
+  background: var(--health-color-surface);
+  color: var(--health-color-on-surface);
+}
+
+ion-content {
+  --background: var(--health-color-surface);
+}
+
+ion-button {
+  min-height: var(--health-touch-target);
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  --border-radius: var(--health-shape-full);
+  --box-shadow: none;
+}
+
+ion-toolbar {
+  --min-height: 64px;
+  --background: color-mix(in srgb, var(--health-color-surface-container) 94%, transparent);
+  --border-color: transparent;
+}
+
+ion-header {
+  box-shadow: none;
+}
+
+ion-header::after,
+ion-footer::before {
+  display: none;
+}
+
+ion-modal.health-calendar-modal {
+  --width: min(calc(100% - 32px), 420px);
+  --height: auto;
+  --border-radius: var(--health-shape-extra-large);
+  --background: var(--health-color-surface-container);
+  --box-shadow: var(--health-elevation-5);
+}
+
+ion-modal.health-calendar-modal::part(content) {
+  overflow: hidden;
+  background: var(--health-color-surface-container);
+}
+
+ion-modal.health-calendar-modal ion-datetime {
+  width: 100%;
+  max-width: 420px;
+  color: var(--health-color-on-surface);
+  --background: var(--health-color-surface-container);
+  --title-color: var(--health-color-on-surface);
+  --wheel-highlight-background: var(--health-color-secondary-container);
+  --wheel-fade-background-rgb: transparent;
+}
+
+ion-back-button {
+  --icon-font-size: 24px;
+  --color: var(--health-color-on-surface);
+  --padding-start: 12px;
+  --padding-end: 12px;
+  text-transform: none;
+}
+
+ion-back-button::part(text) {
+  display: none;
+}
+
+ion-card,
+ion-item,
+ion-input,
+ion-select,
+ion-textarea,
+ion-button {
+  --transition: var(--health-motion-duration-medium) var(--health-motion-easing-standard);
+}
+
+@keyframes health-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+ion-router-outlet > .ion-page:not(.ion-page-hidden) main {
+  animation: health-page-enter var(--health-motion-duration-long)
+    var(--health-motion-easing-emphasized-decelerate) both;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+ion-title {
+  min-width: 0;
+}
+
+ion-toolbar {
+  --padding-start: max(4px, env(safe-area-inset-left));
+  --padding-end: max(4px, env(safe-area-inset-right));
+}
+
+main.page,
+main.page-shell,
+main.catalog-page,
+main.form-shell,
+main.detail-page,
+main.detail-shell {
+  width: min(100%, var(--health-page-max-width)) !important;
+  margin-inline: auto !important;
+  padding-inline: max(var(--health-page-gutter), env(safe-area-inset-left))
+    max(var(--health-page-gutter), env(safe-area-inset-right)) !important;
+}
+
+main :is(h1, h2, h3, p) {
+  text-wrap: pretty;
+}
+
+main h1 {
+  letter-spacing: -0.025em;
+}
+
+main :is(.products, .cards, .goals-grid, .summary-grid) {
+  min-width: 0;
+}
+
+main :is(.hero, .section-title, .actions, .auth-actions) > * {
+  min-width: 0;
+}
+
+@media (min-width: 840px) {
+  main :is(.products, .cards) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: var(--health-content-gap);
+  }
+}
+
+@media (max-width: 480px) {
+  ion-back-button {
+    --padding-start: 4px;
+    --padding-end: 4px;
+  }
+
+  ion-back-button::part(text) {
+    display: none;
+  }
+
+  main.page,
+  main.page-shell,
+  main.catalog-page,
+  main.form-shell,
+  main.detail-page,
+  main.detail-shell {
+    padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)) !important;
+  }
+
+  main :is(.hero, .section-title, .actions, .auth-actions) {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  main :is(.hero, .section-title, .actions, .auth-actions) app-health-button,
+  main :is(.hero, .section-title, .actions, .auth-actions) ion-button {
+    width: 100%;
+  }
+}
+ion-popover.health-select-popover {
+  --width: min(320px, calc(100vw - 32px));
+  --max-height: min(440px, calc(100vh - 64px));
+  --background: var(--health-color-surface-container-high);
+  --box-shadow: var(--health-elevation-3);
+  --backdrop-opacity: 0.24;
+}
+
+ion-popover.health-select-popover::part(content) {
+  overflow: hidden;
+  border: 1px solid var(--health-color-outline-variant);
+  border-radius: var(--health-shape-extra-large);
+}
+
+ion-popover.health-select-popover ion-list {
+  padding: var(--health-spacing-2);
+  background: transparent;
+}
+
+ion-popover.health-select-popover ion-item {
+  --min-height: 48px;
+  --border-radius: var(--health-shape-medium);
+  --background: transparent;
+  --background-hover: var(--health-color-surface-container-highest);
+  --color: var(--health-color-on-surface);
+}
+
+ion-popover.health-select-popover ion-item.item-radio-checked {
+  --background: var(--health-color-primary-container);
+  --color: var(--health-color-on-primary-container);
+  font-weight: 700;
+}

@@ -1,0 +1,36 @@
+<details class="goal-list">
+  <summary>
+    <span>
+      <small>Objetivos nutricionales</small>
+      <strong
+        >{{ goals.length }} {{ goals.length === 1 ? 'indicador disponible' : 'indicadores disponibles' }}</strong
+      >
+    </span>
+    <span class="goal-list__expand">
+      Ver detalle
+      <ion-icon name="chevron-down-outline" aria-hidden="true" />
+    </span>
+  </summary>
+  <div class="goal-list__items">
+    @for (goal of goals; track goal.code) {
+      <a
+        class="goal-list__item"
+        [routerLink]="goal.route"
+        [attr.aria-label]="goal.actionLabel + ' para ' + goal.label"
+      >
+        <div class="goal-list__heading">
+          <strong>{{ goal.label }}</strong>
+          <span>{{ goal.consumedLabel }} / {{ goal.targetLabel }}</span>
+        </div>
+        <app-health-progress
+          [value]="goal.progress"
+          [accessibleLabel]="goal.label + ': ' + (goal.percentageLabel ?? '')"
+        />
+        <div class="goal-list__footer">
+          <small>{{ goal.coverageLabel ?? goal.differenceLabel ?? goal.percentageLabel }}</small>
+          <span>{{ goal.actionLabel }} <ion-icon name="chevron-forward-outline" /></span>
+        </div>
+      </a>
+    }
+  </div>
+</details>

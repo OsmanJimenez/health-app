@@ -1,0 +1,26 @@
+<article class="water">
+  <header>
+    <div>
+      <span>Hidratación</span><strong>{{ model.consumedMl }} ml</strong
+      ><small>Meta {{ model.targetMl }} ml</small>
+    </div>
+    <app-health-share-button [text]="model.shareText" label="Copiar hidratación" />
+  </header>
+  <div class="water__cups" [attr.aria-label]="model.progress + '% de hidratación'">
+    @for (cup of cups; track cup) {
+      <span [class.filled]="isFilled(cup)"><ion-icon name="water-outline" /></span>
+    }
+  </div>
+  <div class="water__actions">
+    <button
+      type="button"
+      (click)="removeWater.emit()"
+      [disabled]="model.consumedMl === 0"
+      aria-label="Restar 250 mililitros"
+    >
+      −</button
+    ><span>{{ model.progress }}%</span
+    ><button type="button" (click)="addWater.emit()" aria-label="Agregar 250 mililitros">+</button>
+  </div>
+  <a [routerLink]="model.route">Abrir seguimiento <ion-icon name="chevron-forward-outline" /></a>
+</article>

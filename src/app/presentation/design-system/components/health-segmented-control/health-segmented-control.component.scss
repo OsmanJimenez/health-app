@@ -1,0 +1,57 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.segmented-control {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  padding: 4px;
+  border-radius: var(--health-shape-full);
+  background: var(--health-color-surface-container-high);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.segmented-control::-webkit-scrollbar {
+  display: none;
+}
+
+button {
+  flex: 1 0 max-content;
+  min-width: 88px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--health-shape-full);
+  color: var(--health-color-on-surface-variant);
+  background: transparent;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: color-mix(in srgb, var(--health-color-primary) 8%, transparent);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--health-color-primary);
+  outline-offset: -2px;
+}
+
+.segmented-control__option--selected {
+  color: var(--health-color-on-secondary-container);
+  background: var(--health-color-secondary-container);
+  box-shadow: var(--health-elevation-1);
+}
+
+@media (max-width: 359px) {
+  button {
+    min-width: 82px;
+    padding-inline: 10px;
+    font-size: 0.8rem;
+  }
+}

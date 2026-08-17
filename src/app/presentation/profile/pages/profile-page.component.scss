@@ -1,0 +1,121 @@
+.profile-summary,
+.profile-facts,
+.profile-section,
+.session-card {
+  border: 1px solid var(--health-color-outline-variant);
+  border-radius: var(--health-shape-extra-large);
+  background: var(--health-color-surface-container-low);
+}
+
+.profile-summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--health-spacing-3);
+  padding: clamp(16px, 4vw, 24px);
+  margin-block: var(--health-spacing-6);
+}
+
+.profile-summary__avatar {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--health-shape-full);
+  color: var(--health-color-on-primary-container);
+  background: var(--health-color-primary-container);
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.profile-summary__identity {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.profile-summary__identity strong {
+  font-size: 1.12rem;
+}
+
+.profile-summary__identity span,
+.profile-facts span {
+  color: var(--health-color-on-surface-variant);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.profile-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-bottom: var(--health-spacing-8);
+  overflow: hidden;
+}
+
+.profile-facts div {
+  display: grid;
+  gap: var(--health-spacing-1);
+  min-width: 0;
+  padding: var(--health-spacing-4);
+  background: var(--health-color-surface-container-low);
+}
+
+.profile-facts strong {
+  overflow-wrap: anywhere;
+}
+
+.profile-section {
+  padding: clamp(16px, 4vw, 24px);
+}
+
+.profile-section + .profile-section {
+  margin-top: var(--health-spacing-6);
+}
+
+.profile-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--health-spacing-3);
+  margin-top: var(--health-spacing-4);
+}
+
+.session-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--health-spacing-4);
+  margin-top: var(--health-spacing-6);
+  padding: var(--health-spacing-4);
+}
+
+.session-card p {
+  margin: var(--health-spacing-1) 0 0;
+  color: var(--health-color-on-surface-variant);
+}
+
+@media (max-width: 560px) {
+  .profile-summary {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .profile-summary app-health-button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .profile-links {
+    grid-template-columns: 1fr;
+  }
+
+  .session-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 380px) {
+  .profile-facts {
+    grid-template-columns: 1fr;
+  }
+}

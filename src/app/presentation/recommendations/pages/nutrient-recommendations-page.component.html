@@ -1,0 +1,23 @@
+<ion-content [fullscreen]="true">
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Objetivos nutricionales"
+      [title]="isMaximum() ? 'Alternativas bajas en ' + label() : 'Alimentos con ' + label()"
+      [subtitle]="
+        isMaximum()
+          ? 'Compara opciones con menor aporte para mantenerte bajo tu límite.'
+          : 'Elige productos de tu catálogo que te ayuden a acercarte a tu meta.'
+      "
+      backHref="/app/wellness/nutrition"
+      backLabel="Volver a alimentación"
+    />
+    <section class="recommendations" aria-live="polite">
+      <app-product-recommendations
+        [nutrient]="nutrient()"
+        [preference]="isMaximum() ? 'low' : 'high'"
+        [title]="isMaximum() ? 'Opciones con menos ' + label() : 'Mejores fuentes de ' + label()"
+        [limit]="12"
+      />
+    </section>
+  </app-health-page-scaffold>
+</ion-content>

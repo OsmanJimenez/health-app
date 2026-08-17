@@ -1,0 +1,84 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.meal-plan {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--health-shape-extra-large);
+  color: var(--health-color-on-surface);
+  background: var(--health-color-surface-container-low);
+  box-shadow: var(--health-elevation-1);
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+header span,
+header h2 {
+  margin: 0;
+}
+header span {
+  color: var(--health-color-primary);
+  font-size: 0.72rem;
+  font-weight: 760;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+header h2 {
+  margin-top: 3px;
+  font-size: 1.25rem;
+}
+.meal-plan__timeline {
+  display: grid;
+}
+.meal-plan__moment {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 58px;
+}
+.meal-plan__moment:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 42px;
+  bottom: -10px;
+  left: 18px;
+  width: 2px;
+  background: var(--health-color-outline-variant);
+}
+.meal-plan__marker {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--health-color-on-surface-variant);
+  background: var(--health-color-surface-container-high);
+}
+.completed .meal-plan__marker {
+  color: var(--health-color-on-primary);
+  background: var(--health-color-primary);
+}
+.meal-plan__moment > div {
+  display: grid;
+}
+.meal-plan__moment small,
+.meal-plan__moment > span:last-child {
+  color: var(--health-color-on-surface-variant);
+  font-size: 0.76rem;
+}
+a {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--health-color-outline-variant);
+  color: var(--health-color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}

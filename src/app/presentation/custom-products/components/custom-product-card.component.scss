@@ -1,0 +1,38 @@
+:host {
+  display: block;
+}
+.visual {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--health-color-primary-container);
+  color: var(--health-color-on-primary-container);
+}
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.visual ion-icon {
+  font-size: 36px;
+}
+.copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--health-color-primary);
+}
+strong {
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+.nutrition {
+  margin-top: 4px;
+  color: var(--health-color-on-surface-variant);
+}

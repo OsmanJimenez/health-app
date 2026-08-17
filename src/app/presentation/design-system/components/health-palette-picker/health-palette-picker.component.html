@@ -1,0 +1,12 @@
+<ion-radio-group
+  [value]="value"
+  (ionChange)="changed($event.detail.value)"
+  aria-label="Color de acento"
+>
+  @for (option of options; track option.value) {
+    <ion-radio [value]="option.value" [attr.aria-label]="option.label">
+      <span class="swatch" [style.background]="option.color"></span>
+      <span class="name">{{ option.label }}</span>
+    </ion-radio>
+  }
+</ion-radio-group>

@@ -1,0 +1,86 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.tip {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+  min-height: 190px;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: var(--health-shape-extra-large);
+  color: var(--health-color-on-tertiary-container);
+  background: linear-gradient(
+    125deg,
+    var(--health-color-tertiary-container),
+    var(--health-color-secondary-container)
+  );
+}
+.tip::after {
+  content: '';
+  position: absolute;
+  right: -44px;
+  bottom: -65px;
+  width: 180px;
+  height: 180px;
+  border: 2px solid color-mix(in srgb, var(--health-color-tertiary) 20%, transparent);
+  border-radius: 50%;
+}
+.tip__sparkles {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+  color: var(--health-color-tertiary);
+  font-size: 1.5rem;
+}
+.tip__sparkles ion-icon:last-child {
+  margin-left: 14px;
+}
+.tip__copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 5px;
+}
+.tip__copy span {
+  color: var(--health-color-tertiary);
+  font-size: 0.72rem;
+  font-weight: 760;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.tip__copy h2,
+.tip__copy p {
+  margin: 0;
+}
+.tip__copy h2 {
+  font-size: 1.35rem;
+}
+.tip__copy p {
+  opacity: 0.78;
+}
+.tip__copy a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  color: inherit;
+  font-weight: 740;
+  text-decoration: none;
+}
+.tip app-health-share-button {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 360px) {
+  .tip {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .tip__sparkles {
+    display: none;
+  }
+}

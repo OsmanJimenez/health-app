@@ -1,0 +1,32 @@
+.privacy-content {
+  display: grid;
+  gap: var(--health-spacing-3);
+  margin-top: var(--health-spacing-5);
+  line-height: 1.65;
+}
+.privacy-content section {
+  padding: clamp(16px, 4vw, 24px);
+  border: 1px solid var(--health-color-outline-variant);
+  border-radius: var(--health-shape-large);
+  background: var(--health-color-surface-container-low);
+}
+.privacy-content h2,
+.privacy-content p {
+  margin: 0;
+}
+.privacy-content p + h2,
+.privacy-content h2 + p {
+  margin-top: var(--health-spacing-2);
+}
+.privacy-content section p {
+  color: var(--health-color-on-surface-variant);
+}
+.draft {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 999px;
+  justify-self: start;
+  background: var(--health-color-secondary-container);
+  color: var(--health-color-on-secondary-container);
+  font-weight: 700;
+}

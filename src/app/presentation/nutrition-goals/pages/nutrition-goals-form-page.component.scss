@@ -1,0 +1,39 @@
+form,
+.goal-card {
+  display: grid;
+  gap: var(--health-spacing-4);
+}
+
+.goal-card {
+  padding: clamp(var(--health-spacing-4), 4vw, var(--health-spacing-5));
+  border-radius: var(--health-shape-extra-large);
+  background: var(--health-color-surface-container-low);
+  border: 1px solid var(--health-color-outline-variant);
+}
+
+form {
+  gap: var(--health-spacing-4);
+  margin-top: var(--health-spacing-5);
+}
+
+.goal-card h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.goal-card app-health-text-field:last-child {
+  margin-bottom: var(--health-spacing-1);
+}
+.form-message {
+  margin: 0;
+  padding: var(--health-spacing-3) var(--health-spacing-4);
+  border-radius: var(--health-shape-large);
+  background: var(--health-color-error-container);
+}
+.form-message--error {
+  color: var(--health-color-error);
+}
+.save-button {
+  display: block;
+  width: 100%;
+}

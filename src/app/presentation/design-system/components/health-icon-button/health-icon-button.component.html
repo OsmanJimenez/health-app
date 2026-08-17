@@ -1,0 +1,10 @@
+<ion-button
+  fill="clear"
+  [class.health-icon-btn-tonal]="variant === 'tonal'"
+  [disabled]="disabled"
+  [attr.aria-label]="accessibleLabel"
+  [title]="accessibleLabel"
+  (click)="onClick()"
+>
+  <ion-icon slot="icon-only" [name]="icon" aria-hidden="true" />
+</ion-button>

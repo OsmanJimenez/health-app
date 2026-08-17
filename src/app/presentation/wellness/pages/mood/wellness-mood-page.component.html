@@ -1,0 +1,38 @@
+<ion-content [fullscreen]="true"
+  ><app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Bienestar emocional"
+      title="Estado de ánimo"
+      subtitle="Un registro breve puede ayudarte a reconocer patrones."
+      backHref="/app/wellness"
+      backLabel="Volver a bienestar"
+    />
+    @if (store.error()) {
+      <p class="wellness-error" role="alert">{{ store.error() }}</p>
+    }
+    <section class="wellness-module">
+      <div class="wellness-module__heading">
+        <span class="wellness-module__icon"><ion-icon name="happy-outline" /></span>
+        <div>
+          <p>Registro diario</p>
+          <h2>¿Cómo te sientes hoy?</h2>
+        </div>
+      </div>
+      <div class="moods" role="group" aria-label="Estado de ánimo">
+        @for (mood of moods; track mood.value) {
+          <button
+            type="button"
+            [class.selected]="store.day().mood === mood.value"
+            [attr.aria-pressed]="store.day().mood === mood.value"
+            [attr.aria-label]="mood.label"
+            [disabled]="store.status() === 'saving'"
+            (click)="store.setMood(mood.value)"
+          >
+            <span>{{ mood.icon }}</span
+            ><small>{{ mood.label }}</small>
+          </button>
+        }
+      </div>
+    </section>
+  </app-health-page-scaffold></ion-content
+>

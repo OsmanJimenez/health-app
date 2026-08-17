@@ -1,0 +1,149 @@
+{
+  "root": true,
+  "ignorePatterns": ["projects/**/*", "android/**/*", "www/**/*", "coverage/**/*"],
+  "overrides": [
+    {
+      "files": ["*.ts"],
+      "parserOptions": {
+        "project": ["tsconfig.json"],
+        "createDefaultProgram": true
+      },
+      "extends": [
+        "plugin:@angular-eslint/recommended",
+        "plugin:@angular-eslint/template/process-inline-templates",
+        "plugin:@typescript-eslint/recommended",
+        "plugin:@typescript-eslint/recommended-requiring-type-checking",
+        "plugin:import/recommended",
+        "plugin:import/typescript",
+        "prettier"
+      ],
+      "plugins": ["@typescript-eslint", "import"],
+      "settings": {
+        "import/resolver": {
+          "typescript": {
+            "project": "./tsconfig.json"
+          }
+        }
+      },
+      "rules": {
+        "@angular-eslint/component-class-suffix": ["error", { "suffixes": ["Page", "Component"] }],
+        "@angular-eslint/component-selector": [
+          "error",
+          { "type": "element", "prefix": "app", "style": "kebab-case" }
+        ],
+        "@angular-eslint/directive-selector": [
+          "error",
+          { "type": "attribute", "prefix": "app", "style": "camelCase" }
+        ],
+        "@typescript-eslint/no-explicit-any": "error",
+        "@typescript-eslint/no-unused-vars": "error",
+        "no-console": ["error", { "allow": ["error", "warn"] }],
+
+        "import/order": [
+          "error",
+          {
+            "groups": ["builtin", "external", "internal", "parent", "sibling", "index"],
+            "pathGroups": [
+              { "pattern": "@angular/**", "group": "external" },
+              { "pattern": "@ionic/**", "group": "external" },
+              { "pattern": "@capacitor/**", "group": "external" },
+              { "pattern": "@core/**", "group": "internal" },
+              { "pattern": "@data/**", "group": "internal" },
+              { "pattern": "@presentation/**", "group": "internal" },
+              { "pattern": "@env/**", "group": "internal" }
+            ],
+            "pathGroupsExcludedImportTypes": ["builtin"],
+            "newlines-between": "always",
+            "alphabetize": { "order": "asc", "caseInsensitive": true }
+          }
+        ],
+
+        "import/no-restricted-paths": [
+          "error",
+          {
+            "zones": [
+              {
+                "target": "./src/app/core",
+                "from": "./node_modules/@angular",
+                "message": "core must not depend on @angular"
+              },
+              {
+                "target": "./src/app/core",
+                "from": "./node_modules/@ionic",
+                "message": "core must not depend on @ionic"
+              },
+              {
+                "target": "./src/app/core",
+                "from": "./node_modules/@capacitor",
+                "message": "core must not depend on @capacitor"
+              },
+              {
+                "target": "./src/app/core",
+                "from": "./node_modules/@supabase",
+                "message": "core must not depend on @supabase"
+              },
+              {
+                "target": "./src/app/core",
+                "from": "./src/app/data",
+                "message": "core must not depend on data"
+              },
+              {
+                "target": "./src/app/core",
+                "from": "./src/app/presentation",
+                "message": "core must not depend on presentation"
+              },
+              {
+                "target": "./src/app/data",
+                "from": "./src/app/presentation",
+                "message": "data must not depend on presentation"
+              },
+              {
+                "target": "./src/app/presentation",
+                "from": "./src/app/data",
+                "message": "presentation must not depend on data"
+              },
+              {
+                "target": "./src/app/presentation",
+                "from": "./node_modules/@supabase",
+                "message": "presentation must not depend on @supabase"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["*.spec.ts"],
+      "rules": {
+        "@typescript-eslint/no-unsafe-call": "off",
+        "@typescript-eslint/no-unsafe-member-access": "off"
+      }
+    },
+    {
+      "files": ["database.types.ts"],
+      "rules": {
+        "@typescript-eslint/no-redundant-type-constituents": "off"
+      }
+    },
+    {
+      "files": ["src/app/presentation/auth/pages/*.ts"],
+      "rules": {
+        "@typescript-eslint/unbound-method": "off"
+      }
+    },
+    {
+      "files": ["src/app/presentation/profile/pages/*.ts"],
+      "rules": {
+        "@typescript-eslint/unbound-method": "off"
+      }
+    },
+    {
+      "files": ["*.html"],
+      "extends": [
+        "plugin:@angular-eslint/template/recommended",
+        "plugin:@angular-eslint/template/accessibility"
+      ],
+      "rules": {}
+    }
+  ]
+}

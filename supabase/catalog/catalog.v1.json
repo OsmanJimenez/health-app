@@ -1,0 +1,159 @@
+{
+  "catalogVersion": "1.0.0",
+  "generatedFrom": {
+    "name": "USDA FoodData Central",
+    "release": "Foundation Foods / SR Legacy",
+    "consultedAt": "2026-07-18",
+    "license": "CC0 1.0 Universal",
+    "url": "https://fdc.nal.usda.gov/",
+    "notes": "Selección curada. Los valores nutricionales corresponden a 100 g y conservan únicamente nutrientes informados por la fuente. Los nombres se tradujeron al español."
+  },
+  "nutrients": [
+    { "code": "energyKcal", "name": "Energía", "unit": "kilocalorie" },
+    { "code": "protein", "name": "Proteína", "unit": "gram" },
+    { "code": "carbohydrates", "name": "Carbohidratos", "unit": "gram" },
+    { "code": "fat", "name": "Grasas", "unit": "gram" },
+    { "code": "fiber", "name": "Fibra", "unit": "gram" },
+    { "code": "sugar", "name": "Azúcar", "unit": "gram" },
+    { "code": "sodium", "name": "Sodio", "unit": "milligram" }
+  ],
+  "categories": [
+    { "id": "10000000-0000-4000-8000-000000000001", "name": "Frutas", "slug": "frutas", "iconKey": "fruit" },
+    { "id": "10000000-0000-4000-8000-000000000002", "name": "Verduras", "slug": "verduras", "iconKey": "vegetable" },
+    { "id": "10000000-0000-4000-8000-000000000003", "name": "Cereales y granos", "slug": "cereales-y-granos", "iconKey": "grain" },
+    { "id": "10000000-0000-4000-8000-000000000004", "name": "Carnes", "slug": "carnes", "iconKey": "protein" },
+    { "id": "10000000-0000-4000-8000-000000000005", "name": "Pescados y mariscos", "slug": "pescados-y-mariscos", "iconKey": "fish" },
+    { "id": "10000000-0000-4000-8000-000000000006", "name": "Huevos", "slug": "huevos", "iconKey": "egg" },
+    { "id": "10000000-0000-4000-8000-000000000007", "name": "Lácteos", "slug": "lacteos", "iconKey": "dairy" },
+    { "id": "10000000-0000-4000-8000-000000000008", "name": "Bebidas", "slug": "bebidas", "iconKey": "drink" },
+    { "id": "10000000-0000-4000-8000-000000000009", "name": "Panadería", "slug": "panaderia", "iconKey": "bread" },
+    { "id": "10000000-0000-4000-8000-000000000010", "name": "Snacks", "slug": "snacks", "iconKey": "snack" },
+    { "id": "10000000-0000-4000-8000-000000000011", "name": "Comidas preparadas", "slug": "comidas-preparadas", "iconKey": "meal" },
+    { "id": "10000000-0000-4000-8000-000000000012", "name": "Otros", "slug": "otros", "iconKey": "other" }
+  ],
+  "brands": [],
+  "products": [
+    {
+      "id": "30000000-0000-4000-8000-000000000001",
+      "externalId": "fdc:171688",
+      "name": "Manzana con piel, cruda",
+      "description": "Alimento genérico. Fuente USDA FoodData Central, FDC 171688.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "reference": { "value": 100, "unit": "gram", "sourceUpdatedAt": "2019-04-01T00:00:00Z" },
+      "nutrients": { "energyKcal": 52, "protein": 0.26, "carbohydrates": 13.8, "fat": 0.17, "fiber": 2.4, "sugar": 10.4, "sodium": 1 },
+      "servings": [{ "id": "40000000-0000-4000-8000-000000000001", "label": "1 unidad mediana", "value": 182, "unit": "gram", "isDefault": true }]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000002",
+      "externalId": "fdc:173944",
+      "name": "Banano crudo",
+      "description": "Alimento genérico. Fuente USDA FoodData Central, FDC 173944.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "reference": { "value": 100, "unit": "gram", "sourceUpdatedAt": "2019-04-01T00:00:00Z" },
+      "nutrients": { "energyKcal": 89, "protein": 1.09, "carbohydrates": 22.8, "fat": 0.33, "fiber": 2.6, "sugar": 12.2, "sodium": 1 },
+      "servings": [{ "id": "40000000-0000-4000-8000-000000000002", "label": "1 unidad mediana", "value": 118, "unit": "gram", "isDefault": true }]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000003",
+      "externalId": "fdc:168878",
+      "name": "Arroz blanco de grano largo, cocido",
+      "description": "Arroz enriquecido cocido. Fuente USDA FoodData Central, FDC 168878.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "reference": { "value": 100, "unit": "gram", "sourceUpdatedAt": "2019-04-01T00:00:00Z" },
+      "nutrients": { "energyKcal": 130, "protein": 2.69, "carbohydrates": 28.2, "fat": 0.28, "fiber": 0.4, "sugar": 0.05, "sodium": 1 },
+      "servings": [{ "id": "40000000-0000-4000-8000-000000000003", "label": "1 taza", "value": 158, "unit": "gram", "isDefault": true }]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000004",
+      "externalId": "fdc:173904",
+      "name": "Avena regular o rápida, seca",
+      "description": "Cereal de avena sin fortificar. Fuente USDA FoodData Central, FDC 173904.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "reference": { "value": 100, "unit": "gram", "sourceUpdatedAt": "2019-04-01T00:00:00Z" },
+      "nutrients": { "energyKcal": 379, "protein": 13.2, "carbohydrates": 67.7, "fat": 6.52, "fiber": 10.1, "sugar": 0.99, "sodium": 6 },
+      "servings": [{ "id": "40000000-0000-4000-8000-000000000004", "label": "1 taza", "value": 81, "unit": "gram", "isDefault": true }]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000005",
+      "externalId": "fdc:171477",
+      "name": "Pechuga de pollo sin piel, asada",
+      "description": "Carne solamente, cocida y asada. Fuente USDA FoodData Central, FDC 171477.",
+      "categoryId": "10000000-0000-4000-8000-000000000004",
+      "verificationStatus": "verified",
+      "reference": { "value": 100, "unit": "gram", "sourceUpdatedAt": "2019-04-01T00:00:00Z" },
+      "nutrients": { "energyKcal": 165, "protein": 31, "carbohydrates": 0, "fat": 3.57, "fiber": 0, "sugar": 0, "sodium": 74 },
+      "servings": [{ "id": "40000000-0000-4000-8000-000000000005", "label": "1/2 pechuga sin piel ni hueso", "value": 86, "unit": "gram", "isDefault": true }]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000006",
+      "externalId": "fdc:173424",
+      "name": "Huevo entero cocido",
+      "description": "Huevo entero cocido duro. Fuente USDA FoodData Central, FDC 173424.",
+      "categoryId": "10000000-0000-4000-8000-000000000006",
+      "verificationStatus": "verified",
+      "reference": { "value": 100, "unit": "gram", "sourceUpdatedAt": "2019-04-01T00:00:00Z" },
+      "nutrients": { "energyKcal": 155, "protein": 12.6, "carbohydrates": 1.12, "fat": 10.6, "fiber": 0, "sugar": 1.12, "sodium": 124 },
+      "servings": [{ "id": "40000000-0000-4000-8000-000000000006", "label": "1 unidad grande", "value": 50, "unit": "gram", "isDefault": true }]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000007",
+      "externalId": "fdc:746782",
+      "name": "Leche entera",
+      "description": "Leche con 3,25 % de grasa y vitamina D añadida. Fuente USDA FoodData Central, FDC 746782.",
+      "categoryId": "10000000-0000-4000-8000-000000000007",
+      "verificationStatus": "verified",
+      "reference": { "value": 100, "unit": "gram", "sourceUpdatedAt": "2019-12-16T00:00:00Z" },
+      "nutrients": { "energyKcal": 60, "protein": 3.27, "carbohydrates": 4.63, "fat": 3.2, "sodium": 38 },
+      "servings": [{ "id": "40000000-0000-4000-8000-000000000007", "label": "1 taza", "value": 249, "unit": "gram", "isDefault": true }]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000008",
+      "externalId": "fdc:330137",
+      "name": "Yogur griego natural sin grasa",
+      "description": "Yogur griego natural. Fuente USDA FoodData Central, FDC 330137.",
+      "categoryId": "10000000-0000-4000-8000-000000000007",
+      "verificationStatus": "verified",
+      "reference": { "value": 100, "unit": "gram", "sourceUpdatedAt": "2019-04-01T00:00:00Z" },
+      "nutrients": { "energyKcal": 61, "protein": 10.3, "carbohydrates": 3.64, "fat": 0.37, "sodium": 36 },
+      "servings": [{ "id": "40000000-0000-4000-8000-000000000008", "label": "1 envase", "value": 170, "unit": "gram", "isDefault": true }]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000009",
+      "externalId": "fdc:169098",
+      "name": "Jugo de naranja crudo",
+      "description": "Jugo de naranja sin adiciones. Fuente USDA FoodData Central, FDC 169098.",
+      "categoryId": "10000000-0000-4000-8000-000000000008",
+      "verificationStatus": "verified",
+      "reference": { "value": 100, "unit": "gram", "sourceUpdatedAt": "2019-04-01T00:00:00Z" },
+      "nutrients": { "energyKcal": 45, "protein": 0.7, "carbohydrates": 10.4, "fat": 0.2, "fiber": 0.2, "sugar": 8.4, "sodium": 1 },
+      "servings": [{ "id": "40000000-0000-4000-8000-000000000009", "label": "1 taza", "value": 248, "unit": "gram", "isDefault": true }]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000010",
+      "externalId": "fdc:172688",
+      "name": "Pan integral comercial",
+      "description": "Pan de trigo integral preparado comercialmente. Fuente USDA FoodData Central, FDC 172688.",
+      "categoryId": "10000000-0000-4000-8000-000000000009",
+      "verificationStatus": "verified",
+      "reference": { "value": 100, "unit": "gram", "sourceUpdatedAt": "2019-04-01T00:00:00Z" },
+      "nutrients": { "energyKcal": 252, "protein": 12.4, "carbohydrates": 42.7, "fat": 3.5, "fiber": 6, "sugar": 4.34, "sodium": 455 },
+      "servings": [{ "id": "40000000-0000-4000-8000-000000000010", "label": "1 rebanada", "value": 32, "unit": "gram", "isDefault": true }]
+    }
+  ],
+  "retiredProductIds": [
+    "30000000-0000-4000-8000-000000000011", "30000000-0000-4000-8000-000000000012",
+    "30000000-0000-4000-8000-000000000013", "30000000-0000-4000-8000-000000000014",
+    "30000000-0000-4000-8000-000000000015", "30000000-0000-4000-8000-000000000016",
+    "30000000-0000-4000-8000-000000000017", "30000000-0000-4000-8000-000000000018",
+    "30000000-0000-4000-8000-000000000019", "30000000-0000-4000-8000-000000000020",
+    "30000000-0000-4000-8000-000000000021", "30000000-0000-4000-8000-000000000022",
+    "30000000-0000-4000-8000-000000000023", "30000000-0000-4000-8000-000000000024",
+    "30000000-0000-4000-8000-000000000025", "30000000-0000-4000-8000-000000000026",
+    "30000000-0000-4000-8000-000000000027", "30000000-0000-4000-8000-000000000028",
+    "30000000-0000-4000-8000-000000000029", "30000000-0000-4000-8000-000000000030"
+  ]
+}

@@ -1,0 +1,46 @@
+<ion-content>
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Preferencias"
+      title="Configuración"
+      subtitle="Ajusta la apariencia de la aplicación."
+      backHref="/app/profile"
+      backLabel="Volver al perfil"
+    />
+
+    <section class="settings-section">
+      <div class="settings-section__heading">
+        <p class="eyebrow">Apariencia</p>
+        <h2>Tu experiencia</h2>
+      </div>
+      <app-health-segmented-control
+        ariaLabel="Tema de la aplicación"
+        [options]="themeOptions"
+        [value]="theme.preference()"
+        (valueChange)="setTheme($event)"
+      />
+      <p>
+        {{
+          savingTheme() ? 'Guardando preferencia…' : 'La preferencia se sincroniza con tu cuenta.'
+        }}
+      </p>
+      @if (themeError()) {
+        <p class="settings-error" role="alert">{{ themeError() }}</p>
+      }
+      <h3>Color de acento</h3>
+      <app-health-palette-picker
+        [value]="theme.palette()"
+        (valueChange)="setPalette($event)"
+      />
+      @if (savingPalette()) {
+        <p role="status">Guardando color de acento…</p>
+      }
+    </section>
+
+    <section class="settings-section settings-section--info">
+      <p class="eyebrow">Información</p>
+      <h2>Health App</h2>
+      <p>Seguimiento nutricional descriptivo. No realiza diagnósticos médicos.</p>
+    </section>
+  </app-health-page-scaffold>
+</ion-content>

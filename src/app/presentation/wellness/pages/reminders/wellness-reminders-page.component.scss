@@ -1,0 +1,22 @@
+@use '../wellness-module';
+.reminders {
+  display: grid;
+}
+.reminders > div {
+  display: flex;
+  align-items: center;
+  gap: var(--health-spacing-2);
+  min-height: 64px;
+  border-bottom: 1px solid var(--health-color-outline-variant);
+}
+.reminders ion-checkbox {
+  flex: 1;
+  min-width: 0;
+}
+.reminders strong,
+.reminders small {
+  display: block;
+}
+.reminders small {
+  color: var(--health-color-on-surface-variant);
+}

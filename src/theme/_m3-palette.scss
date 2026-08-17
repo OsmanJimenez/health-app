@@ -1,0 +1,255 @@
+// _m3-palette.scss
+// Material Design 3 color roles for Health App (Spring Green seed #006C4C).
+// Applied via .health-theme-light and .health-theme-dark on <html>.
+
+@mixin health-m3-light-colors() {
+  --health-color-primary: #006c4c;
+  --health-color-on-primary: #ffffff;
+  --health-color-primary-container: #7ff7c7;
+  --health-color-on-primary-container: #002114;
+
+  --health-color-secondary: #506352;
+  --health-color-on-secondary: #ffffff;
+  --health-color-secondary-container: #d3e8d2;
+  --health-color-on-secondary-container: #0e1f12;
+
+  --health-color-tertiary: #3a656f;
+  --health-color-on-tertiary: #ffffff;
+  --health-color-tertiary-container: #beeaf6;
+  --health-color-on-tertiary-container: #001f26;
+
+  --health-color-surface: #fcfdf7;
+  --health-color-on-surface: #191c19;
+  --health-color-surface-variant: #dde5da;
+  --health-color-on-surface-variant: #414941;
+
+  --health-color-surface-container-lowest: #ffffff;
+  --health-color-surface-container-low: #f2f4ee;
+  --health-color-surface-container: #edefe8;
+  --health-color-surface-container-high: #e7e9e3;
+  --health-color-surface-container-highest: #e2e3de;
+
+  --health-color-outline: #717970;
+  --health-color-outline-variant: #c1c9be;
+
+  --health-color-error: #ba1a1a;
+  --health-color-on-error: #ffffff;
+  --health-color-error-container: #ffdad6;
+  --health-color-on-error-container: #410002;
+
+  --health-color-inverse-surface: #2e312e;
+  --health-color-inverse-on-surface: #f0f1ec;
+}
+
+@mixin health-m3-dark-colors() {
+  --health-color-primary: #00e472;
+  --health-color-on-primary: #003917;
+  --health-color-primary-container: #005225;
+  --health-color-on-primary-container: #63ff94;
+
+  --health-color-secondary: #b7ccb7;
+  --health-color-on-secondary: #233425;
+  --health-color-secondary-container: #394b3b;
+  --health-color-on-secondary-container: #d3e8d2;
+
+  --health-color-tertiary: #a2ceda;
+  --health-color-on-tertiary: #023640;
+  --health-color-tertiary-container: #214c57;
+  --health-color-on-tertiary-container: #beeaf6;
+
+  --health-color-surface: #111411;
+  --health-color-on-surface: #e2e3de;
+  --health-color-surface-variant: #414941;
+  --health-color-on-surface-variant: #c1c9be;
+
+  --health-color-surface-container-lowest: #0c0f0c;
+  --health-color-surface-container-low: #191c19;
+  --health-color-surface-container: #1d201d;
+  --health-color-surface-container-high: #282b27;
+  --health-color-surface-container-highest: #323632;
+
+  --health-color-outline: #8b9389;
+  --health-color-outline-variant: #414941;
+
+  --health-color-error: #ffb4ab;
+  --health-color-on-error: #690005;
+  --health-color-error-container: #93000a;
+  --health-color-on-error-container: #ffdad6;
+
+  --health-color-inverse-surface: #e2e3de;
+  --health-color-inverse-on-surface: #2e312e;
+}
+
+// Fallback before ThemeService applies a class on <html>
+:root {
+  @include health-m3-light-colors();
+}
+
+// Theme selectors must follow :root. Both selectors have the same specificity,
+// so declaring the fallback last would silently overwrite the selected theme.
+:root.health-theme-light {
+  @include health-m3-light-colors();
+}
+
+:root.health-theme-dark {
+  @include health-m3-dark-colors();
+}
+
+// User-selectable M3 tonal accents. Neutral surface roles stay stable so
+// changing personality never compromises hierarchy or readability.
+:root.health-theme-light.health-palette-blue {
+  --health-color-primary: #005ac1;
+  --health-color-on-primary: #ffffff;
+  --health-color-primary-container: #d8e2ff;
+  --health-color-on-primary-container: #001a41;
+  --health-color-secondary: #565e71;
+  --health-color-on-secondary: #ffffff;
+  --health-color-secondary-container: #dae2f9;
+  --health-color-on-secondary-container: #131c2b;
+  --health-color-tertiary: #705575;
+  --health-color-on-tertiary: #ffffff;
+  --health-color-tertiary-container: #fad8fd;
+  --health-color-on-tertiary-container: #28132e;
+}
+
+:root.health-theme-dark.health-palette-blue {
+  --health-color-primary: #adc6ff;
+  --health-color-on-primary: #002e69;
+  --health-color-primary-container: #004494;
+  --health-color-on-primary-container: #d8e2ff;
+  --health-color-secondary: #bec6dc;
+  --health-color-on-secondary: #283141;
+  --health-color-secondary-container: #3e4759;
+  --health-color-on-secondary-container: #dae2f9;
+  --health-color-tertiary: #ddbce0;
+  --health-color-on-tertiary: #3f2844;
+  --health-color-tertiary-container: #573e5c;
+  --health-color-on-tertiary-container: #fad8fd;
+}
+
+:root.health-theme-light.health-palette-violet {
+  --health-color-primary: #6f43c0;
+  --health-color-on-primary: #ffffff;
+  --health-color-primary-container: #ebddff;
+  --health-color-on-primary-container: #250059;
+  --health-color-secondary: #655a6f;
+  --health-color-on-secondary: #ffffff;
+  --health-color-secondary-container: #ecdef6;
+  --health-color-on-secondary-container: #21182a;
+  --health-color-tertiary: #805158;
+  --health-color-on-tertiary: #ffffff;
+  --health-color-tertiary-container: #ffd9dd;
+  --health-color-on-tertiary-container: #321018;
+}
+
+:root.health-theme-dark.health-palette-violet {
+  --health-color-primary: #d2bbff;
+  --health-color-on-primary: #3e008d;
+  --health-color-primary-container: #5723a6;
+  --health-color-on-primary-container: #ebddff;
+  --health-color-secondary: #d0c2da;
+  --health-color-on-secondary: #362d40;
+  --health-color-secondary-container: #4d4357;
+  --health-color-on-secondary-container: #ecdef6;
+  --health-color-tertiary: #f3b7be;
+  --health-color-on-tertiary: #4b252b;
+  --health-color-tertiary-container: #653a41;
+  --health-color-on-tertiary-container: #ffd9dd;
+}
+
+:root.health-theme-light.health-palette-coral {
+  --health-color-primary: #9c423f;
+  --health-color-on-primary: #ffffff;
+  --health-color-primary-container: #ffdad7;
+  --health-color-on-primary-container: #410006;
+  --health-color-secondary: #775654;
+  --health-color-on-secondary: #ffffff;
+  --health-color-secondary-container: #ffdad7;
+  --health-color-on-secondary-container: #2c1514;
+  --health-color-tertiary: #735b2e;
+  --health-color-on-tertiary: #ffffff;
+  --health-color-tertiary-container: #ffdea6;
+  --health-color-on-tertiary-container: #271900;
+}
+
+:root.health-theme-dark.health-palette-coral {
+  --health-color-primary: #ffb3ae;
+  --health-color-on-primary: #5f1315;
+  --health-color-primary-container: #7e2b2a;
+  --health-color-on-primary-container: #ffdad7;
+  --health-color-secondary: #e7bdb9;
+  --health-color-on-secondary: #442927;
+  --health-color-secondary-container: #5e3f3d;
+  --health-color-on-secondary-container: #ffdad7;
+  --health-color-tertiary: #e2c18d;
+  --health-color-on-tertiary: #402d04;
+  --health-color-tertiary-container: #594419;
+  --health-color-on-tertiary-container: #ffdea6;
+}
+
+// Additional Material 3 accent families. Surface and semantic roles remain
+// neutral; only the tonal accent roles change with user preference.
+@mixin health-accent-light($primary, $container, $on-container, $secondary) {
+  --health-color-primary: #{$primary};
+  --health-color-on-primary: #ffffff;
+  --health-color-primary-container: #{$container};
+  --health-color-on-primary-container: #{$on-container};
+  --health-color-secondary: #{$secondary};
+}
+
+@mixin health-accent-dark($primary, $on-primary, $container, $on-container, $secondary) {
+  --health-color-primary: #{$primary};
+  --health-color-on-primary: #{$on-primary};
+  --health-color-primary-container: #{$container};
+  --health-color-on-primary-container: #{$on-container};
+  --health-color-secondary: #{$secondary};
+}
+
+:root.health-theme-light.health-palette-teal {
+  @include health-accent-light(#006a60, #74f8e5, #00201c, #4a635f);
+}
+:root.health-theme-dark.health-palette-teal {
+  @include health-accent-dark(#53dbc9, #003731, #005048, #74f8e5, #b1ccc6);
+}
+:root.health-theme-light.health-palette-cyan {
+  @include health-accent-light(#006875, #9eeffd, #001f24, #4a6267);
+}
+:root.health-theme-dark.health-palette-cyan {
+  @include health-accent-dark(#82d3e0, #00363d, #004f59, #9eeffd, #b1cbd0);
+}
+:root.health-theme-light.health-palette-indigo {
+  @include health-accent-light(#465d91, #d9e2ff, #001944, #585e71);
+}
+:root.health-theme-dark.health-palette-indigo {
+  @include health-accent-dark(#afc6ff, #162f60, #2d4578, #d9e2ff, #c1c6dc);
+}
+:root.health-theme-light.health-palette-magenta {
+  @include health-accent-light(#8d3c82, #ffd7f5, #3a0034, #70566b);
+}
+:root.health-theme-dark.health-palette-magenta {
+  @include health-accent-dark(#ffacec, #561052, #713169, #ffd7f5, #dec0d5);
+}
+:root.health-theme-light.health-palette-rose {
+  @include health-accent-light(#9b405f, #ffd9e2, #3f001b, #765660);
+}
+:root.health-theme-dark.health-palette-rose {
+  @include health-accent-dark(#ffb1c8, #5f1131, #7d2947, #ffd9e2, #e5bdc8);
+}
+:root.health-theme-light.health-palette-orange {
+  @include health-accent-light(#8b5000, #ffdcba, #2c1600, #715b41);
+}
+:root.health-theme-dark.health-palette-orange {
+  @include health-accent-dark(#ffb86b, #492900, #693c00, #ffdcba, #dec2a1);
+}
+:root.health-theme-light.health-palette-amber {
+  @include health-accent-light(#745b00, #ffe174, #241a00, #695f3f);
+}
+:root.health-theme-dark.health-palette-amber {
+  @include health-accent-dark(#e8c441, #3c2f00, #574500, #ffe174, #d4c6a1);
+}
+:root.health-theme-light.health-palette-lime {
+  @include health-accent-light(#536500, #d4ef7c, #182000, #5d6245);
+}
+:root.health-theme-dark.health-palette-lime {
+  @include health-accent-dark(#b9d263, #2a3400, #3e4c00, #d4ef7c, #c6cba8);
+}

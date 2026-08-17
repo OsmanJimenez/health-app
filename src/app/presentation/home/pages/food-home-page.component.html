@@ -1,0 +1,218 @@
+<ion-content
+  ><ion-refresher slot="fixed" (ionRefresh)="refresh($event)"
+    ><ion-refresher-content
+  /></ion-refresher>
+  <app-health-page-scaffold>
+    <app-health-hero-header
+      eyebrow="Tu alimentación"
+      title="Resumen"
+      subtitle="Tu panorama diario, organizado como prefieras."
+    />
+
+    <app-health-date-navigator
+      [value]="store.selectedDate()"
+      [today]="today"
+      [max]="today"
+      [disabledNext]="store.isToday()"
+      (previous)="previous()"
+      (next)="next()"
+      (todaySelected)="goToToday()"
+      (dateSelected)="selectDate($event)"
+    />
+    @if (store.status() === 'loading') {
+      <app-health-state variant="loading" stateTitle="Cargando diario" />
+    } @else if (store.status() === 'error') {
+      <app-health-state
+        variant="error"
+        stateTitle="No pudimos cargar el diario"
+        [description]="store.error()"
+        hasAction
+        actionLabel="Reintentar"
+        (actionClicked)="store.retry()"
+      />
+    } @else if (store.day()) {
+      <app-health-dashboard-grid>
+        @if (store.isWidgetVisible('activity')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('activity')"
+            [style.order]="store.dashboardOrder('activity')"
+          >
+            <app-health-activity-widget [model]="activityWidget()" />
+          </app-health-dashboard-grid-item>
+        }
+
+        @if (store.isWidgetVisible('actions')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('actions')"
+            [style.order]="store.dashboardOrder('actions')"
+          >
+            <app-health-quick-actions-widget [model]="quickActionsWidget()" />
+          </app-health-dashboard-grid-item>
+        }
+
+        @if (store.isWidgetVisible('summary')) {
+          @if (summaryWidget(); as summary) {
+            <app-health-dashboard-grid-item
+              [size]="store.dashboardSize('summary')"
+              [style.order]="store.dashboardOrder('summary')"
+            >
+              <app-health-daily-summary-widget [model]="summary" />
+            </app-health-dashboard-grid-item>
+          }
+        }
+        @if (store.isWidgetVisible('calories')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('calories')"
+            [style.order]="store.dashboardOrder('calories')"
+          >
+            <app-health-energy-widget [model]="energyWidget()" />
+          </app-health-dashboard-grid-item>
+        }
+        @if (store.isWidgetVisible('protein')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('protein')"
+            [style.order]="store.dashboardOrder('protein')"
+          >
+            <app-health-protein-widget [model]="proteinWidget()" />
+          </app-health-dashboard-grid-item>
+        }
+        @if (store.isWidgetVisible('carbs')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('carbs')"
+            [style.order]="store.dashboardOrder('carbs')"
+          >
+            <app-health-carbohydrates-widget [model]="carbohydratesWidget()" />
+          </app-health-dashboard-grid-item>
+        }
+        @if (store.isWidgetVisible('fat')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('fat')"
+            [style.order]="store.dashboardOrder('fat')"
+          >
+            <app-health-fat-widget [model]="fatWidget()" />
+          </app-health-dashboard-grid-item>
+        }
+        @if (store.isWidgetVisible('goals')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('goals')"
+            [style.order]="store.dashboardOrder('goals')"
+          >
+            <app-health-goals-widget [model]="goalsWidget()" />
+          </app-health-dashboard-grid-item>
+        }
+        @if (store.isWidgetVisible('water')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('water')"
+            [style.order]="store.dashboardOrder('water')"
+          >
+            <app-health-water-widget
+              [model]="waterWidget()"
+              (addWater)="store.addWater()"
+              (removeWater)="store.removeWater()"
+            />
+          </app-health-dashboard-grid-item>
+        }
+        @if (store.isWidgetVisible('streak')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('streak')"
+            [style.order]="store.dashboardOrder('streak')"
+          >
+            <app-health-streak-widget [model]="streakWidget()" />
+          </app-health-dashboard-grid-item>
+        }
+        @if (store.isWidgetVisible('meal-plan')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('meal-plan')"
+            [style.order]="store.dashboardOrder('meal-plan')"
+          >
+            <app-health-meal-plan-widget [model]="mealPlanWidget()" />
+          </app-health-dashboard-grid-item>
+        }
+        @if (store.isWidgetVisible('reminders')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('reminders')"
+            [style.order]="store.dashboardOrder('reminders')"
+          >
+            <app-health-reminders-widget
+              [model]="remindersWidget()"
+              (reminderToggle)="store.toggleReminder($event)"
+            />
+          </app-health-dashboard-grid-item>
+        }
+        @if (store.isWidgetVisible('recent')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('recent')"
+            [style.order]="store.dashboardOrder('recent')"
+          >
+            <app-health-recent-widget [model]="recentWidget()" />
+          </app-health-dashboard-grid-item>
+        }
+        @if (store.isWidgetVisible('favorites')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('favorites')"
+            [style.order]="store.dashboardOrder('favorites')"
+          >
+            <app-health-favorites-widget [model]="favoritesWidget()" />
+          </app-health-dashboard-grid-item>
+        }
+        @if (store.isWidgetVisible('tips')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('tips')"
+            [style.order]="store.dashboardOrder('tips')"
+          >
+            <app-health-tip-widget [model]="tipWidget()" />
+          </app-health-dashboard-grid-item>
+        }
+        @if (store.isWidgetVisible('weekly')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('weekly')"
+            [style.order]="store.dashboardOrder('weekly')"
+          >
+            <app-health-weekly-widget [model]="weeklyWidget()" />
+          </app-health-dashboard-grid-item>
+        }
+        @if (store.isWidgetVisible('history')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('history')"
+            [style.order]="store.dashboardOrder('history')"
+          >
+            <app-health-history-widget [model]="historyWidget()" />
+          </app-health-dashboard-grid-item>
+        }
+        @if (store.isWidgetVisible('weight')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('weight')"
+            [style.order]="store.dashboardOrder('weight')"
+          >
+            <app-health-weight-widget [model]="weightWidget()" />
+          </app-health-dashboard-grid-item>
+        }
+        @if (store.isWidgetVisible('mood')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('mood')"
+            [style.order]="store.dashboardOrder('mood')"
+          >
+            <app-health-mood-widget [model]="moodWidget()" (moodSelected)="store.setMood($event)" />
+          </app-health-dashboard-grid-item>
+        }
+        @if (store.isWidgetVisible('profile')) {
+          <app-health-dashboard-grid-item
+            [size]="store.dashboardSize('profile')"
+            [style.order]="store.dashboardOrder('profile')"
+          >
+            <app-health-profile-widget [model]="profileWidget()" />
+          </app-health-dashboard-grid-item>
+        }
+      </app-health-dashboard-grid>
+      <ion-button class="customize-button" fill="clear" (click)="customizing.set(!customizing())">
+        {{ customizing() ? 'Listo' : 'Organizar inicio' }}
+      </ion-button>
+      @if (customizing()) {
+        <app-health-dashboard-customizer
+          [widgets]="store.dashboardWidgets()"
+          (visibilityChange)="setWidgetVisibility($event)"
+          (move)="moveWidget($event)"
+        />
+      }
+    }</app-health-page-scaffold
+></ion-content>

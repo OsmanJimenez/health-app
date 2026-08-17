@@ -1,0 +1,12 @@
+<ion-chip
+  [color]="selected ? 'primary' : undefined"
+  [outline]="!selected"
+  [disabled]="disabled"
+  [attr.aria-pressed]="selected"
+  (click)="toggle()"
+>
+  @if (icon) {
+    <ion-icon [name]="icon" aria-hidden="true" />
+  }
+  <ion-label>{{ chipLabel }}</ion-label>
+</ion-chip>

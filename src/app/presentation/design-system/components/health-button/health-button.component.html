@@ -1,0 +1,20 @@
+<ion-button
+  [class.health-btn-tonal]="variant === 'tonal'"
+  [class.health-btn-block]="block"
+  [fill]="fill"
+  [type]="type"
+  [disabled]="isDisabled"
+  [attr.aria-label]="ariaLabel"
+  [attr.aria-busy]="loading || null"
+  (click)="onClick()"
+>
+  @if (loading) {
+    <ion-spinner name="crescent" aria-hidden="true" />
+  } @else if (leadingIcon) {
+    <ion-icon slot="start" [name]="leadingIcon" aria-hidden="true" />
+  }
+  <span>{{ label }}</span>
+  @if (!loading && trailingIcon) {
+    <ion-icon slot="end" [name]="trailingIcon" aria-hidden="true" />
+  }
+</ion-button>

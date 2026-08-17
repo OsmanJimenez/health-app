@@ -1,0 +1,55 @@
+// _ionic-bridge.scss
+// Maps Health App M3 tokens to Ionic CSS variables.
+
+@mixin apply-ionic-bridge() {
+  --ion-font-family: Roboto, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --ion-color-primary: var(--health-color-primary);
+  --ion-color-primary-contrast: var(--health-color-on-primary);
+
+  --ion-color-secondary: var(--health-color-secondary);
+  --ion-color-secondary-contrast: var(--health-color-on-secondary);
+
+  --ion-color-danger: var(--health-color-error);
+  --ion-color-danger-contrast: var(--health-color-on-error);
+
+  --ion-background-color: var(--health-color-surface);
+  --ion-text-color: var(--health-color-on-surface);
+  --ion-card-background: var(--health-color-surface-container-low);
+  --ion-item-background: var(--health-color-surface);
+  --ion-border-color: var(--health-color-outline-variant);
+
+  --ion-toolbar-background: var(--health-color-surface-container);
+  --ion-toolbar-color: var(--health-color-on-surface);
+  --ion-tab-bar-background: var(--health-color-surface-container);
+  --ion-tab-bar-color: var(--health-color-on-surface-variant);
+  --ion-tab-bar-color-selected: var(--health-color-primary);
+}
+
+@mixin apply-ionic-bridge-light() {
+  @include apply-ionic-bridge();
+  --ion-color-primary-rgb: 0, 108, 76;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #005f43;
+  --ion-color-primary-tint: #1a7b5e;
+  --ion-color-secondary-rgb: 80, 99, 82;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #465748;
+  --ion-color-secondary-tint: #627365;
+  --ion-background-color-rgb: 252, 253, 247;
+  --ion-text-color-rgb: 25, 28, 25;
+}
+
+@mixin apply-ionic-bridge-dark() {
+  @include apply-ionic-bridge();
+  --ion-color-primary-rgb: 0, 228, 114;
+  --ion-color-primary-contrast-rgb: 0, 57, 23;
+  --ion-color-primary-shade: #00c964;
+  --ion-color-primary-tint: #1ae780;
+  --ion-color-secondary-rgb: 183, 204, 183;
+  --ion-color-secondary-contrast-rgb: 35, 52, 37;
+  --ion-color-secondary-shade: #a1b4a1;
+  --ion-color-secondary-tint: #bed1be;
+  --ion-background-color-rgb: 17, 20, 17;
+  --ion-text-color-rgb: 226, 227, 222;
+}

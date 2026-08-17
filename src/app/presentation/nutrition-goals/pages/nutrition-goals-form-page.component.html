@@ -1,0 +1,114 @@
+<ion-content [fullscreen]="true">
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Referencias personales"
+      title="Objetivos nutricionales"
+      subtitle="Los valores son referencias configuradas por ti; los nutrientes opcionales pueden quedar vacíos."
+      backHref="/app/wellness/goals"
+      backLabel="Volver a objetivos"
+    />
+    <form [formGroup]="form">
+      <section class="goal-card">
+        <h2>Energía</h2>
+        <app-health-text-field
+          fieldLabel="Calorías diarias (kcal)"
+          fieldType="number"
+          [min]="100"
+          [max]="10000"
+          [step]="1"
+          formControlName="energyKcal"
+          helpText="Referencia habitual: 1.200–3.000 kcal. Rango permitido: 100–10.000."
+          [errorMessage]="fieldError('energyKcal', 100, 10000)"
+          [forceError]="showValidation()"
+        />
+      </section>
+      <section class="goal-card">
+        <h2>Macronutrientes opcionales</h2>
+        <app-health-text-field
+          fieldLabel="Proteína (g)"
+          fieldType="number"
+          [min]="0.1"
+          [max]="2000"
+          [step]="0.1"
+          formControlName="protein"
+          helpText="Opcional · máximo 2.000 g."
+          [errorMessage]="fieldError('protein', 0.1, 2000)"
+          [forceError]="showValidation()"
+        />
+        <app-health-text-field
+          fieldLabel="Carbohidratos (g)"
+          fieldType="number"
+          [min]="0.1"
+          [max]="2000"
+          [step]="0.1"
+          formControlName="carbohydrates"
+          helpText="Opcional · máximo 2.000 g."
+          [errorMessage]="fieldError('carbohydrates', 0.1, 2000)"
+          [forceError]="showValidation()"
+        />
+        <app-health-text-field
+          fieldLabel="Grasas (g)"
+          fieldType="number"
+          [min]="0.1"
+          [max]="2000"
+          [step]="0.1"
+          formControlName="fat"
+          helpText="Opcional · máximo 2.000 g."
+          [errorMessage]="fieldError('fat', 0.1, 2000)"
+          [forceError]="showValidation()"
+        />
+      </section>
+      <section class="goal-card">
+        <h2>Otros nutrientes</h2>
+        <app-health-text-field
+          fieldLabel="Fibra · mínimo diario (g)"
+          fieldType="number"
+          [min]="0.1"
+          [max]="1000"
+          [step]="0.1"
+          formControlName="fiber"
+          helpText="Opcional · máximo 1.000 g."
+          [errorMessage]="fieldError('fiber', 0.1, 1000)"
+          [forceError]="showValidation()"
+        />
+        <app-health-text-field
+          fieldLabel="Azúcar · máximo diario (g)"
+          fieldType="number"
+          [min]="0.1"
+          [max]="1000"
+          [step]="0.1"
+          formControlName="sugar"
+          helpText="Opcional · máximo 1.000 g."
+          [errorMessage]="fieldError('sugar', 0.1, 1000)"
+          [forceError]="showValidation()"
+        />
+        <app-health-text-field
+          fieldLabel="Sodio · máximo diario (mg)"
+          fieldType="number"
+          [min]="1"
+          [max]="100000"
+          [step]="1"
+          formControlName="sodium"
+          helpText="Opcional · máximo 100.000 mg."
+          [errorMessage]="fieldError('sodium', 1, 100000)"
+          [forceError]="showValidation()"
+        />
+      </section>
+      @if (store.error()) {
+        <p class="form-message form-message--error" role="alert">{{ store.error() }}</p>
+      }
+      @if (showValidation() && form.invalid) {
+        <p class="form-message form-message--error" role="alert">
+          Revisa los campos marcados. Los valores fuera del rango permitido no se pueden guardar.
+        </p>
+      }
+      <app-health-button
+        class="save-button"
+        block
+        label="Guardar objetivos"
+        [loading]="store.saving()"
+        (clicked)="submit()"
+      />
+    </form>
+  </app-health-page-scaffold>
+</ion-content>

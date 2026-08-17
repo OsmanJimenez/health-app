@@ -1,0 +1,9 @@
+<main class="auth-page">
+  <section class="auth-card">
+    <h1>Validando enlace</h1>
+    <p role="status">Espera un momento…</p>
+    @if (store.error(); as error) {
+      <div class="auth-error" role="alert">{{ error.message }}</div>
+    }
+  </section>
+</main>

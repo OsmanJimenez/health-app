@@ -1,0 +1,37 @@
+<article class="goals-widget">
+  <header>
+    <div>
+      <span>Tus referencias</span>
+      <h2>Objetivos diarios</h2>
+    </div>
+    <app-health-share-button [text]="model.shareText" label="Copiar objetivos" />
+  </header>
+  @if (model.configured) {
+    <div class="goals-widget__overview">
+      <app-health-progress
+        mode="circular"
+        size="large"
+        [value]="model.averageProgress"
+        [accessibleLabel]="model.averageProgress + '% promedio'"
+      />
+      <div>
+        <strong>{{ model.reached }} de {{ model.total }}</strong
+        ><span>objetivos alcanzados</span
+        ><small>Promedio diario {{ model.averageProgress }}%</small>
+      </div>
+    </div>
+    <a [routerLink]="model.route"
+      >Revisar todos los objetivos <ion-icon name="chevron-forward-outline"
+    /></a>
+  } @else {
+    <div class="goals-widget__empty">
+      <ion-icon name="star-outline" />
+      <div>
+        <strong>Define tus referencias</strong><span>Personaliza energía y nutrientes.</span>
+      </div>
+    </div>
+    <a [routerLink]="model.editRoute"
+      >Configurar objetivos <ion-icon name="chevron-forward-outline"
+    /></a>
+  }
+</article>

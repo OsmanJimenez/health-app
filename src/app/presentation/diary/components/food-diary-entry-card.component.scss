@@ -1,0 +1,39 @@
+article {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--health-color-outline-variant);
+  border-radius: var(--health-shape-large);
+  background: var(--health-color-surface-container-lowest);
+}
+h3,
+p {
+  margin: 4px 0;
+}
+.source {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--health-color-primary-container);
+}
+small {
+  color: var(--health-color-on-surface-variant);
+}
+.actions {
+  display: flex;
+  align-items: flex-start;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 359px) {
+  article {
+    gap: var(--health-spacing-2);
+    padding: var(--health-spacing-3);
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}

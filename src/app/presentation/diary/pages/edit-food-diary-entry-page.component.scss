@@ -1,0 +1,20 @@
+.entry-form {
+  display: grid;
+  gap: var(--health-spacing-4);
+  margin-top: var(--health-spacing-5);
+}
+.entry-form__snapshot {
+  margin: 0;
+  color: var(--health-color-on-surface-variant);
+}
+.entry-form__card {
+  display: grid;
+  gap: var(--health-spacing-2);
+  padding: clamp(16px, 4vw, 24px);
+  border: 1px solid var(--health-color-outline-variant);
+  border-radius: var(--health-shape-extra-large);
+  background: var(--health-color-surface-container-low);
+}
+.error {
+  color: var(--health-color-error);
+}

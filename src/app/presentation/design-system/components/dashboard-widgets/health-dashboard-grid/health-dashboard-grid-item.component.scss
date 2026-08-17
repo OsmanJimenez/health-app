@@ -1,0 +1,24 @@
+:host {
+  display: block;
+  grid-column: span 12;
+  min-width: 0;
+}
+
+:host([data-size='medium']) {
+  grid-column: span 6;
+}
+
+:host([data-size='compact']) {
+  grid-column: span 4;
+}
+
+:host > * {
+  height: 100%;
+}
+
+@media (max-width: 559px) {
+  :host([data-size='medium']),
+  :host([data-size='compact']) {
+    grid-column: span 12;
+  }
+}

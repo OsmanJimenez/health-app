@@ -1,0 +1,26 @@
+<article>
+  <div>
+    <span class="source">{{ entry.sourceLabel }}</span>
+    <h3>{{ entry.name }}</h3>
+    @if (entry.brandName) {
+      <p>{{ entry.brandName }}</p>
+    }
+    <p>
+      {{ entry.quantityLabel }} · <strong>{{ entry.energyLabel }}</strong>
+    </p>
+    @if (entry.macrosLabel) {
+      <small>{{ entry.macrosLabel }}</small>
+    }
+  </div>
+  <div class="actions">
+    <ion-button fill="clear" aria-label="Editar registro" (click)="edit.emit(entry.id)"
+      ><ion-icon name="create-outline" /></ion-button
+    ><ion-button
+      fill="clear"
+      color="danger"
+      aria-label="Eliminar registro"
+      (click)="remove.emit(entry.id)"
+      ><ion-icon name="trash-outline"
+    /></ion-button>
+  </div>
+</article>

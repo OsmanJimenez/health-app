@@ -1,0 +1,30 @@
+<main class="auth-page">
+  <section class="auth-card">
+    <div class="auth-brand auth-brand--compact">
+      <img class="auth-brand__mark" src="assets/branding/icon.png" alt="Health App" />
+      <div>
+        <h1>Revisa tu correo</h1>
+        <p>
+          Enviamos un enlace de confirmación a <strong>{{ maskedEmail }}</strong
+          >. Ábrelo para activar tu cuenta.
+        </p>
+      </div>
+    </div>
+    @if (store.error(); as error) {
+      <div class="auth-error" role="alert">{{ error.message }}</div>
+    }
+    <div class="auth-actions">
+      <app-health-button
+        label="Reenviar confirmación"
+        (clicked)="resend()"
+        [disabled]="!email || cooldown() > 0"
+        [loading]="store.loadingAction() === 'resendConfirmation'"
+      />
+      @if (cooldown() > 0) {
+        <p role="status">Podrás reenviar en {{ cooldown() }} segundos.</p>
+      }
+      <app-health-button variant="text" label="Cambiar correo" (clicked)="changeEmail()" />
+    </div>
+    <nav class="auth-links"><a routerLink="/auth/login">Volver al login</a></nav>
+  </section>
+</main>

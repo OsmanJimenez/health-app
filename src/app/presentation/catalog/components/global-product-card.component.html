@@ -1,0 +1,27 @@
+<app-health-list-card [accessibleLabel]="product.name" (selected)="selected.emit(product.id)">
+  <span healthListVisual class="product-image">
+    @if (product.imageUrl && !imageFailed) {
+      <img
+        [src]="product.imageUrl"
+        [alt]="'Imagen de ' + product.name"
+        loading="lazy"
+        (error)="imageFailed = true"
+      />
+    } @else {
+      <app-product-food-icon
+        [iconKey]="product.iconKey"
+        [colorHex]="product.colorHex"
+        [label]="'Icono de ' + product.name"
+      />
+    }
+  </span>
+  <span class="product-copy">
+    <strong>{{ product.name }}</strong>
+    @if (product.brandName) {
+      <span>{{ product.brandName }}</span>
+    }
+    <span>{{ product.categoryName }}</span>
+    <span class="nutrition">{{ product.caloriesLabel }} · {{ product.referenceLabel }}</span>
+    <small>{{ product.verificationLabel }}</small>
+  </span>
+</app-health-list-card>

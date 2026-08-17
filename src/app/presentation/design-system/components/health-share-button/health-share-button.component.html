@@ -1,0 +1,33 @@
+<ion-button
+  class="share-button"
+  fill="clear"
+  type="button"
+  [attr.aria-label]="
+    status() === 'copied'
+      ? 'Información copiada al portapapeles'
+      : status() === 'error'
+        ? 'No se pudo copiar. Intentar nuevamente'
+        : label
+  "
+  [attr.title]="
+    status() === 'copied' ? 'Copiado' : status() === 'error' ? 'No se pudo copiar' : label
+  "
+  (click)="copy($event)"
+>
+  <ion-icon
+    [name]="
+      status() === 'copied'
+        ? 'checkmark-circle-outline'
+        : status() === 'error'
+          ? 'alert-circle-outline'
+          : 'share-outline'
+    "
+  />
+  <span class="sr-only" aria-live="polite">{{
+    status() === 'copied'
+      ? 'Información copiada al portapapeles'
+      : status() === 'error'
+        ? 'No se pudo copiar'
+        : label
+  }}</span>
+</ion-button>

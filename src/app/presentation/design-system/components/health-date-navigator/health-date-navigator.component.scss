@@ -1,0 +1,136 @@
+:host {
+  display: block;
+}
+
+.health-date-navigator {
+  display: grid;
+  gap: var(--health-spacing-2);
+  padding: var(--health-spacing-2);
+  border: 1px solid var(--health-color-outline-variant);
+  border-radius: var(--health-shape-extra-large);
+  background: var(--health-color-surface-container-low);
+}
+
+.health-date-navigator__toolbar {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+}
+
+.health-date-navigator__toolbar:has(.health-date-navigator__today) {
+  grid-template-columns: 44px minmax(0, 1fr) auto 44px;
+}
+
+ion-button {
+  margin: 0;
+  --color: var(--health-color-on-surface);
+}
+
+.health-date-navigator__date-button {
+  min-width: 0;
+  font-weight: 700;
+  --padding-start: var(--health-spacing-3);
+  --padding-end: var(--health-spacing-3);
+}
+
+.health-date-navigator__today {
+  min-height: 40px;
+  font-weight: 750;
+  --border-radius: var(--health-shape-full);
+  --background: var(--health-color-primary-container);
+  --color: var(--health-color-on-primary-container);
+  --padding-start: var(--health-spacing-3);
+  --padding-end: var(--health-spacing-3);
+}
+
+@media (max-width: 359px) {
+  .health-date-navigator__toolbar {
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+  }
+
+  .health-date-navigator__toolbar:has(.health-date-navigator__today) {
+    grid-template-columns: 40px minmax(0, 1fr) auto 40px;
+  }
+
+  .health-date-navigator__date-button {
+    font-size: 0.78rem;
+    --padding-start: var(--health-spacing-1);
+    --padding-end: var(--health-spacing-1);
+  }
+
+  .health-date-navigator__date-button ion-icon {
+    display: none;
+  }
+
+  .health-date-navigator__today {
+    --padding-start: var(--health-spacing-2);
+    --padding-end: var(--health-spacing-2);
+  }
+}
+
+.health-date-navigator__week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.health-date-navigator__day {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 52px;
+  padding: var(--health-spacing-1);
+  border: 0;
+  border-radius: var(--health-shape-large);
+  color: var(--health-color-on-surface-variant);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.health-date-navigator__day span {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 0.68rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  text-transform: capitalize;
+}
+
+.health-date-navigator__day b {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--health-shape-full);
+  color: var(--health-color-on-surface);
+  font-size: 0.9rem;
+}
+
+.health-date-navigator__day--today b {
+  outline: 1px solid var(--health-color-primary);
+  outline-offset: 2px;
+}
+
+.health-date-navigator__day--selected {
+  color: var(--health-color-on-primary-container);
+  background: var(--health-color-primary-container);
+}
+
+.health-date-navigator__day--selected b {
+  color: var(--health-color-on-primary);
+  background: var(--health-color-primary);
+}
+
+.health-date-navigator__day:focus-visible {
+  outline: 2px solid var(--health-color-primary);
+  outline-offset: 2px;
+}
+
+.health-date-navigator__day:disabled {
+  cursor: default;
+  opacity: 0.36;
+}

@@ -1,0 +1,27 @@
+<article class="energy">
+  <header>
+    <span><ion-icon name="flame-outline" />Energía</span>
+    <app-health-share-button [text]="model.shareText" label="Copiar energía" />
+  </header>
+  <a [routerLink]="model.route">
+    <div
+      class="energy__gauge"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      [attr.aria-valuenow]="model.progress"
+      aria-label="Progreso de energía"
+      [style.--value]="model.progress + '%'"
+    >
+      <div>
+        <strong>{{ model.consumedLabel }}</strong
+        ><small>{{ model.progress }}%</small>
+      </div>
+    </div>
+    <div class="energy__copy">
+      <span>{{ model.targetLabel ? 'Referencia ' + model.targetLabel : 'Sin referencia' }}</span>
+      <strong>{{ model.differenceLabel }}</strong>
+      <small>Ver alimentos que aportan energía <ion-icon name="chevron-forward-outline" /></small>
+    </div>
+  </a>
+</article>

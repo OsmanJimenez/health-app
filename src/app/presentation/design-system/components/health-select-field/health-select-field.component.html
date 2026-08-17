@@ -1,0 +1,13 @@
+<ion-select
+  fill="outline"
+  labelPlacement="stacked"
+  interface="popover"
+  [interfaceOptions]="interfaceOptions"
+  [label]="fieldLabel"
+  [value]="value"
+  [disabled]="disabled"
+  (ionChange)="changed($event.detail.value)"
+  (ionBlur)="touched()"
+>
+  <ng-content />
+</ion-select>

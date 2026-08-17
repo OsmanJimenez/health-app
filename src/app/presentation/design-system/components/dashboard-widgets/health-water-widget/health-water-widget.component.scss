@@ -1,0 +1,105 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.water {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  height: 100%;
+  min-height: 220px;
+  padding: 16px;
+  overflow: hidden;
+  border-radius: var(--health-shape-extra-large);
+  color: var(--health-color-on-tertiary-container);
+  background: linear-gradient(
+    180deg,
+    var(--health-color-tertiary-container),
+    color-mix(in srgb, var(--health-color-tertiary-container) 68%, var(--health-color-surface))
+  );
+}
+.water::after {
+  content: '';
+  position: absolute;
+  right: -30px;
+  bottom: -54px;
+  width: 180px;
+  height: 100px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--health-color-tertiary) 18%, transparent);
+  pointer-events: none;
+}
+header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+header > div {
+  display: grid;
+  gap: 2px;
+}
+header span,
+header small {
+  opacity: 0.72;
+}
+header strong {
+  font-size: 1.55rem;
+}
+.water__cups {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+}
+.water__cups span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 0.72;
+  border: 1px solid color-mix(in srgb, var(--health-color-on-tertiary-container) 22%, transparent);
+  border-radius: 4px 4px 9px 9px;
+  opacity: 0.45;
+}
+.water__cups .filled {
+  color: var(--health-color-on-tertiary);
+  background: var(--health-color-tertiary);
+  opacity: 1;
+}
+.water__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.water__actions button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--health-color-on-tertiary);
+  background: var(--health-color-tertiary);
+  font: inherit;
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+.water__actions button:disabled {
+  opacity: 0.35;
+}
+.water__actions span {
+  min-width: 42px;
+  font-weight: 750;
+  text-align: center;
+}
+a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}

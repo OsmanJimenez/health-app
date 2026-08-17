@@ -1,0 +1,29 @@
+<article class="protein">
+  <header>
+    <div>
+      <span>Proteína</span><strong>{{ model.consumedLabel }}</strong>
+    </div>
+    <span class="protein__icon"><ion-icon name="fitness-outline" /></span>
+    <app-health-share-button [text]="model.shareText" label="Copiar proteína" />
+  </header>
+  <div
+    class="protein__track"
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-valuenow]="model.progress"
+    aria-label="Progreso de proteína"
+  >
+    <span [style.width.%]="model.progress"></span>
+  </div>
+  <div class="protein__labels">
+    <span>{{ model.progress }}%</span><span>{{ model.targetLabel ?? 'Sin meta' }}</span>
+  </div>
+  <a [routerLink]="model.route">
+    <span
+      ><strong>{{ model.differenceLabel }}</strong
+      ><small>Encuentra productos ricos en proteína</small></span
+    >
+    <ion-icon name="chevron-forward-outline" />
+  </a>
+</article>

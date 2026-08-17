@@ -1,0 +1,145 @@
+<ion-content [fullscreen]="true">
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Tu seguimiento"
+      title="Progreso"
+      subtitle="Consulta tus objetivos y cómo evoluciona tu registro nutricional."
+      backHref="/app/wellness"
+      backLabel="Volver a bienestar"
+    >
+      @if (history.period()) {
+        <app-health-share-button
+          healthSubpageAction
+          [text]="report()"
+          label="Copiar resumen de progreso"
+        />
+      }
+    </app-health-subpage-header>
+    <section class="progress-intro">
+      <span class="progress-intro__icon" aria-hidden="true">✦</span>
+      <div>
+        <p class="progress-intro__eyebrow">Pequeños pasos, información real</p>
+        <h2>Tu progreso se construye día a día</h2>
+        <p>Configura objetivos y registra alimentos para ver tendencias reales.</p>
+      </div>
+    </section>
+    @if (history.status() === 'loading') {
+      <app-health-state variant="loading" stateTitle="Calculando tu progreso" />
+    } @else if (history.status() === 'error') {
+      <app-health-state
+        variant="error"
+        stateTitle="No pudimos cargar tu progreso"
+        [description]="history.error()"
+        hasAction
+        actionLabel="Reintentar"
+        (actionClicked)="retry()"
+      />
+    } @else if (history.period(); as period) {
+      <section class="progress-overview" aria-labelledby="overview-title">
+        <div class="progress-section-heading">
+          <div>
+            <p>Último periodo analizado</p>
+            <h2 id="overview-title">Tu panorama</h2>
+          </div>
+          <span>{{ dateLabel(period.range.start) }} – {{ dateLabel(period.range.end) }}</span>
+        </div>
+        <div class="progress-metrics">
+          <app-health-metric-card
+            label="Constancia"
+            [value]="completion() + ' %'"
+            [support]="
+              period.summary.loggedDayCount +
+              (period.summary.loggedDayCount === 1 ? ' día registrado' : ' días registrados')
+            "
+            icon="calendar-outline"
+            tone="primary"
+          />
+          <app-health-metric-card
+            [label]="period.summary.totalEntryCount === 1 ? 'Alimento' : 'Alimentos'"
+            [value]="number(period.summary.totalEntryCount)"
+            support="En el periodo"
+            icon="restaurant-outline"
+            tone="secondary"
+          />
+          <app-health-metric-card
+            label="Energía promedio"
+            [value]="number(averageEnergy()) + ' kcal'"
+            support="Por día registrado"
+            icon="flame-outline"
+            tone="tertiary"
+          />
+          <app-health-metric-card
+            label="Objetivos"
+            [value]="number(goalCount())"
+            [support]="goalCount() === 1 ? 'Referencia configurada' : 'Referencias configuradas'"
+            icon="nutrition-outline"
+            tone="primary"
+          />
+        </div>
+      </section>
+
+      @if (period.summary.loggedDayCount) {
+        <section class="progress-chart" aria-labelledby="energy-title">
+          <div class="progress-section-heading">
+            <div>
+              <p>Tendencia nutricional</p>
+              <h2 id="energy-title">Energía registrada</h2>
+            </div>
+            <a routerLink="/app/wellness/history">Ver detalle</a>
+          </div>
+          <app-health-trend-chart [points]="chartPoints()" label="Energía" unit="kcal" />
+        </section>
+      } @else {
+        <app-health-state
+          variant="empty"
+          stateTitle="Aún no hay una tendencia"
+          description="Registra alimentos en el diario para construir tu evolución."
+        />
+      }
+
+      <section class="today-progress" aria-labelledby="today-title">
+        <div class="progress-section-heading">
+          <div>
+            <p>Bienestar de hoy</p>
+            <h2 id="today-title">Señales actuales</h2>
+          </div>
+        </div>
+        <div class="progress-metrics">
+          <app-health-metric-card
+            label="Hidratación"
+            [value]="number(wellness.day().waterMl) + ' ml'"
+            [support]="'Meta: ' + number(wellness.day().waterTargetMl) + ' ml'"
+            icon="water-outline"
+            tone="secondary"
+          />
+          <app-health-metric-card
+            label="Peso"
+            [value]="
+              wellness.day().weightKg === null
+                ? 'Sin registro'
+                : number(wellness.day().weightKg ?? 0) + ' kg'
+            "
+            support="Seguimiento corporal"
+            icon="body-outline"
+            tone="tertiary"
+          />
+        </div>
+      </section>
+    }
+
+    <section class="progress-links" aria-label="Herramientas de progreso">
+      <app-health-action-tile
+        route="/app/wellness/goals"
+        icon="nutrition-outline"
+        title="Objetivos"
+        supportingText="Define tus referencias diarias"
+      />
+      <app-health-action-tile
+        route="/app/wellness/history"
+        icon="analytics-outline"
+        title="Historial detallado"
+        supportingText="Compara nutrientes, periodos y registros"
+      />
+    </section>
+  </app-health-page-scaffold>
+</ion-content>

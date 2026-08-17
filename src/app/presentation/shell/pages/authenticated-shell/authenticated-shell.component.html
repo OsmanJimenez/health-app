@@ -1,0 +1,59 @@
+<ion-router-outlet />
+
+<ion-footer class="app-navigation">
+  <ion-tab-bar aria-label="Navegación principal">
+    <!-- Home -->
+    <ion-tab-button
+      class="navigation-item"
+      tab="home"
+      routerLink="/app/home"
+      routerLinkActive="tab-selected"
+      aria-label="Inicio"
+    >
+      <ion-icon class="tab-icon" name="home-outline" />
+    </ion-tab-button>
+
+    <ion-tab-button
+      class="navigation-item"
+      tab="wellness"
+      routerLink="/app/wellness"
+      routerLinkActive="tab-selected"
+      aria-label="Bienestar"
+    >
+      <ion-icon class="tab-icon" name="heart-outline" />
+    </ion-tab-button>
+
+    <!-- Acción principal -->
+    <ion-tab-button
+      class="navigation-item navigation-item--main"
+      tab="diary"
+      routerLink="/app/diary"
+      routerLinkActive="tab-selected"
+      aria-label="Diario"
+    >
+      <span class="main-navigation-button">
+        <ion-icon class="tab-icon" name="restaurant-outline" />
+      </span>
+    </ion-tab-button>
+
+    <ion-tab-button
+      class="navigation-item"
+      tab="products"
+      routerLink="/app/products"
+      routerLinkActive="tab-selected"
+      aria-label="Productos"
+    >
+      <ion-icon class="tab-icon" name="basket-outline" />
+    </ion-tab-button>
+
+    <ion-tab-button
+      class="navigation-item"
+      tab="profile"
+      routerLink="/app/profile"
+      routerLinkActive="tab-selected"
+      aria-label="Perfil"
+    >
+      <ion-icon class="tab-icon" name="person-circle-outline" />
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-footer>

@@ -1,0 +1,288 @@
+<ion-content [fullscreen]="true">
+  <app-health-page-scaffold
+    ><main class="form-shell">
+      <app-health-subpage-header
+        eyebrow="Producto personal"
+        [title]="store.mode() === 'create' ? 'Crea tu producto' : 'Actualiza tu producto'"
+        subtitle="Completa los datos del empaque. Los campos opcionales pueden dejarse vacíos."
+        backHref="/app/products/mine"
+        backLabel="Cancelar y volver a mis productos"
+      />
+      @if (store.status() === 'loading') {
+        <app-health-state variant="loading" stateTitle="Cargando producto" />
+      } @else if (store.status() === 'notFound') {
+        <app-health-state variant="empty" stateTitle="Producto no disponible" />
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+          @if (store.error()) {
+            <div class="form-error" role="alert">{{ store.error()?.message }}</div>
+          }
+          @if (showValidation() && form.invalid) {
+            <div class="form-error" role="alert">
+              Hay campos incompletos o con valores fuera del rango permitido. Revisa las secciones
+              marcadas.
+            </div>
+          }
+          <section class="form-card">
+            <div class="section-heading">
+              <span>1</span>
+              <div>
+                <h2>Información básica</h2>
+                <p>Identifica el producto para encontrarlo fácilmente.</p>
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="wide">
+                <app-health-text-field fieldLabel="Nombre del producto" formControlName="name" />
+                @if (form.controls.name.invalid && form.controls.name.touched) {
+                  <p class="field-error">Escribe entre 2 y 120 caracteres.</p>
+                }
+              </div>
+              <app-health-select-field fieldLabel="Categoría" formControlName="categoryId">
+                @for (category of store.categories(); track category.id) {
+                  <ion-select-option [value]="category.id">{{ category.label }}</ion-select-option>
+                }
+              </app-health-select-field>
+              <app-health-text-field
+                fieldLabel="Marca (opcional)"
+                formControlName="customBrandName"
+              />
+              <div>
+                <app-health-text-field
+                  fieldLabel="Código de barras (opcional)"
+                  formControlName="barcode"
+                />
+                @if (form.controls.barcode.invalid && form.controls.barcode.touched) {
+                  <p class="field-error">Usa entre 8 y 14 dígitos.</p>
+                }
+              </div>
+              <app-health-textarea-field
+                class="wide"
+                fieldLabel="Descripción (opcional)"
+                [maxlength]="500"
+                formControlName="description"
+              />
+            </div>
+            <div class="visual-picker">
+              <div class="visual-preview">
+                <app-product-food-icon
+                  [iconKey]="form.controls.iconKey.value"
+                  [colorHex]="form.controls.colorHex.value"
+                  [label]="'Vista previa de ' + (form.controls.name.value || 'producto')"
+                />
+              </div>
+              <div class="visual-options">
+                <h3>Icono y color</h3>
+                <p>Se mostrarán cuando el producto no tenga fotografía.</p>
+                <app-health-icon-picker
+                  [value]="form.controls.iconKey.value"
+                  (valueChange)="form.controls.iconKey.setValue($event); form.markAsDirty()"
+                />
+                <div class="color-picker">
+                  <span>Color</span>
+                  <span class="color-swatches" role="group" aria-label="Color del icono">
+                    @for (color of colorPresets; track color) {
+                      <button
+                        type="button"
+                        class="color-swatch"
+                        [class.color-swatch--selected]="form.controls.colorHex.value === color"
+                        [style.background]="color"
+                        [attr.aria-label]="'Usar color ' + color"
+                        [attr.aria-pressed]="form.controls.colorHex.value === color"
+                        (click)="setColor(color)"
+                      ></button>
+                    }
+                  </span>
+                  <app-health-text-field
+                    fieldLabel="Color hexadecimal"
+                    formControlName="colorHex"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="image-picker">
+              <div class="preview">
+                @if (previewUrl) {
+                  <img [src]="previewUrl" alt="Vista previa de la fotografía" />
+                } @else {
+                  <ion-icon name="image-outline" /><span>Sin fotografía</span>
+                }
+              </div>
+              <div>
+                <h3>Fotografía</h3>
+                <p>JPG, JPEG, PNG o WebP · máximo 5 MB</p>
+                @if (imageName) {
+                  <p>
+                    <strong>{{ imageName }}</strong> · {{ imageSize }}
+                  </p>
+                }
+                <input
+                  #fileInput
+                  hidden
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  (change)="imageSelected($event)"
+                />
+                <ion-button fill="outline" type="button" (click)="fileInput.click()">
+                  {{ previewUrl ? 'Cambiar fotografía' : 'Seleccionar fotografía' }}
+                </ion-button>
+                @if (previewUrl) {
+                  <ion-button
+                    fill="clear"
+                    type="button"
+                    (click)="store.product()?.imageUrl ? removeExistingImage() : clearImage()"
+                  >
+                    Quitar
+                  </ion-button>
+                }
+                @if (imageError) {
+                  <p class="field-error" role="alert">{{ imageError }}</p>
+                }
+                @if (store.imageMessage()) {
+                  <p class="field-error" role="alert">{{ store.imageMessage() }}</p>
+                }
+              </div>
+            </div>
+          </section>
+          <section class="form-card">
+            <div class="section-heading">
+              <span>2</span>
+              <div>
+                <h2>Referencia nutricional</h2>
+                <p>Indica a qué cantidad corresponden los nutrientes.</p>
+              </div>
+            </div>
+            <div class="field-grid">
+              <app-health-text-field
+                fieldLabel="Cantidad"
+                fieldType="number"
+                formControlName="referenceValue"
+              />
+              <app-health-select-field fieldLabel="Unidad" formControlName="referenceUnit">
+                @for (unit of units; track unit.value) {
+                  <ion-select-option [value]="unit.value">{{ unit.label }}</ion-select-option>
+                }
+              </app-health-select-field>
+            </div>
+          </section>
+          <section class="form-card">
+            <div class="section-heading">
+              <span>3</span>
+              <div>
+                <h2>Nutrientes</h2>
+                <p>Los campos vacíos se guardan como “no informado”, no como cero.</p>
+              </div>
+            </div>
+            <div class="nutrient-grid">
+              <app-health-text-field
+                fieldLabel="Energía (kcal)"
+                fieldType="number"
+                formControlName="energyKcal"
+              />
+              <app-health-text-field
+                fieldLabel="Proteína (g)"
+                fieldType="number"
+                formControlName="protein"
+              />
+              <app-health-text-field
+                fieldLabel="Carbohidratos (g)"
+                fieldType="number"
+                formControlName="carbohydrates"
+              />
+              <app-health-text-field
+                fieldLabel="Grasas (g)"
+                fieldType="number"
+                formControlName="fat"
+              />
+              <app-health-text-field
+                fieldLabel="Fibra (g)"
+                fieldType="number"
+                formControlName="fiber"
+              />
+              <app-health-text-field
+                fieldLabel="Azúcar (g)"
+                fieldType="number"
+                formControlName="sugar"
+              />
+              <app-health-text-field
+                fieldLabel="Sodio (mg)"
+                fieldType="number"
+                formControlName="sodium"
+              />
+            </div>
+          </section>
+          <section class="form-card">
+            <div class="section-heading portions">
+              <span>4</span>
+              <div>
+                <h2>Porciones</h2>
+                <p>Agrega equivalencias como “1 taza” o “1 paquete”.</p>
+              </div>
+              <ion-button
+                fill="outline"
+                type="button"
+                (click)="addServing()"
+                [disabled]="form.controls.servings.length >= 10"
+              >
+                <ion-icon name="add-outline" />Agregar
+              </ion-button>
+            </div>
+            <div formArrayName="servings" class="servings">
+              @for (group of form.controls.servings.controls; track $index; let i = $index) {
+                <div [formGroupName]="i" class="serving-row">
+                  <app-health-text-field
+                    class="serving-label"
+                    fieldLabel="Etiqueta"
+                    formControlName="label"
+                  />
+                  <app-health-text-field
+                    fieldLabel="Cantidad"
+                    fieldType="number"
+                    formControlName="value"
+                  />
+                  <app-health-select-field fieldLabel="Unidad" formControlName="unit">
+                    @for (unit of units; track unit.value) {
+                      <ion-select-option [value]="unit.value">{{ unit.label }}</ion-select-option>
+                    }
+                  </app-health-select-field>
+                  <ion-checkbox
+                    labelPlacement="end"
+                    formControlName="isDefault"
+                    (ionChange)="defaultChanged(i, $event.detail.checked)"
+                    >Predeterminada</ion-checkbox
+                  >
+                  <ion-button
+                    fill="clear"
+                    type="button"
+                    aria-label="Eliminar porción"
+                    (click)="removeServing(i)"
+                  >
+                    <ion-icon name="trash-outline" />
+                  </ion-button>
+                </div>
+              } @empty {
+                <div class="empty-portions">
+                  <ion-icon name="restaurant-outline" />
+                  <p>No necesitas agregar porciones si no aparecen en el empaque.</p>
+                </div>
+              }
+            </div>
+          </section>
+          <div class="sticky-action">
+            <div>
+              <strong>{{
+                store.mode() === 'create' ? '¿Todo listo?' : 'Guarda tus cambios'
+              }}</strong
+              ><span>Revisaremos los campos antes de guardar.</span>
+            </div>
+            <app-health-button
+              block
+              [label]="store.mode() === 'create' ? 'Crear producto' : 'Guardar cambios'"
+              [loading]="store.status() === 'saving'"
+              (clicked)="save()"
+            />
+          </div>
+        </form>
+      }</main
+  ></app-health-page-scaffold>
+</ion-content>

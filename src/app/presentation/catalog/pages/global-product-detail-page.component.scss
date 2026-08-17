@@ -1,0 +1,58 @@
+.hero {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  margin-top: var(--health-spacing-5);
+  margin-bottom: var(--health-spacing-5);
+  border-radius: var(--health-shape-extra-large);
+  background: var(--health-color-surface-container-high);
+}
+.placeholder {
+  height: 260px;
+  min-height: 220px;
+  overflow: hidden;
+}
+.gallery {
+  display: flex;
+  overflow-x: auto;
+  gap: var(--health-spacing-2);
+  margin-top: var(--health-spacing-2);
+}
+.gallery img {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: var(--health-shape-small);
+}
+.detail-actions {
+  margin-top: var(--health-spacing-3);
+}
+.surface {
+  margin-top: var(--health-spacing-4);
+  padding: clamp(16px, 4vw, 24px);
+  border: 1px solid var(--health-color-outline-variant);
+  border-radius: var(--health-shape-large);
+  background: var(--health-color-surface-container-low);
+}
+.verification {
+  background: var(--health-color-surface-container-high);
+}
+.nutrients {
+  margin: 0;
+}
+.nutrients div {
+  min-height: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--health-color-outline);
+  gap: var(--health-spacing-4);
+}
+dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+li {
+  margin-block: var(--health-spacing-2);
+}

@@ -1,0 +1,28 @@
+<article class="meal-plan">
+  <header>
+    <div>
+      <span>Plan del día</span>
+      <h2>{{ model.completedCount }} de {{ model.moments.length }} momentos</h2>
+    </div>
+    <app-health-share-button [text]="model.shareText" label="Copiar plan de comidas" />
+  </header>
+  <div class="meal-plan__timeline">
+    @for (moment of model.moments; track moment.label) {
+      <div class="meal-plan__moment" [class.completed]="moment.completed">
+        <span class="meal-plan__marker"
+          ><ion-icon [name]="moment.completed ? 'checkmark-circle-outline' : 'restaurant-outline'"
+        /></span>
+        <div>
+          <strong>{{ moment.label }}</strong
+          ><small>{{
+            moment.completed
+              ? moment.entryCount + (moment.entryCount === 1 ? ' alimento' : ' alimentos')
+              : 'Pendiente'
+          }}</small>
+        </div>
+        <span>{{ moment.energyLabel }}</span>
+      </div>
+    }
+  </div>
+  <a [routerLink]="model.route">Gestionar el diario <ion-icon name="chevron-forward-outline" /></a>
+</article>

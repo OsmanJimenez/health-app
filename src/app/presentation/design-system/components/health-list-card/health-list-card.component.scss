@@ -1,0 +1,53 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.health-list-card {
+  width: 100%;
+  min-width: 0;
+  --background: var(--health-color-surface-container-low);
+  --border-radius: var(--health-shape-large);
+  --color: var(--health-color-on-surface);
+  --detail-icon-color: var(--health-color-on-surface-variant);
+  --detail-icon-opacity: 1;
+  --inner-padding-end: var(--health-spacing-3);
+  --min-height: 124px;
+  --padding-start: var(--health-spacing-3);
+  border: 1px solid var(--health-color-outline-variant);
+  border-radius: var(--health-shape-large);
+  overflow: hidden;
+  transition:
+    transform var(--health-motion-duration-short) var(--health-motion-easing-standard),
+    box-shadow var(--health-motion-duration-medium) var(--health-motion-easing-standard);
+}
+
+.health-list-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--health-elevation-1);
+}
+
+.health-list-card__visual {
+  width: 88px;
+  height: 88px;
+  overflow: hidden;
+  border-radius: var(--health-shape-medium);
+  background: var(--health-color-surface-container-high);
+}
+
+.health-list-card__content {
+  min-width: 0;
+  width: 100%;
+  padding-block: var(--health-spacing-3);
+}
+
+@media (max-width: 420px) {
+  .health-list-card {
+    --min-height: 108px;
+  }
+
+  .health-list-card__visual {
+    width: 72px;
+    height: 72px;
+  }
+}

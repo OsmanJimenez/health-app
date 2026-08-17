@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+.health-progress-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--health-spacing-2);
+  width: 100%;
+}
+
+ion-progress-bar {
+  width: 100%;
+  --background: var(--health-color-surface-variant);
+  --progress-background: var(--health-color-primary);
+  border-radius: var(--health-shape-full);
+  height: 4px;
+}
+
+.health-circular-progress {
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--health-color-primary) var(--progress),
+    var(--health-color-surface-variant) 0
+  );
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+}
+
+.health-progress-support {
+  color: var(--health-color-on-surface-variant);
+  margin: 0;
+}

@@ -1,0 +1,29 @@
+<ion-content [fullscreen]="true">
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Tu catálogo"
+      [title]="title"
+      [subtitle]="description"
+      backHref="/app/products"
+      backLabel="Volver a productos"
+    />
+    @if (status() === 'loading') {
+      <app-health-state variant="loading" stateTitle="Cargando productos" />
+    } @else if (status() === 'error') {
+      <app-health-state
+        variant="error"
+        stateTitle="No pudimos cargar los productos"
+        hasAction
+        (actionClicked)="load()"
+      />
+    } @else {
+      <section class="list">
+        @for (product of products(); track product.key) {
+          <app-available-product-card [product]="product" (selected)="open($event)" />
+        } @empty {
+          <app-health-state variant="empty" [stateTitle]="emptyTitle" />
+        }
+      </section>
+    }
+  </app-health-page-scaffold>
+</ion-content>

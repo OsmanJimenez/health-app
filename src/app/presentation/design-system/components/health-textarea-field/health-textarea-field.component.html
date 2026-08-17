@@ -1,0 +1,11 @@
+<ion-textarea
+  fill="outline"
+  labelPlacement="floating"
+  [autoGrow]="true"
+  [label]="fieldLabel"
+  [maxlength]="maxlength"
+  [value]="value"
+  [disabled]="disabled"
+  (ionInput)="changed($event.detail.value ?? '')"
+  (ionBlur)="touched()"
+/>

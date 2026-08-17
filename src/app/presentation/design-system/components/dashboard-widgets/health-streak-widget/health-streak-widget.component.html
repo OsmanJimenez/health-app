@@ -1,0 +1,21 @@
+<article class="streak">
+  <header>
+    <div>
+      <span>Constancia</span>
+      <h2>
+        <ion-icon name="flame-outline" />{{ model.count }} {{ model.count === 1 ? 'día' : 'días' }}
+      </h2>
+    </div>
+    <app-health-share-button [text]="model.shareText" label="Copiar racha" />
+  </header>
+  <div class="streak__week">
+    @for (day of model.days; track day.date) {
+      <span [class.registered]="day.registered" [class.selected]="day.selected"
+        ><small>{{ day.weekday }}</small
+        ><strong>{{ day.day }}</strong
+        ><ion-icon [name]="day.registered ? 'checkmark-circle-outline' : 'ellipse-outline'"
+      /></span>
+    }
+  </div>
+  <a [routerLink]="model.route">Explorar historial <ion-icon name="chevron-forward-outline" /></a>
+</article>

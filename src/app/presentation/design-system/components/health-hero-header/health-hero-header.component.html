@@ -1,0 +1,14 @@
+<header class="health-hero-header">
+  <div class="health-hero-header__copy">
+    @if (eyebrow) {
+      <p class="health-hero-header__eyebrow">{{ eyebrow }}</p>
+    }
+    <h1>{{ title }}</h1>
+    @if (subtitle) {
+      <p class="health-hero-header__subtitle">{{ subtitle }}</p>
+    }
+  </div>
+  <div class="health-hero-header__actions">
+    <ng-content select="[healthHeroAction]" />
+  </div>
+</header>

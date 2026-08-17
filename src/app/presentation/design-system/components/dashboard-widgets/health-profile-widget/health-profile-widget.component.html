@@ -1,0 +1,48 @@
+<article class="profile-widget">
+  <header>
+    <div class="profile-widget__identity">
+      <span class="profile-widget__avatar" aria-hidden="true">{{ model.initials }}</span>
+      <div>
+        <span>Tu espacio personal</span>
+        <h2>{{ model.displayName }}</h2>
+      </div>
+    </div>
+    <app-health-share-button [text]="model.shareText" label="Copiar resumen del perfil" />
+  </header>
+
+  <div class="profile-widget__goal">
+    <span class="profile-widget__goal-icon" aria-hidden="true">
+      <ion-icon name="flag-outline" />
+    </span>
+    <span>
+      <small>Objetivo actual</small>
+      <strong>{{ model.goalLabel }}</strong>
+    </span>
+  </div>
+
+  <dl class="profile-widget__facts">
+    <div>
+      <dt>Actividad</dt>
+      <dd>{{ model.activityLabel }}</dd>
+    </div>
+    <div>
+      <dt>Peso</dt>
+      <dd>{{ model.weightLabel }}</dd>
+    </div>
+    <div>
+      <dt>Estatura</dt>
+      <dd>{{ model.heightLabel }}</dd>
+    </div>
+  </dl>
+
+  <footer>
+    <a [routerLink]="model.route">
+      Ver perfil
+      <ion-icon name="chevron-forward-outline" />
+    </a>
+    <a class="profile-widget__edit" [routerLink]="model.editRoute">
+      <ion-icon name="create-outline" />
+      Editar
+    </a>
+  </footer>
+</article>

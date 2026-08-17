@@ -1,0 +1,334 @@
+@use '../../../../theme/form-fields' as fields;
+
+.auth-page {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(
+      circle at 85% 8%,
+      color-mix(in srgb, var(--health-color-tertiary-container) 48%, transparent),
+      transparent 32rem
+    ),
+    radial-gradient(
+      circle at 8% 92%,
+      color-mix(in srgb, var(--health-color-primary-container) 38%, transparent),
+      transparent 28rem
+    ),
+    var(--health-color-surface);
+}
+
+.profile-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.auth-page.profile-page {
+  display: block;
+  width: min(100%, 800px);
+  min-height: 100%;
+  margin-inline: auto;
+  padding: var(--health-spacing-6) var(--health-spacing-4)
+    calc(var(--health-spacing-8) + env(safe-area-inset-bottom));
+  background: var(--health-color-surface);
+}
+
+.profile-page .profile-content {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.auth-card {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 560px);
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid var(--health-color-outline-variant);
+  border-radius: var(--health-shape-extra-large);
+  background: color-mix(in srgb, var(--health-color-surface-container-low) 96%, transparent);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--health-color-on-surface) 9%, transparent);
+  box-sizing: border-box;
+}
+
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--health-color-primary),
+    var(--health-color-tertiary),
+    var(--health-color-primary)
+  );
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.auth-splash-logo {
+  display: block;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 20px;
+  border-radius: 28px;
+  object-fit: cover;
+  box-shadow: var(--health-elevation-2);
+}
+
+.auth-brand--compact {
+  margin-bottom: 20px;
+}
+
+.auth-brand--compact .auth-brand__mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  font-size: 1.05rem;
+}
+
+.auth-brand--compact h1,
+.auth-brand--compact p {
+  margin: 0;
+}
+
+.auth-brand__mark,
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  background: var(--health-color-primary-container);
+  color: var(--health-color-on-primary-container);
+  font-size: 1.35rem;
+  font-weight: 750;
+}
+
+img.auth-brand__mark {
+  display: block;
+  object-fit: cover;
+  padding: 0;
+}
+
+.profile-intro {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.profile-intro h1,
+.profile-intro p {
+  margin: 0;
+}
+
+.profile-sign-out {
+  margin-bottom: var(--health-spacing-6);
+}
+
+.step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: var(--health-color-on-surface-variant);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.step-indicator span {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--health-color-surface-container-highest);
+}
+
+.step-indicator span::after {
+  content: '';
+  display: block;
+  width: var(--step-progress, 33%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--health-color-primary);
+  transition: width var(--health-motion-duration-long) var(--health-motion-easing-emphasized);
+}
+
+.auth-card h1 {
+  margin: 0 0 8px;
+}
+
+.auth-card p {
+  color: var(--health-color-on-surface-variant);
+}
+
+.auth-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+  min-width: 0;
+}
+
+.auth-form > * {
+  width: 100%;
+  min-width: 0;
+}
+
+.auth-form ion-checkbox {
+  max-width: 100%;
+}
+
+.auth-form ion-checkbox::part(container) {
+  flex: none;
+}
+
+.auth-form ion-checkbox::part(label) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.form-section-title {
+  margin: 8px 0 -4px;
+  color: var(--health-color-on-surface-variant);
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.palette-fieldset {
+  min-width: 0;
+  margin: 4px 0;
+  padding: 0;
+  border: 0;
+}
+
+.palette-fieldset legend {
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.auth-form ion-item {
+  @include fields.health-field-item();
+  @include fields.health-field-invalid();
+}
+
+.auth-field {
+  @include fields.health-field-item();
+  @include fields.health-field-invalid();
+}
+
+.auth-password-field ion-input {
+  --padding-end: 48px;
+}
+
+.auth-password-field ion-button {
+  position: absolute;
+  z-index: 2;
+  right: 4px;
+  bottom: 3px;
+  margin: 0;
+  color: var(--health-color-primary);
+}
+
+.auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--health-color-outline-variant);
+}
+
+.auth-actions app-health-button:first-of-type:not(:last-of-type) {
+  margin-right: auto;
+}
+
+.auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.auth-links a {
+  color: var(--health-color-primary);
+}
+
+.auth-terms {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.auth-terms ion-checkbox {
+  margin-top: 2px;
+}
+
+.auth-terms p {
+  margin: 0;
+  color: var(--health-color-on-surface-variant);
+  line-height: 1.45;
+}
+
+.auth-terms a {
+  color: var(--health-color-primary);
+  font-weight: 700;
+}
+
+.auth-error {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--health-color-error-container);
+  color: var(--health-color-on-error-container);
+}
+
+.auth-success {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--health-color-secondary-container);
+}
+
+@media (max-width: 360px) {
+  .auth-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .auth-page {
+    place-items: start center;
+    padding-inline: 12px;
+  }
+  .auth-card {
+    padding: 24px 18px;
+  }
+  .profile-links {
+    grid-template-columns: 1fr;
+  }
+  .auth-actions {
+    display: grid;
+  }
+  .auth-actions app-health-button {
+    width: 100%;
+  }
+}

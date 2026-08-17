@@ -1,0 +1,79 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.favorites {
+  display: grid;
+  gap: 14px;
+  height: 100%;
+  padding: 16px;
+  border-radius: var(--health-shape-extra-large);
+  color: var(--health-color-on-primary-container);
+  background: var(--health-color-primary-container);
+}
+.favorites header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.favorites header > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 760;
+}
+.favorites__mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.favorites__mosaic a {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px;
+  border-radius: var(--health-shape-large);
+  color: inherit;
+  background: color-mix(in srgb, var(--health-color-surface) 38%, transparent);
+  text-decoration: none;
+}
+.favorites__mosaic a.featured {
+  grid-column: 1 / -1;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+.favorites__mosaic app-product-food-icon {
+  width: 44px;
+  height: 44px;
+}
+.favorites__mosaic span {
+  display: grid;
+  min-width: 0;
+}
+.favorites__mosaic strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.favorites__mosaic small {
+  opacity: 0.72;
+}
+.favorites__all {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+.favorites__empty {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border-radius: var(--health-shape-large);
+  background: color-mix(in srgb, var(--health-color-surface) 38%, transparent);
+}
+.favorites__empty span {
+  opacity: 0.72;
+}

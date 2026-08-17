@@ -1,0 +1,125 @@
+:host {
+  display: block;
+}
+.recommendations {
+  min-width: 0;
+  padding: clamp(var(--health-spacing-3), 4vw, var(--health-spacing-5));
+  border: 1px solid var(--health-color-outline-variant);
+  border-radius: var(--health-radius-lg);
+  background: var(--health-color-surface-container);
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+header > div {
+  min-width: 0;
+}
+header p {
+  margin: 0 0 0.25rem;
+  color: var(--ion-color-primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+header > ion-icon {
+  font-size: 1.8rem;
+  color: var(--ion-color-primary);
+}
+.intro {
+  color: var(--health-color-on-surface-variant);
+  margin: 0.55rem 0 1rem;
+}
+.grid {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+article {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 3.25rem 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem;
+  border-radius: var(--health-radius-lg);
+  background: var(--health-color-surface);
+  border: 1px solid var(--health-color-outline-variant);
+}
+article > ion-button {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+}
+app-product-food-icon {
+  align-self: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  overflow: hidden;
+  border-radius: var(--health-radius-md);
+}
+.copy {
+  min-width: 0;
+}
+.copy span {
+  color: var(--ion-color-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+h3 {
+  margin: 0.15rem 0;
+  font-size: 1rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.copy p {
+  margin: 0.2rem 0 0;
+  color: var(--health-color-on-surface-variant);
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+.copy strong {
+  font-size: 0.85rem;
+}
+.state {
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--health-color-on-surface-variant);
+}
+.error {
+  color: var(--ion-color-danger);
+}
+small {
+  display: block;
+  margin-top: 1rem;
+  color: var(--health-color-on-surface-variant);
+}
+@media (max-width: 380px) {
+  article {
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+  }
+  app-product-food-icon {
+    width: 44px;
+    height: 44px;
+  }
+  article > ion-button {
+    grid-column: 2;
+    justify-self: end;
+  }
+}

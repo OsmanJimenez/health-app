@@ -1,0 +1,327 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Design System</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="gallery">
+    <!-- Identity -->
+    <section class="gallery-section">
+      <div class="identity-block">
+        <h1 class="health-headline-medium">Health App</h1>
+        <p class="health-body-medium">Color semilla provisional: #006C4C</p>
+      </div>
+    </section>
+
+    <!-- Theme selector -->
+    <section class="gallery-section" aria-label="Selector de tema">
+      <h2 class="health-label-large gallery-section__title">Tema</h2>
+      <div class="theme-selector">
+        <app-health-button variant="tonal" label="Sistema" (clicked)="setTheme('system')" />
+        <app-health-button variant="tonal" label="Claro" (clicked)="setTheme('light')" />
+        <app-health-button variant="tonal" label="Oscuro" (clicked)="setTheme('dark')" />
+      </div>
+    </section>
+
+    <!-- Palette -->
+    <section class="gallery-section" aria-label="Paleta semántica">
+      <h2 class="health-label-large gallery-section__title">Paleta semántica</h2>
+      <div class="palette-grid">
+        <div
+          class="palette-swatch"
+          style="
+            background-color: var(--health-color-primary);
+            color: var(--health-color-on-primary);
+          "
+        >
+          <span>primary</span>
+        </div>
+        <div
+          class="palette-swatch"
+          style="
+            background-color: var(--health-color-primary-container);
+            color: var(--health-color-on-primary-container);
+          "
+        >
+          <span>primary-container</span>
+        </div>
+        <div
+          class="palette-swatch"
+          style="
+            background-color: var(--health-color-secondary);
+            color: var(--health-color-on-secondary);
+          "
+        >
+          <span>secondary</span>
+        </div>
+        <div
+          class="palette-swatch"
+          style="
+            background-color: var(--health-color-surface);
+            color: var(--health-color-on-surface);
+          "
+        >
+          <span>surface</span>
+        </div>
+        <div
+          class="palette-swatch"
+          style="
+            background-color: var(--health-color-surface-variant);
+            color: var(--health-color-on-surface-variant);
+          "
+        >
+          <span>surface-variant</span>
+        </div>
+        <div
+          class="palette-swatch"
+          style="background-color: var(--health-color-error); color: var(--health-color-on-error)"
+        >
+          <span>error</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="gallery-section" aria-label="Tipografía">
+      <h2 class="health-label-large gallery-section__title">Tipografía</h2>
+      <p class="health-display-medium">Display M</p>
+      <p class="health-headline-large">Headline L</p>
+      <p class="health-headline-medium">Headline M</p>
+      <p class="health-title-large">Title L</p>
+      <p class="health-title-medium">Title M</p>
+      <p class="health-body-large">
+        Body L — Texto de ejemplo con contenido largo para verificar el interlineado y la
+        legibilidad en pantallas estrechas.
+      </p>
+      <p class="health-body-medium">Body M</p>
+      <p class="health-body-small">Body S</p>
+      <p class="health-label-large">Label L</p>
+      <p class="health-label-medium">Label M</p>
+      <p class="health-label-small">Label S</p>
+    </section>
+
+    <!-- Spacing -->
+    <section class="gallery-section" aria-label="Espaciado">
+      <h2 class="health-label-large gallery-section__title">Espaciado</h2>
+      <div class="spacing-demo">
+        @for (token of spacingTokens; track token.name) {
+          <div class="spacing-row">
+            <div class="spacing-row__bar" [style.width]="token.value"></div>
+            <span class="health-label-small spacing-row__label">
+              {{ token.name }} — {{ token.value }}
+            </span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Shapes -->
+    <section class="gallery-section" aria-label="Formas">
+      <h2 class="health-label-large gallery-section__title">Formas</h2>
+      <div class="shape-demo">
+        @for (token of shapeTokens; track token.name) {
+          <div class="shape-swatch" [style.border-radius]="token.value">
+            <span>{{ token.label }}</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Elevation -->
+    <section class="gallery-section" aria-label="Elevación">
+      <h2 class="health-label-large gallery-section__title">Elevación</h2>
+      <div class="elevation-demo">
+        @for (level of elevationLevels; track level) {
+          <div
+            class="elevation-swatch"
+            [style.box-shadow]="'var(--health-elevation-' + level + ')'"
+          >
+            <span>{{ level }}</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Buttons -->
+    <section class="gallery-section" aria-label="Botones">
+      <h2 class="health-label-large gallery-section__title">Botones</h2>
+      <div class="gallery-section__row">
+        <app-health-button variant="filled" label="Filled" />
+        <app-health-button variant="tonal" label="Tonal" />
+        <app-health-button variant="outlined" label="Outlined" />
+        <app-health-button variant="text" label="Text" />
+      </div>
+      <div class="gallery-section__row">
+        <app-health-button variant="filled" label="Con icono" leadingIcon="add-outline" />
+        <app-health-button variant="filled" label="Cargando" [loading]="true" />
+        <app-health-button variant="filled" label="Disabled" [disabled]="true" />
+      </div>
+      <div class="gallery-section__row">
+        <app-health-button
+          variant="filled"
+          label="Texto muy largo que no debería romper el layout en pantallas estrechas"
+        />
+      </div>
+    </section>
+
+    <!-- Icon buttons -->
+    <section class="gallery-section" aria-label="Botones de icono">
+      <h2 class="health-label-large gallery-section__title">Icon Buttons</h2>
+      <div class="gallery-section__row">
+        <app-health-icon-button icon="heart-outline" accessibleLabel="Me gusta" />
+        <app-health-icon-button icon="share-outline" accessibleLabel="Compartir" variant="tonal" />
+        <app-health-icon-button icon="trash-outline" accessibleLabel="Eliminar" [disabled]="true" />
+      </div>
+    </section>
+
+    <!-- Text fields -->
+    <section class="gallery-section" aria-label="Campos de texto">
+      <h2 class="health-label-large gallery-section__title">Campos de texto</h2>
+      <div class="gallery-section__col">
+        <app-health-text-field fieldLabel="Nombre" placeholder="Escribe tu nombre" />
+        <app-health-text-field
+          fieldLabel="Email"
+          fieldType="email"
+          helpText="Usaremos este correo para notificaciones"
+        />
+        <app-health-text-field fieldLabel="Con error" errorMessage="Este campo es requerido" />
+        <app-health-text-field fieldLabel="Deshabilitado" [disabled]="true" />
+      </div>
+    </section>
+
+    <!-- Chips -->
+    <section class="gallery-section" aria-label="Chips">
+      <h2 class="health-label-large gallery-section__title">Chips</h2>
+      <div class="gallery-chip-group" role="group" aria-label="Filtros de ejemplo">
+        <app-health-chip
+          chipLabel="Vegetariano"
+          [selected]="chipSelected"
+          (selectionChange)="chipSelected = $event"
+        />
+        <app-health-chip chipLabel="Sin gluten" icon="leaf-outline" />
+        <app-health-chip chipLabel="Deshabilitado" [disabled]="true" />
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <section class="gallery-section" aria-label="Tarjetas">
+      <h2 class="health-label-large gallery-section__title">Tarjetas</h2>
+      <app-health-card
+        title="Tarjeta elevada"
+        subtitle="Subtítulo de ejemplo"
+        header="Encabezado"
+        variant="elevated"
+      >
+        <p class="health-body-medium">Contenido proyectado dentro de la tarjeta.</p>
+      </app-health-card>
+      <app-health-card
+        title="Tarjeta interactiva"
+        subtitle="Haz clic para activar"
+        variant="filled"
+        [interactive]="true"
+        (cardClicked)="onCardClick()"
+      />
+    </section>
+
+    <!-- Page composition -->
+    <section class="gallery-section" aria-label="Composición de página">
+      <h2 class="health-label-large gallery-section__title">Página y fecha</h2>
+      <app-health-hero-header
+        eyebrow="Tu bienestar"
+        title="Resumen"
+        subtitle="Miércoles, 19 de julio"
+      />
+      <app-health-date-navigator
+        [value]="galleryDate"
+        [today]="galleryDate"
+        [max]="galleryDate"
+        [disabledNext]="true"
+        (dateSelected)="selectGalleryDate($event)"
+      />
+    </section>
+
+    <!-- Metrics -->
+    <section class="gallery-section" aria-label="Métricas">
+      <h2 class="health-label-large gallery-section__title">Métricas</h2>
+      <div class="gallery-section__row">
+        <app-health-metric-card
+          label="Energía"
+          value="1.420 kcal"
+          icon="flame-outline"
+          tone="primary"
+        />
+        <app-health-metric-card label="Proteína" value="82 g" icon="fitness-outline" />
+        <app-health-metric-card label="Grasas" value="48 g" icon="water-outline" tone="tertiary" />
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section class="gallery-section" aria-label="Indicadores de progreso">
+      <h2 class="health-label-large gallery-section__title">Progreso</h2>
+      <app-health-progress
+        mode="linear"
+        [value]="65"
+        accessibleLabel="Progreso al 65%"
+        supportText="65% completado"
+      />
+      <app-health-progress mode="linear" [indeterminate]="true" accessibleLabel="Cargando" />
+      <div class="gallery-section__row">
+        <app-health-progress mode="circular" [value]="40" accessibleLabel="40%" size="small" />
+        <app-health-progress mode="circular" [value]="70" accessibleLabel="70%" size="medium" />
+        <app-health-progress
+          mode="circular"
+          [indeterminate]="true"
+          accessibleLabel="Cargando"
+          size="large"
+        />
+      </div>
+    </section>
+
+    <!-- Dashboard widgets -->
+    <section class="gallery-section" aria-labelledby="dashboard-widgets-title">
+      <h2 id="dashboard-widgets-title" class="health-label-large gallery-section__title">
+        Widgets del inicio
+      </h2>
+      <app-health-dashboard-grid>
+        <app-health-dashboard-grid-item size="wide">
+          <app-health-activity-widget [model]="activityWidget" />
+        </app-health-dashboard-grid-item>
+        <app-health-dashboard-grid-item size="wide">
+          <app-health-quick-actions-widget [model]="quickActionsWidget" />
+        </app-health-dashboard-grid-item>
+        <app-health-dashboard-grid-item size="wide">
+          <app-health-daily-summary-widget [model]="summaryWidget" />
+        </app-health-dashboard-grid-item>
+      </app-health-dashboard-grid>
+    </section>
+
+    <!-- States -->
+    <section class="gallery-section" aria-label="Estados">
+      <h2 class="health-label-large gallery-section__title">Estados</h2>
+      <app-health-state
+        variant="empty"
+        stateTitle="Sin resultados"
+        description="No hay elementos que mostrar todavía."
+      />
+      <app-health-state
+        variant="error"
+        stateTitle="Ocurrió un error"
+        description="No se pudo completar la operación."
+        [hasAction]="true"
+        actionLabel="Reintentar"
+        (actionClicked)="onRetry()"
+      />
+      <app-health-state
+        variant="loading"
+        stateTitle="Cargando"
+        description="Por favor espera un momento."
+      />
+      <app-health-state
+        variant="success"
+        stateTitle="¡Listo!"
+        description="La operación se completó correctamente."
+      />
+    </section>
+  </div>
+</ion-content>

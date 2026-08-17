@@ -1,0 +1,56 @@
+<ion-content [fullscreen]="true"
+  ><app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Hábitos"
+      title="Rutinas"
+      subtitle="Crea recordatorios concretos que acompañen tus objetivos."
+      backHref="/app/wellness"
+      backLabel="Volver a bienestar"
+    />
+    @if (store.error()) {
+      <p class="wellness-error" role="alert">{{ store.error() }}</p>
+    }
+    @if (validationError()) {
+      <p class="wellness-error" role="alert">{{ validationError() }}</p>
+    }
+    <section class="wellness-module">
+      <div class="wellness-module__heading">
+        <span class="wellness-module__icon"><ion-icon name="alarm-outline" /></span>
+        <div>
+          <p>Nueva rutina</p>
+          <h2>Programa un recordatorio</h2>
+        </div>
+      </div>
+      <div class="wellness-module__form">
+        <app-health-text-field fieldLabel="Nombre" [(ngModel)]="title" /><app-health-text-field
+          fieldLabel="Hora"
+          fieldType="time"
+          [(ngModel)]="time"
+        /><app-health-button
+          label="Agregar rutina"
+          [loading]="store.status() === 'saving'"
+          (clicked)="add()"
+        />
+      </div>
+      <div class="reminders">
+        @for (reminder of store.reminders(); track reminder.id) {
+          <div>
+            <ion-checkbox
+              [checked]="reminder.active"
+              (ionChange)="store.toggleReminder(reminder.id)"
+              ><strong>{{ reminder.title }}</strong
+              ><small>{{ reminder.time }}</small></ion-checkbox
+            ><ion-button
+              fill="clear"
+              aria-label="Eliminar recordatorio"
+              (click)="store.removeReminder(reminder.id)"
+              ><ion-icon name="trash-outline"
+            /></ion-button>
+          </div>
+        } @empty {
+          <p>No tienes recordatorios todavía.</p>
+        }
+      </div>
+    </section>
+  </app-health-page-scaffold></ion-content
+>

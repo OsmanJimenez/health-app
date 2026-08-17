@@ -1,0 +1,50 @@
+.editor-card,
+.sections-card {
+  padding: clamp(16px, 4vw, 24px);
+  border-radius: var(--health-shape-extra-large);
+  background: var(--health-color-surface-container-low);
+  border: 1px solid var(--health-color-outline-variant);
+  margin-top: var(--health-spacing-5);
+}
+.section-heading p,
+.section-heading h2 {
+  margin: 0;
+}
+.section-heading p {
+  color: var(--health-color-primary);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.section-heading h2 {
+  margin: var(--health-spacing-1) 0 var(--health-spacing-4);
+}
+.editor-actions,
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--health-spacing-2);
+}
+.editor-actions {
+  margin-top: var(--health-spacing-3);
+}
+.section-item {
+  --background: var(--health-color-surface-container);
+  --border-radius: var(--health-shape-large);
+  margin-top: var(--health-spacing-2);
+}
+.empty {
+  text-align: center;
+  padding: 24px;
+}
+.error {
+  color: var(--health-color-error);
+}
+@media (max-width: 520px) {
+  .item-actions {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+  }
+}

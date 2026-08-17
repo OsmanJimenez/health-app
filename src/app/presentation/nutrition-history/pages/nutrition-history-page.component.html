@@ -1,0 +1,219 @@
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content />
+  </ion-refresher>
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Tu evolución"
+      title="Historial"
+      subtitle="Observa tus registros y tendencias a lo largo del tiempo."
+      backHref="/app/wellness"
+      backLabel="Volver a bienestar"
+    >
+      @if (store.period()) {
+        <app-health-share-button
+          healthSubpageAction
+          [text]="rangeReport()"
+          label="Copiar historial del periodo"
+        />
+      }
+    </app-health-subpage-header>
+
+    <section class="filters" aria-labelledby="period-title">
+      <div class="filters__heading">
+        <div>
+          <p>Ventana de análisis</p>
+          <h2 id="period-title">Elige un periodo</h2>
+        </div>
+        <ion-icon name="calendar-outline" />
+      </div>
+      <ion-segment
+        [scrollable]="true"
+        [value]="store.preset()"
+        (ionChange)="preset($any($event).detail.value)"
+      >
+        @for (item of presets; track item.value) {
+          <ion-segment-button [value]="item.value"
+            ><ion-label>{{ item.label }}</ion-label></ion-segment-button
+          >
+        }
+      </ion-segment>
+      <details [open]="store.preset() === 'custom'">
+        <summary>Rango personalizado</summary>
+        <form class="custom" (ngSubmit)="customRange()">
+          <app-health-date-field
+            label="Desde"
+            [(ngModel)]="customStart"
+            name="start"
+            [max]="today"
+          />
+          <app-health-date-field label="Hasta" [(ngModel)]="customEnd" name="end" [max]="today" />
+          <ion-button type="submit">Aplicar rango</ion-button>
+          @if (customError) {
+            <small class="custom-error" role="alert">{{ customError }}</small>
+          }
+          <small>Máximo 366 días; no se permiten fechas futuras.</small>
+        </form>
+      </details>
+    </section>
+
+    @if (store.status() === 'loading') {
+      <app-health-state variant="loading" stateTitle="Calculando historial" />
+    } @else if (store.status() === 'error') {
+      <app-health-state
+        variant="error"
+        stateTitle="No pudimos cargar el historial"
+        [description]="store.error()"
+        hasAction
+        actionLabel="Reintentar"
+        (actionClicked)="store.retry()"
+      />
+    } @else if (store.period(); as period) {
+      <section class="summary" aria-labelledby="summary-title">
+        <div class="section-title">
+          <div>
+            <span>{{ rangeLabel(period.range.start, period.range.end) }}</span>
+            <h2 id="summary-title">Resumen</h2>
+          </div>
+          <span class="coverage">{{
+            coverageLabel(period.summary.coverage[store.nutrient()])
+          }}</span>
+        </div>
+        <div class="period-overview">
+          <div class="period-score">
+            <span class="period-score__value">{{ count(period.summary.loggedDayCount) }}</span>
+            <span
+              >de {{ count(period.summary.calendarDayCount) }}
+              {{ period.summary.calendarDayCount === 1 ? 'día' : 'días' }}</span
+            >
+            <strong>con alimentación registrada</strong>
+          </div>
+          <div class="stats">
+            <app-health-metric-card
+              label="Constancia"
+              [value]="percent(period.summary.loggedDayCount / period.summary.calendarDayCount)"
+              tone="primary"
+            />
+            <app-health-metric-card
+              [label]="
+                period.summary.totalEntryCount === 1
+                  ? 'Alimento registrado'
+                  : 'Alimentos registrados'
+              "
+              [value]="count(period.summary.totalEntryCount)"
+              tone="tertiary"
+            />
+          </div>
+        </div>
+        <div class="summary__insight">
+          <ion-icon name="sparkles-outline" />
+          <p>
+            {{
+              period.summary.loggedDayCount
+                ? 'Tus métricas se calculan únicamente con registros reales del periodo.'
+                : 'Registra alimentos para empezar a construir tu tendencia.'
+            }}
+          </p>
+        </div>
+      </section>
+
+      <section class="chart-card" aria-labelledby="trend-title">
+        <div class="section-title">
+          <div>
+            <span>Análisis del periodo</span>
+            <h2 id="trend-title">Tendencia</h2>
+          </div>
+          <div class="nutrient">
+            <app-health-select-field
+              fieldLabel="Nutriente"
+              overlayTitle="Seleccionar nutriente"
+              [ngModel]="store.nutrient()"
+              (ngModelChange)="store.selectNutrient($event)"
+            >
+              @for (item of nutrientOptions; track item.code) {
+                <ion-select-option [value]="item.code">{{ item.label }}</ion-select-option>
+              }
+            </app-health-select-field>
+          </div>
+        </div>
+        <div class="averages">
+          <p>
+            <span>Promedio por día calendario</span
+            ><strong>{{ value(period.summary.calendarDailyAverages[store.nutrient()]) }}</strong>
+          </p>
+          <p>
+            <span>Promedio por día registrado</span
+            ><strong>{{ value(period.summary.registeredDailyAverages[store.nutrient()]) }}</strong>
+          </p>
+          <p>
+            <span>Tendencia del periodo</span><strong>{{ trendLabel() }}</strong>
+          </p>
+        </div>
+        <app-health-trend-chart
+          [points]="chartPoints(period.days)"
+          [label]="selected.label"
+          [unit]="selected.unit"
+        />
+        <app-health-disclosure
+          title="Cómo interpretar esta gráfica"
+          supportingText="Promedios, cobertura y método de cálculo"
+          icon="information-circle-outline"
+        >
+          <div class="analysis-detail">
+            <p>
+              Las barras representan datos reales y la línea punteada señala el objetivo configurado
+              para cada día.
+            </p>
+            @if (store.trend(); as trend) {
+              <p>
+                <strong>Comparación del periodo:</strong> primera mitad
+                {{ value(trend.firstPeriodAverage) }}, segunda mitad
+                {{ value(trend.secondPeriodAverage) }}. Cambio:
+                {{ signedValue(trend.absoluteChange) }}.
+              </p>
+            }
+            <p>
+              La tendencia requiere al menos tres días registrados en cada mitad para evitar
+              conclusiones con información insuficiente.
+            </p>
+          </div>
+        </app-health-disclosure>
+      </section>
+
+      <app-health-disclosure
+        class="daily"
+        title="Detalle diario"
+        [supportingText]="
+          period.summary.loggedDayCount +
+          (period.summary.loggedDayCount === 1 ? ' día registrado' : ' días registrados')
+        "
+        icon="calendar-outline"
+      >
+        <div class="days">
+          @for (day of reversed(period.days); track day.date) {
+            <a [routerLink]="['/app/diary', day.date]">
+              <span
+                ><strong>{{ dateLabel(day.date) }}</strong
+                ><small>{{
+                  day.hasEntries
+                    ? day.entryCount + (day.entryCount === 1 ? ' registro' : ' registros')
+                    : 'Sin registros'
+                }}</small></span
+              >
+              <span class="day-value">
+                {{ day.hasEntries ? value(day.totals[store.nutrient()]) : '—' }}
+                @if (day.hasEntries) {
+                  <small>{{ coverageLabel(day.totals.coverage[store.nutrient()]) }}</small>
+                  @if (goalFor(day); as goal) {
+                    <small>Objetivo: {{ value(goal.targetAmount) }}</small>
+                  }
+                }
+                <ion-icon name="chevron-forward-outline" />
+              </span>
+            </a>
+          }
+        </div>
+      </app-health-disclosure>
+    }
+  </app-health-page-scaffold>
+</ion-content>

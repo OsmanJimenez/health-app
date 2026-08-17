@@ -1,0 +1,29 @@
+<article class="carbs">
+  <header>
+    <div>
+      <span>Carbohidratos</span><strong>{{ model.consumedLabel }}</strong>
+    </div>
+    <app-health-share-button [text]="model.shareText" label="Copiar carbohidratos" />
+  </header>
+  <div
+    class="carbs__segments"
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-valuenow]="model.progress"
+    [attr.aria-label]="model.progress + '% de la referencia de carbohidratos'"
+  >
+    @for (segment of segments; track segment) {
+      <span [class.filled]="isFilled(segment)"></span>
+    }
+  </div>
+  <div class="carbs__balance">
+    <span>{{ model.differenceLabel }}</span
+    ><small>{{ model.targetLabel ?? 'Configura una referencia' }}</small>
+  </div>
+  <a [routerLink]="model.route"
+    ><ion-icon name="nutrition-outline" /><span
+      ><strong>Equilibra tu energía</strong><small>Ver fuentes de carbohidratos</small></span
+    ><ion-icon name="chevron-forward-outline"
+  /></a>
+</article>

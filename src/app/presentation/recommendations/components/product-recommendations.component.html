@@ -1,0 +1,55 @@
+<section class="recommendations" aria-labelledby="recommendations-title">
+  <header>
+    <div>
+      <p>Selección inteligente</p>
+      <h2 id="recommendations-title">{{ title }}</h2>
+    </div>
+    <ion-icon name="sparkles-outline" />
+  </header>
+  <p class="intro">{{ description }}</p>
+  @if (loading()) {
+    <p class="state">Analizando tu catálogo…</p>
+  } @else if (error()) {
+    <p class="state error" role="alert">{{ error() }}</p>
+  } @else {
+    <div class="grid">
+      @for (item of items(); track item.reference.source + item.reference.productId.value) {
+        <article>
+          <app-product-food-icon
+            [iconKey]="item.iconKey"
+            [colorHex]="item.colorHex"
+            [label]="item.name"
+          />
+          <div class="copy">
+            <span>{{
+              item.reference.source === 'custom' ? 'Tu producto' : 'Catálogo global'
+            }}</span>
+            <h3>{{ item.name }}</h3>
+            <strong>{{ item.nutrientAmount }} {{ item.nutrientUnit }}</strong>
+            <p>
+              {{ preference === 'low' ? 'Alternativa con menor aporte relativo' : item.reason }}
+            </p>
+          </div>
+          <ion-button
+            fill="clear"
+            [routerLink]="detailRoute(item)"
+            [attr.aria-label]="'Ver ' + item.name"
+          >
+            <ion-icon name="chevron-forward-outline" />
+          </ion-button>
+        </article>
+      } @empty {
+        <p class="state">
+          Agrega información nutricional a tus productos para recibir sugerencias.
+        </p>
+      }
+    </div>
+  }
+  @if (nutrient) {
+    <small
+      >Las sugerencias se ordenan por aporte por cada 100 unidades de referencia{{
+        preference === 'low' ? ', de menor a mayor' : ', de mayor a menor'
+      }}; no sustituyen consejo profesional.</small
+    >
+  }
+</section>

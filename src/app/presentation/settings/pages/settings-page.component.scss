@@ -1,0 +1,37 @@
+.settings-section {
+  display: grid;
+  gap: var(--health-spacing-4);
+  padding: clamp(var(--health-spacing-4), 4vw, var(--health-spacing-5));
+  margin-top: var(--health-spacing-5);
+  border-radius: var(--health-shape-extra-large);
+  background: var(--health-color-surface-container-low);
+  border: 1px solid var(--health-color-outline-variant);
+}
+
+.settings-section__heading h2,
+.settings-section__heading p,
+.settings-section--info h2,
+.settings-section--info p {
+  margin: 0;
+}
+
+.settings-section h3 {
+  margin: 0 0 calc(var(--health-spacing-2) * -1);
+  font-size: 1rem;
+}
+
+.settings-section > p {
+  color: var(--health-color-on-surface-variant);
+}
+
+.eyebrow {
+  color: var(--health-color-primary);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.settings-error {
+  color: var(--health-color-error) !important;
+}

@@ -1,0 +1,12 @@
+:host {
+  display: inline-flex;
+}
+
+ion-chip {
+  margin: 0;
+  min-height: var(--health-touch-target);
+  --border-radius: var(--health-shape-small);
+  transition:
+    background-color var(--health-motion-duration-short) var(--health-motion-easing-standard),
+    border-color var(--health-motion-duration-short) var(--health-motion-easing-standard);
+}

@@ -1,0 +1,33 @@
+<ion-content [fullscreen]="true">
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Tu diario"
+      title="Selecciona un producto"
+      subtitle="Busca entre productos globales y personales."
+      [backHref]="back"
+      backLabel="Volver al diario"
+    />
+    <section class="search-surface" aria-label="Búsqueda de productos">
+      <app-health-text-field
+        fieldLabel="Buscar productos"
+        placeholder="Buscar productos"
+        [ngModel]="store.query()"
+        (ngModelChange)="store.search($event)"
+      />
+    </section>
+    <div class="list">
+      @for (product of store.products(); track product.source + ':' + product.id) {
+        <app-available-product-card [product]="product" (selected)="select(product)" />
+      } @empty {
+        <app-health-state
+          variant="empty"
+          stateTitle="No encontramos productos"
+          description="Prueba con otro nombre o revisa el catálogo."
+        />
+      }
+    </div>
+    <ion-infinite-scroll [disabled]="!store.hasMore()" (ionInfinite)="more($event)"
+      ><ion-infinite-scroll-content loadingText="Cargando productos"
+    /></ion-infinite-scroll>
+  </app-health-page-scaffold>
+</ion-content>

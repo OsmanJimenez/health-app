@@ -1,0 +1,26 @@
+<div
+  class="health-progress-wrapper"
+  [attr.aria-label]="accessibleLabel"
+  [attr.aria-valuenow]="isIndeterminate ? null : value"
+  [attr.aria-valuemin]="isIndeterminate ? null : 0"
+  [attr.aria-valuemax]="isIndeterminate ? null : 100"
+  role="progressbar"
+>
+  @if (mode === 'circular') {
+    @if (isIndeterminate) {
+      <ion-spinner [style.width]="spinnerSize" [style.height]="spinnerSize" name="crescent" />
+    } @else {
+      <div
+        class="health-circular-progress"
+        [style.width]="circularSize"
+        [style.height]="circularSize"
+        [style.--progress]="value + '%'"
+      ></div>
+    }
+  } @else {
+    <ion-progress-bar [value]="ionProgressValue" />
+  }
+  @if (supportText) {
+    <p class="health-body-small health-progress-support">{{ supportText }}</p>
+  }
+</div>

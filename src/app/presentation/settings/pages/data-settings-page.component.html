@@ -1,0 +1,37 @@
+<ion-content [fullscreen]="true">
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Datos y privacidad"
+      title="Tus datos"
+      subtitle="Consulta qué información se sincroniza y cuál permanece en el dispositivo."
+      backHref="/app/profile"
+      backLabel="Volver al perfil"
+    />
+    <div class="data-grid">
+      <section class="data-card">
+        <ion-icon name="file-tray-outline" />
+        <div>
+          <h2>Información sincronizada</h2>
+          <p>
+            Tu perfil, productos personales, diario, objetivos, favoritos y registros de bienestar
+            se guardan asociados a tu cuenta.
+          </p>
+        </div>
+      </section>
+      <section class="data-card">
+        <ion-icon name="settings-outline" />
+        <div>
+          <h2>Preferencias de interfaz</h2>
+          <p>
+            El tema, el color de acento y la organización del inicio se sincronizan con tu cuenta.
+            El dispositivo conserva una copia local para aplicarlos incluso sin conexión.
+          </p>
+        </div>
+      </section>
+    </div>
+    <aside class="data-notice">
+      La información privada está protegida por tu sesión y las políticas de acceso de la base de
+      datos. No compartas las credenciales de tu cuenta.
+    </aside>
+  </app-health-page-scaffold>
+</ion-content>

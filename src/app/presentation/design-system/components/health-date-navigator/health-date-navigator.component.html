@@ -1,0 +1,67 @@
+<section class="health-date-navigator" aria-label="Navegación por fecha">
+  <div class="health-date-navigator__toolbar">
+    <ion-button fill="clear" aria-label="Día anterior" (click)="previous.emit()">
+      <ion-icon name="chevron-back-outline" />
+    </ion-button>
+    <ion-button class="health-date-navigator__date-button" fill="clear" (click)="openCalendar()">
+      <ion-icon slot="start" name="calendar-outline" />
+      {{ dateLabel(value) }}
+    </ion-button>
+    @if (today && value !== today) {
+      <ion-button class="health-date-navigator__today" fill="clear" (click)="todaySelected.emit()">
+        Hoy
+      </ion-button>
+    }
+    <ion-button
+      fill="clear"
+      aria-label="Día siguiente"
+      [disabled]="disabledNext"
+      (click)="next.emit()"
+    >
+      <ion-icon name="chevron-forward-outline" />
+    </ion-button>
+  </div>
+
+  <div
+    class="health-date-navigator__week"
+    role="list"
+    aria-label="Semana seleccionada. Desliza para cambiar de semana"
+    (pointerdown)="beginSwipe($event)"
+    (pointerup)="finishSwipe($event)"
+    (pointercancel)="finishSwipe($event)"
+  >
+    @for (day of week; track day) {
+      <button
+        type="button"
+        class="health-date-navigator__day"
+        [class.health-date-navigator__day--selected]="day === value"
+        [class.health-date-navigator__day--today]="day === today"
+        [disabled]="isUnavailable(day)"
+        [attr.aria-label]="day"
+        [attr.aria-current]="day === value ? 'date' : null"
+        (click)="selectDay(day)"
+      >
+        <span>{{ dayLabel(day) }}</span>
+        <b>{{ dayNumber(day) }}</b>
+      </button>
+    }
+  </div>
+</section>
+
+<ion-modal
+  cssClass="health-calendar-modal"
+  [isOpen]="isCalendarOpen"
+  (didDismiss)="closeCalendar()"
+>
+  <ng-template>
+    <ion-datetime
+      presentation="date"
+      [value]="value"
+      [max]="max || undefined"
+      [showDefaultButtons]="true"
+      doneText="Seleccionar"
+      cancelText="Cancelar"
+      (ionChange)="choose($event.detail.value)"
+    />
+  </ng-template>
+</ion-modal>

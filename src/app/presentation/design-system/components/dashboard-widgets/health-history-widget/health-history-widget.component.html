@@ -1,0 +1,32 @@
+<article class="history-widget">
+  <header>
+    <div>
+      <span>Últimos 30 días</span>
+      <h2>Historial nutricional</h2>
+    </div>
+    <app-health-share-button [text]="model.shareText" label="Copiar historial" />
+  </header>
+  <div class="history-widget__metrics">
+    <span
+      ><strong>{{ model.loggedDays }}</strong
+      >{{ model.loggedDays === 1 ? 'día' : 'días' }}</span
+    ><span
+      ><strong>{{ model.totalEntries }}</strong
+      >{{ model.totalEntries === 1 ? 'registro' : 'registros' }}</span
+    ><span
+      ><strong>{{ model.trendLabel }}</strong
+      >tendencia</span
+    >
+  </div>
+  <div
+    class="history-widget__chart"
+    role="img"
+    [attr.aria-label]="'Tendencia de energía ' + model.trendLabel + ' durante los últimos 30 días'"
+  >
+    <svg aria-hidden="true" viewBox="0 0 320 112" preserveAspectRatio="none">
+      <line x1="8" y1="104" x2="312" y2="104" />
+      <path [attr.d]="path" />
+    </svg>
+  </div>
+  <a [routerLink]="model.route">Explorar periodos <ion-icon name="chevron-forward-outline" /></a>
+</article>

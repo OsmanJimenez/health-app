@@ -1,0 +1,22 @@
+<article class="fat">
+  <div class="fat__top">
+    <span class="fat__icon"><ion-icon name="water-outline" /></span
+    ><app-health-share-button [text]="model.shareText" label="Copiar grasas" />
+  </div>
+  <div class="fat__content">
+    <app-health-progress
+      mode="circular"
+      size="large"
+      [value]="model.progress"
+      [accessibleLabel]="'Grasas al ' + model.progress + '%'"
+    />
+    <div>
+      <span>Grasas</span><strong>{{ model.consumedLabel }}</strong
+      ><small>{{ model.targetLabel ?? 'Sin referencia' }}</small>
+    </div>
+  </div>
+  <a [routerLink]="model.route"
+    ><span>{{ model.differenceLabel }}</span
+    ><ion-icon name="chevron-forward-outline"
+  /></a>
+</article>

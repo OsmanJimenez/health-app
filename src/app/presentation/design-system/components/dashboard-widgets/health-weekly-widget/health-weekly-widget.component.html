@@ -1,0 +1,28 @@
+<article class="weekly">
+  <header>
+    <div>
+      <span>Últimos siete días</span>
+      <h2>Tu semana</h2>
+    </div>
+    <app-health-share-button [text]="model.shareText" label="Copiar resumen semanal" />
+  </header>
+  <div class="weekly__summary">
+    <strong>{{ model.loggedDays }}/7</strong><span>días registrados</span
+    ><small>Promedio {{ model.averageEnergyKcal }} kcal</small>
+  </div>
+  <div
+    class="weekly__chart"
+    role="img"
+    [attr.aria-label]="
+      model.loggedDays + ' de 7 días registrados, promedio ' + model.averageEnergyKcal + ' kcal'
+    "
+  >
+    @for (day of model.days; track day.date) {
+      <span aria-hidden="true" [class.selected]="day.selected"
+        ><i [class.empty]="!day.registered" [style.height.%]="height(day)"></i
+        ><small>{{ day.label }}</small></span
+      >
+    }
+  </div>
+  <a [routerLink]="model.route">Ver análisis semanal <ion-icon name="chevron-forward-outline" /></a>
+</article>

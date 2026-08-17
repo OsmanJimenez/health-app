@@ -1,0 +1,35 @@
+<ion-input
+  class="health-field"
+  [label]="fieldLabel"
+  labelPlacement="stacked"
+  fill="outline"
+  [type]="effectiveType"
+  [min]="min"
+  [max]="max"
+  [step]="step"
+  [placeholder]="effectivePlaceholder"
+  [required]="required"
+  [formControl]="control"
+  [helperText]="showError ? null : helpText"
+  [errorText]="showError ? errorMessage : null"
+  [class.ion-invalid]="showError"
+  [class.ion-touched]="control.touched || control.dirty"
+  (ionBlur)="onBlur()"
+>
+  @if (prefixIcon) {
+    <ion-icon slot="start" [name]="prefixIcon" aria-hidden="true" />
+  }
+  @if (revealable) {
+    <ion-button
+      slot="end"
+      fill="clear"
+      type="button"
+      [attr.aria-label]="revealed() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+      (click)="revealed.set(!revealed())"
+    >
+      <ion-icon [name]="revealed() ? 'eye-off-outline' : 'eye-outline'" aria-hidden="true" />
+    </ion-button>
+  } @else if (suffixIcon) {
+    <ion-icon slot="end" [name]="suffixIcon" aria-hidden="true" />
+  }
+</ion-input>

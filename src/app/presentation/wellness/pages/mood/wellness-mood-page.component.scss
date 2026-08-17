@@ -1,0 +1,43 @@
+@use '../wellness-module';
+.moods {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--health-spacing-2);
+}
+.moods button {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 88px;
+  padding: 8px 2px;
+  border: 1px solid var(--health-color-outline-variant);
+  border-radius: var(--health-shape-large);
+  color: inherit;
+  background: var(--health-color-surface-container-high);
+  font: inherit;
+}
+.moods button.selected {
+  border-color: var(--health-color-primary);
+  outline: 2px solid var(--health-color-primary);
+  background: var(--health-color-primary-container);
+  color: var(--health-color-on-primary-container);
+}
+.moods button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+.moods span {
+  font-size: 1.55rem;
+}
+.moods small {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 379px) {
+  .moods {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

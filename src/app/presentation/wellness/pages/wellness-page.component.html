@@ -1,0 +1,74 @@
+<ion-content [fullscreen]="true">
+  <app-health-page-scaffold>
+    <app-health-hero-header
+      eyebrow="Cuidado diario"
+      title="Bienestar"
+      subtitle="Registra hábitos, entiende tu evolución y recibe orientación nutricional."
+    />
+    @if (store.error()) {
+      <p class="wellness-error" role="alert">{{ store.error() }}</p>
+    }
+    @if (store.status() === 'loading') {
+      <app-health-state variant="loading" stateTitle="Preparando tu bienestar" />
+    } @else {
+      <section class="wellness-summary" aria-label="Resumen de hoy">
+        <div>
+          <span>Agua</span><strong>{{ store.day().waterMl }} ml</strong
+          ><small>de {{ store.day().waterTargetMl }} ml</small>
+        </div>
+        <div>
+          <span>Ánimo</span><strong>{{ store.day().mood ? store.day().mood + '/5' : '—' }}</strong
+          ><small>{{ store.day().mood ? 'Registrado hoy' : 'Sin registrar' }}</small>
+        </div>
+        <div>
+          <span>Peso</span
+          ><strong>{{ store.day().weightKg ? store.day().weightKg + ' kg' : '—' }}</strong
+          ><small>Último registro</small>
+        </div>
+      </section>
+      <section class="wellness-section" aria-label="Tu cuidado diario">
+        <app-health-section-header
+          eyebrow="Hoy"
+          title="Tu cuidado diario"
+          description="Acciones breves para mantener tus registros actualizados."
+        />
+        <div class="wellness-modules">
+          @for (module of dailyModules; track module.route) {
+            <app-health-action-tile
+              [route]="module.route"
+              [icon]="module.icon"
+              [title]="module.title"
+              [supportingText]="module.description"
+            />
+          }
+        </div>
+      </section>
+      <section class="wellness-section">
+        <app-health-section-header eyebrow="Nutrición" title="Alcanza tus objetivos" />
+        <div class="wellness-modules wellness-modules--two">
+          @for (module of nutritionModules; track module.route) {
+            <app-health-action-tile
+              [route]="module.route"
+              [icon]="module.icon"
+              [title]="module.title"
+              [supportingText]="module.description"
+            />
+          }
+        </div>
+      </section>
+      <section class="wellness-section">
+        <app-health-section-header eyebrow="Evolución" title="Entiende tus tendencias" />
+        <div class="wellness-modules wellness-modules--two">
+          @for (module of insightModules; track module.route) {
+            <app-health-action-tile
+              [route]="module.route"
+              [icon]="module.icon"
+              [title]="module.title"
+              [supportingText]="module.description"
+            />
+          }
+        </div>
+      </section>
+    }
+  </app-health-page-scaffold>
+</ion-content>

@@ -1,0 +1,38 @@
+<ion-content [fullscreen]="true"
+  ><app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Seguimiento corporal"
+      title="Peso"
+      subtitle="Mantén actualizado tu registro para observar cambios con contexto."
+      backHref="/app/wellness"
+      backLabel="Volver a bienestar"
+    />
+    @if (store.error()) {
+      <p class="wellness-error" role="alert">{{ store.error() }}</p>
+    }
+    @if (validationError()) {
+      <p class="wellness-error" role="alert">{{ validationError() }}</p>
+    }
+    <section class="wellness-module">
+      <div class="wellness-module__heading">
+        <span class="wellness-module__icon"><ion-icon name="body-outline" /></span>
+        <div>
+          <p>Último registro</p>
+          <h2>{{ store.day().weightKg ? store.day().weightKg + ' kg' : 'Sin registrar' }}</h2>
+        </div>
+      </div>
+      <div class="wellness-module__form">
+        <app-health-text-field
+          fieldLabel="Peso actual (kg)"
+          fieldType="number"
+          [min]="20"
+          [max]="500"
+          [(ngModel)]="weight"
+        /><app-health-button
+          label="Guardar peso"
+          [loading]="store.status() === 'saving'"
+          (clicked)="save()"
+        />
+      </div>
+    </section> </app-health-page-scaffold
+></ion-content>

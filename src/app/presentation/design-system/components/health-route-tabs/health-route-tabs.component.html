@@ -1,0 +1,7 @@
+<ion-segment [value]="active()" aria-label="{{ ariaLabel() }}">
+  @for (tab of tabs(); track tab.value) {
+    <ion-segment-button [value]="tab.value" [routerLink]="tab.route">
+      <ion-label>{{ tab.label }}</ion-label>
+    </ion-segment-button>
+  }
+</ion-segment>

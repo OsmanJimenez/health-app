@@ -1,0 +1,23 @@
+:host {
+  display: block;
+}
+
+.health-page-scaffold {
+  width: min(100%, 960px);
+  min-height: 100%;
+  margin-inline: auto;
+  padding: max(var(--health-spacing-6), env(safe-area-inset-top))
+    max(var(--health-page-gutter), env(safe-area-inset-left))
+    calc(96px + env(safe-area-inset-bottom))
+    max(var(--health-page-gutter), env(safe-area-inset-right));
+}
+
+.health-page-scaffold--compact {
+  padding-block-start: max(var(--health-spacing-4), env(safe-area-inset-top));
+}
+
+@media (min-width: 840px) {
+  .health-page-scaffold {
+    padding-block-end: var(--health-spacing-10);
+  }
+}

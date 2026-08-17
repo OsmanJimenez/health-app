@@ -1,0 +1,53 @@
+.filters,
+app-health-route-tabs {
+  margin-top: var(--health-spacing-5);
+}
+
+.filters {
+  display: grid;
+  gap: var(--health-spacing-4);
+  padding: clamp(14px, 4vw, 24px);
+  margin-bottom: var(--health-spacing-4);
+  border: 1px solid var(--health-color-outline-variant);
+  border-radius: var(--health-shape-extra-large);
+  background: var(--health-color-surface-container-low);
+}
+.filters__heading p,
+.filters__heading h2 {
+  margin: 0;
+}
+.filters__heading p {
+  color: var(--health-color-primary);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.filters__heading h2 {
+  margin-top: var(--health-spacing-1);
+  font-size: 1.35rem;
+}
+.categories {
+  display: flex;
+  gap: var(--health-spacing-2);
+  overflow-x: auto;
+  padding: var(--health-spacing-2) 2px;
+}
+.categories > * {
+  flex: none;
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--health-spacing-3);
+}
+.result-status {
+  margin: 0 0 var(--health-spacing-3);
+  color: var(--health-color-on-surface-variant);
+}
+
+@media (max-width: 720px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+}

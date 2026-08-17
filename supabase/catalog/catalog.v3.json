@@ -1,0 +1,3614 @@
+{
+  "catalogVersion": "3.0.0",
+  "generatedFrom": {
+    "name": "USDA FoodData Central; selección priorizada para Colombia",
+    "release": "Foundation Foods / SR Legacy 2018",
+    "consultedAt": "2026-07-19",
+    "license": "CC0 1.0 Universal",
+    "url": "https://fdc.nal.usda.gov/",
+    "notes": "Selección de alimentos consumidos habitualmente en Colombia. Cada producto conserva el FDC ID y los siete nutrientes soportados, informados por USDA por 100 g. Los nombres se tradujeron al español. Versión 3: conserva los 55 productos de v2, agrega 50 referencias SR Legacy y asigna iconos Lucide y colores de respaldo."
+  },
+  "nutrients": [
+    {
+      "code": "energyKcal",
+      "name": "Energía",
+      "unit": "kilocalorie"
+    },
+    {
+      "code": "protein",
+      "name": "Proteína",
+      "unit": "gram"
+    },
+    {
+      "code": "carbohydrates",
+      "name": "Carbohidratos",
+      "unit": "gram"
+    },
+    {
+      "code": "fat",
+      "name": "Grasas",
+      "unit": "gram"
+    },
+    {
+      "code": "fiber",
+      "name": "Fibra",
+      "unit": "gram"
+    },
+    {
+      "code": "sugar",
+      "name": "Azúcar",
+      "unit": "gram"
+    },
+    {
+      "code": "sodium",
+      "name": "Sodio",
+      "unit": "milligram"
+    }
+  ],
+  "categories": [
+    {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "name": "Frutas",
+      "slug": "frutas",
+      "iconKey": "fruit"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000002",
+      "name": "Verduras",
+      "slug": "verduras",
+      "iconKey": "vegetable"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000003",
+      "name": "Cereales y granos",
+      "slug": "cereales-y-granos",
+      "iconKey": "grain"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000004",
+      "name": "Carnes",
+      "slug": "carnes",
+      "iconKey": "protein"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000005",
+      "name": "Pescados y mariscos",
+      "slug": "pescados-y-mariscos",
+      "iconKey": "fish"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000006",
+      "name": "Huevos",
+      "slug": "huevos",
+      "iconKey": "egg"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000007",
+      "name": "Lácteos",
+      "slug": "lacteos",
+      "iconKey": "dairy"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000008",
+      "name": "Bebidas",
+      "slug": "bebidas",
+      "iconKey": "drink"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000009",
+      "name": "Panadería",
+      "slug": "panaderia",
+      "iconKey": "bread"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000010",
+      "name": "Snacks",
+      "slug": "snacks",
+      "iconKey": "snack"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000011",
+      "name": "Comidas preparadas",
+      "slug": "comidas-preparadas",
+      "iconKey": "meal"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000012",
+      "name": "Otros",
+      "slug": "otros",
+      "iconKey": "other"
+    }
+  ],
+  "brands": [],
+  "products": [
+    {
+      "id": "30000000-0000-4000-8000-000000000001",
+      "externalId": "fdc:171688",
+      "name": "Manzana con piel, cruda",
+      "description": "Alimento genérico. Fuente USDA FoodData Central, FDC 171688.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 52,
+        "protein": 0.26,
+        "carbohydrates": 13.8,
+        "fat": 0.17,
+        "fiber": 2.4,
+        "sugar": 10.4,
+        "sodium": 1
+      },
+      "servings": [
+        {
+          "id": "40000000-0000-4000-8000-000000000001",
+          "label": "1 unidad mediana",
+          "value": 182,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "apple",
+      "colorHex": "#2E7D32"
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000002",
+      "externalId": "fdc:173944",
+      "name": "Banano crudo",
+      "description": "Alimento genérico. Fuente USDA FoodData Central, FDC 173944.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 89,
+        "protein": 1.09,
+        "carbohydrates": 22.8,
+        "fat": 0.33,
+        "fiber": 2.6,
+        "sugar": 12.2,
+        "sodium": 1
+      },
+      "servings": [
+        {
+          "id": "40000000-0000-4000-8000-000000000002",
+          "label": "1 unidad mediana",
+          "value": 118,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "banana",
+      "colorHex": "#558B2F"
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000003",
+      "externalId": "fdc:168878",
+      "name": "Arroz blanco de grano largo, cocido",
+      "description": "Arroz enriquecido cocido. Fuente USDA FoodData Central, FDC 168878.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 130,
+        "protein": 2.69,
+        "carbohydrates": 28.2,
+        "fat": 0.28,
+        "fiber": 0.4,
+        "sugar": 0.05,
+        "sodium": 1
+      },
+      "servings": [
+        {
+          "id": "40000000-0000-4000-8000-000000000003",
+          "label": "1 taza",
+          "value": 158,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "wheat",
+      "colorHex": "#00897B"
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000004",
+      "externalId": "fdc:173904",
+      "name": "Avena regular o rápida, seca",
+      "description": "Cereal de avena sin fortificar. Fuente USDA FoodData Central, FDC 173904.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 379,
+        "protein": 13.2,
+        "carbohydrates": 67.7,
+        "fat": 6.52,
+        "fiber": 10.1,
+        "sugar": 0.99,
+        "sodium": 6
+      },
+      "servings": [
+        {
+          "id": "40000000-0000-4000-8000-000000000004",
+          "label": "1 taza",
+          "value": 81,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "wheat",
+      "colorHex": "#0277BD"
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000005",
+      "externalId": "fdc:171477",
+      "name": "Pechuga de pollo sin piel, asada",
+      "description": "Carne solamente, cocida y asada. Fuente USDA FoodData Central, FDC 171477.",
+      "categoryId": "10000000-0000-4000-8000-000000000004",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 165,
+        "protein": 31,
+        "carbohydrates": 0,
+        "fat": 3.57,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 74
+      },
+      "servings": [
+        {
+          "id": "40000000-0000-4000-8000-000000000005",
+          "label": "1/2 pechuga sin piel ni hueso",
+          "value": 86,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "drumstick",
+      "colorHex": "#3949AB"
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000006",
+      "externalId": "fdc:173424",
+      "name": "Huevo entero cocido",
+      "description": "Huevo entero cocido duro. Fuente USDA FoodData Central, FDC 173424.",
+      "categoryId": "10000000-0000-4000-8000-000000000006",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 155,
+        "protein": 12.6,
+        "carbohydrates": 1.12,
+        "fat": 10.6,
+        "fiber": 0,
+        "sugar": 1.12,
+        "sodium": 124
+      },
+      "servings": [
+        {
+          "id": "40000000-0000-4000-8000-000000000006",
+          "label": "1 unidad grande",
+          "value": 50,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "egg",
+      "colorHex": "#6A1B9A"
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000009",
+      "externalId": "fdc:169098",
+      "name": "Jugo de naranja crudo",
+      "description": "Jugo de naranja sin adiciones. Fuente USDA FoodData Central, FDC 169098.",
+      "categoryId": "10000000-0000-4000-8000-000000000008",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 45,
+        "protein": 0.7,
+        "carbohydrates": 10.4,
+        "fat": 0.2,
+        "fiber": 0.2,
+        "sugar": 8.4,
+        "sodium": 1
+      },
+      "servings": [
+        {
+          "id": "40000000-0000-4000-8000-000000000009",
+          "label": "1 taza",
+          "value": 248,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "citrus",
+      "colorHex": "#AD1457"
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000010",
+      "externalId": "fdc:172688",
+      "name": "Pan integral comercial",
+      "description": "Pan de trigo integral preparado comercialmente. Fuente USDA FoodData Central, FDC 172688.",
+      "categoryId": "10000000-0000-4000-8000-000000000009",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 252,
+        "protein": 12.4,
+        "carbohydrates": 42.7,
+        "fat": 3.5,
+        "fiber": 6,
+        "sugar": 4.34,
+        "sodium": 455
+      },
+      "servings": [
+        {
+          "id": "40000000-0000-4000-8000-000000000010",
+          "label": "1 rebanada",
+          "value": 32,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "croissant",
+      "colorHex": "#C62828"
+    },
+    {
+      "id": "caf8ce35-86ab-55e5-acfe-c677e4467502",
+      "externalId": "fdc:171705",
+      "name": "Aguacate crudo",
+      "description": "Aguacate crudo. Fuente USDA FoodData Central, FDC 171705: Avocados, raw, all commercial varieties.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 160,
+        "protein": 2,
+        "carbohydrates": 8.53,
+        "fat": 14.7,
+        "fiber": 6.7,
+        "sugar": 0.66,
+        "sodium": 7
+      },
+      "servings": [
+        {
+          "id": "aeff8d35-c523-56a0-afae-9c48eb2f43aa",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "vegan",
+      "colorHex": "#EF6C00"
+    },
+    {
+      "id": "2c4f7b1b-c07a-51b8-a164-12051ce0b3ba",
+      "externalId": "fdc:169926",
+      "name": "Papaya cruda",
+      "description": "Papaya cruda. Fuente USDA FoodData Central, FDC 169926: Papayas, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 43,
+        "protein": 0.47,
+        "carbohydrates": 10.8,
+        "fat": 0.26,
+        "fiber": 1.7,
+        "sugar": 7.82,
+        "sodium": 8
+      },
+      "servings": [
+        {
+          "id": "ad563fa0-67e6-5c66-a9f6-fbb8d54a3a61",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "carrot",
+      "colorHex": "#9E6B3A"
+    },
+    {
+      "id": "82f8ef51-44af-5c87-ab36-ccebeccef11c",
+      "externalId": "fdc:169910",
+      "name": "Mango crudo",
+      "description": "Mango crudo. Fuente USDA FoodData Central, FDC 169910: Mangos, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 60,
+        "protein": 0.82,
+        "carbohydrates": 15,
+        "fat": 0.38,
+        "fiber": 1.6,
+        "sugar": 13.7,
+        "sodium": 1
+      },
+      "servings": [
+        {
+          "id": "3d725438-7609-5f6d-a112-082917a82f3e",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "vegan",
+      "colorHex": "#5D4037"
+    },
+    {
+      "id": "fafb4691-091b-50f5-a9bb-ad02ada5ed0c",
+      "externalId": "fdc:173044",
+      "name": "Guayaba común cruda",
+      "description": "Guayaba común cruda. Fuente USDA FoodData Central, FDC 173044: Guavas, common, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 68,
+        "protein": 2.55,
+        "carbohydrates": 14.3,
+        "fat": 0.95,
+        "fiber": 5.4,
+        "sugar": 8.92,
+        "sodium": 2
+      },
+      "servings": [
+        {
+          "id": "b9e88e9d-eb07-534b-a4d6-af8935929d90",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "utensils",
+      "colorHex": "#546E7A"
+    },
+    {
+      "id": "f46adcfe-c559-5a25-a4ed-5b897ca22784",
+      "externalId": "fdc:169124",
+      "name": "Piña cruda",
+      "description": "Piña cruda. Fuente USDA FoodData Central, FDC 169124: Pineapple, raw, all varieties.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 50,
+        "protein": 0.54,
+        "carbohydrates": 13.1,
+        "fat": 0.12,
+        "fiber": 1.4,
+        "sugar": 9.85,
+        "sodium": 1
+      },
+      "servings": [
+        {
+          "id": "7caf53b8-1abf-5acd-aaea-79a446f3cb54",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "vegan",
+      "colorHex": "#2E7D32"
+    },
+    {
+      "id": "b5619980-4d10-5d08-a5e3-14ca097cd0e5",
+      "externalId": "fdc:167762",
+      "name": "Fresa cruda",
+      "description": "Fresa cruda. Fuente USDA FoodData Central, FDC 167762: Strawberries, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 32,
+        "protein": 0.67,
+        "carbohydrates": 7.68,
+        "fat": 0.3,
+        "fiber": 2,
+        "sugar": 4.89,
+        "sodium": 1
+      },
+      "servings": [
+        {
+          "id": "5f0decb9-6017-5e89-a9bc-f66fe983b84e",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "cherry",
+      "colorHex": "#558B2F"
+    },
+    {
+      "id": "dc6a699a-01a5-53b9-a3ad-edc21dfa3d4c",
+      "externalId": "fdc:167765",
+      "name": "Patilla cruda",
+      "description": "Patilla cruda. Fuente USDA FoodData Central, FDC 167765: Watermelon, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 30,
+        "protein": 0.61,
+        "carbohydrates": 7.55,
+        "fat": 0.15,
+        "fiber": 0.4,
+        "sugar": 6.2,
+        "sodium": 1
+      },
+      "servings": [
+        {
+          "id": "e009ad0f-1f45-52ca-a83d-ba1d0cc885b4",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "utensils",
+      "colorHex": "#00897B"
+    },
+    {
+      "id": "da58b3dd-935a-514b-ac75-68f23b4d3368",
+      "externalId": "fdc:169097",
+      "name": "Naranja cruda",
+      "description": "Naranja cruda. Fuente USDA FoodData Central, FDC 169097: Oranges, raw, all commercial varieties.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 47,
+        "protein": 0.94,
+        "carbohydrates": 11.8,
+        "fat": 0.12,
+        "fiber": 2.4,
+        "sugar": 9.35,
+        "sodium": 0
+      },
+      "servings": [
+        {
+          "id": "67fac226-a047-5f80-a196-525536ec85b9",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "citrus",
+      "colorHex": "#0277BD"
+    },
+    {
+      "id": "ac1dd37c-5d01-56a2-a005-d84c5653fedc",
+      "externalId": "fdc:169105",
+      "name": "Mandarina cruda",
+      "description": "Mandarina cruda. Fuente USDA FoodData Central, FDC 169105: Tangerines, (mandarin oranges), raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 53,
+        "protein": 0.81,
+        "carbohydrates": 13.3,
+        "fat": 0.31,
+        "fiber": 1.8,
+        "sugar": 10.6,
+        "sodium": 2
+      },
+      "servings": [
+        {
+          "id": "4352f713-0b54-5e56-a0c1-e5e006a274ca",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "citrus",
+      "colorHex": "#3949AB"
+    },
+    {
+      "id": "235e33eb-fbe5-5698-ab7d-d6dcb04c902a",
+      "externalId": "fdc:169118",
+      "name": "Pera cruda",
+      "description": "Pera cruda. Fuente USDA FoodData Central, FDC 169118: Pears, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 57,
+        "protein": 0.36,
+        "carbohydrates": 15.2,
+        "fat": 0.14,
+        "fiber": 3.1,
+        "sugar": 9.75,
+        "sodium": 1
+      },
+      "servings": [
+        {
+          "id": "0070ab73-3be9-5fbe-ab4a-87aadf81943e",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "utensils",
+      "colorHex": "#6A1B9A"
+    },
+    {
+      "id": "1c75275f-9d7b-51c3-acf0-6f72ba2bca56",
+      "externalId": "fdc:169928",
+      "name": "Durazno amarillo crudo",
+      "description": "Durazno amarillo crudo. Fuente USDA FoodData Central, FDC 169928: Peaches, yellow, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 39,
+        "protein": 0.91,
+        "carbohydrates": 9.54,
+        "fat": 0.25,
+        "fiber": 1.5,
+        "sugar": 8.39,
+        "sodium": 0
+      },
+      "servings": [
+        {
+          "id": "1a1275f7-db09-56d3-a104-928acd9b05b9",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "utensils",
+      "colorHex": "#AD1457"
+    },
+    {
+      "id": "f145efc5-1306-502a-a437-320b3e8caabd",
+      "externalId": "fdc:174673",
+      "name": "Toronja rosada o roja cruda",
+      "description": "Toronja rosada o roja cruda. Fuente USDA FoodData Central, FDC 174673: Grapefruit, raw, pink and red, all areas.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 42,
+        "protein": 0.77,
+        "carbohydrates": 10.7,
+        "fat": 0.14,
+        "fiber": 1.6,
+        "sugar": 6.89,
+        "sodium": 0
+      },
+      "servings": [
+        {
+          "id": "9e5533a5-f377-51f7-a143-f249eaf51ccd",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "citrus",
+      "colorHex": "#C62828"
+    },
+    {
+      "id": "5b98837d-b701-5d99-a231-7d7473b591ba",
+      "externalId": "fdc:170393",
+      "name": "Zanahoria cruda",
+      "description": "Zanahoria cruda. Fuente USDA FoodData Central, FDC 170393: Carrots, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 41,
+        "protein": 0.93,
+        "carbohydrates": 9.58,
+        "fat": 0.24,
+        "fiber": 2.8,
+        "sugar": 4.74,
+        "sodium": 69
+      },
+      "servings": [
+        {
+          "id": "011b7549-32ea-5266-ab1e-c911e9023e8d",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "carrot",
+      "colorHex": "#EF6C00"
+    },
+    {
+      "id": "6a82692f-f2ff-5731-a0a5-2f5de02fa4b8",
+      "externalId": "fdc:170379",
+      "name": "Brócoli crudo",
+      "description": "Brócoli crudo. Fuente USDA FoodData Central, FDC 170379: Broccoli, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 34,
+        "protein": 2.82,
+        "carbohydrates": 6.64,
+        "fat": 0.37,
+        "fiber": 2.6,
+        "sugar": 1.7,
+        "sodium": 33
+      },
+      "servings": [
+        {
+          "id": "121bb2ff-f41d-569c-af33-5d27419ab2f7",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "broccoli",
+      "colorHex": "#9E6B3A"
+    },
+    {
+      "id": "2924874c-f09b-5375-a1d3-9e353b1f68f6",
+      "externalId": "fdc:169986",
+      "name": "Coliflor cruda",
+      "description": "Coliflor cruda. Fuente USDA FoodData Central, FDC 169986: Cauliflower, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 25,
+        "protein": 1.92,
+        "carbohydrates": 4.97,
+        "fat": 0.28,
+        "fiber": 2,
+        "sugar": 1.91,
+        "sodium": 30
+      },
+      "servings": [
+        {
+          "id": "c61f5c64-3885-54cf-a549-3c008b1c2e8e",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "broccoli",
+      "colorHex": "#5D4037"
+    },
+    {
+      "id": "cdd16974-62f5-5214-a3ce-a069cf3c571e",
+      "externalId": "fdc:168462",
+      "name": "Espinaca cruda",
+      "description": "Espinaca cruda. Fuente USDA FoodData Central, FDC 168462: Spinach, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 23,
+        "protein": 2.86,
+        "carbohydrates": 3.63,
+        "fat": 0.39,
+        "fiber": 2.2,
+        "sugar": 0.42,
+        "sodium": 79
+      },
+      "servings": [
+        {
+          "id": "b5697f75-77cc-5da5-a4dc-a8cbda5498d8",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "salad",
+      "colorHex": "#546E7A"
+    },
+    {
+      "id": "7e9ff2ef-91ee-5944-a22e-f3e701e55499",
+      "externalId": "fdc:169975",
+      "name": "Repollo crudo",
+      "description": "Repollo crudo. Fuente USDA FoodData Central, FDC 169975: Cabbage, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 25,
+        "protein": 1.28,
+        "carbohydrates": 5.8,
+        "fat": 0.1,
+        "fiber": 2.5,
+        "sugar": 3.2,
+        "sodium": 18
+      },
+      "servings": [
+        {
+          "id": "2dabb1ce-04bc-5829-a23d-448cf8abfce5",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "salad",
+      "colorHex": "#2E7D32"
+    },
+    {
+      "id": "c05ab210-f9c9-5d77-a33b-39e86fb83667",
+      "externalId": "fdc:170000",
+      "name": "Cebolla cruda",
+      "description": "Cebolla cruda. Fuente USDA FoodData Central, FDC 170000: Onions, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 40,
+        "protein": 1.1,
+        "carbohydrates": 9.34,
+        "fat": 0.1,
+        "fiber": 1.7,
+        "sugar": 4.24,
+        "sodium": 4
+      },
+      "servings": [
+        {
+          "id": "6b926d08-e670-5246-a404-dfa6b40cbd7b",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "vegan",
+      "colorHex": "#558B2F"
+    },
+    {
+      "id": "5c8b8743-961f-58f0-a551-4ace891f5934",
+      "externalId": "fdc:169230",
+      "name": "Ajo crudo",
+      "description": "Ajo crudo. Fuente USDA FoodData Central, FDC 169230: Garlic, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 149,
+        "protein": 6.36,
+        "carbohydrates": 33.1,
+        "fat": 0.5,
+        "fiber": 2.1,
+        "sugar": 1,
+        "sodium": 17
+      },
+      "servings": [
+        {
+          "id": "a19658e0-8e6b-559d-adb1-3367e4330500",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "utensils",
+      "colorHex": "#00897B"
+    },
+    {
+      "id": "1140154e-ff20-52b7-a5a2-6aacc1dc321e",
+      "externalId": "fdc:168409",
+      "name": "Pepino cohombro con cáscara, crudo",
+      "description": "Pepino cohombro con cáscara, crudo. Fuente USDA FoodData Central, FDC 168409: Cucumber, with peel, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 15,
+        "protein": 0.65,
+        "carbohydrates": 3.63,
+        "fat": 0.11,
+        "fiber": 0.5,
+        "sugar": 1.67,
+        "sodium": 2
+      },
+      "servings": [
+        {
+          "id": "40dbbd4e-4fce-5862-ac68-116857e82a13",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "vegan",
+      "colorHex": "#0277BD"
+    },
+    {
+      "id": "9e008982-73e2-5d96-a6ca-01171ae56976",
+      "externalId": "fdc:169249",
+      "name": "Lechuga de hoja verde cruda",
+      "description": "Lechuga de hoja verde cruda. Fuente USDA FoodData Central, FDC 169249: Lettuce, green leaf, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 15,
+        "protein": 1.36,
+        "carbohydrates": 2.87,
+        "fat": 0.15,
+        "fiber": 1.3,
+        "sugar": 0.78,
+        "sodium": 28
+      },
+      "servings": [
+        {
+          "id": "8f74a703-eefa-5d8c-aabc-bc35a6d49ae3",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "salad",
+      "colorHex": "#3949AB"
+    },
+    {
+      "id": "4ca04759-2f8b-5209-a842-e26481a8fc5f",
+      "externalId": "fdc:169145",
+      "name": "Remolacha cruda",
+      "description": "Remolacha cruda. Fuente USDA FoodData Central, FDC 169145: Beets, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 43,
+        "protein": 1.61,
+        "carbohydrates": 9.56,
+        "fat": 0.17,
+        "fiber": 2.8,
+        "sugar": 6.76,
+        "sodium": 78
+      },
+      "servings": [
+        {
+          "id": "ae145579-bc72-5a68-a323-939ff7a3458a",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "utensils",
+      "colorHex": "#6A1B9A"
+    },
+    {
+      "id": "c629c4e8-0f8c-5853-ab13-a375a560b61f",
+      "externalId": "fdc:169988",
+      "name": "Apio crudo",
+      "description": "Apio crudo. Fuente USDA FoodData Central, FDC 169988: Celery, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 14,
+        "protein": 0.69,
+        "carbohydrates": 2.97,
+        "fat": 0.17,
+        "fiber": 1.6,
+        "sugar": 1.34,
+        "sodium": 80
+      },
+      "servings": [
+        {
+          "id": "cec36d9d-ce3c-5461-af41-40adf83a929d",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "utensils",
+      "colorHex": "#AD1457"
+    },
+    {
+      "id": "f3be34f7-fdcb-5add-a89d-5de4c4b6fde4",
+      "externalId": "fdc:169251",
+      "name": "Champiñón blanco crudo",
+      "description": "Champiñón blanco crudo. Fuente USDA FoodData Central, FDC 169251: Mushrooms, white, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 22,
+        "protein": 3.09,
+        "carbohydrates": 3.26,
+        "fat": 0.34,
+        "fiber": 1,
+        "sugar": 1.98,
+        "sodium": 5
+      },
+      "servings": [
+        {
+          "id": "643c2b57-4185-5bbc-aadc-ab1e7250e088",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "utensils",
+      "colorHex": "#C62828"
+    },
+    {
+      "id": "6e41053b-3b0b-51b4-a72c-7410cb72f916",
+      "externalId": "fdc:170108",
+      "name": "Pimentón rojo crudo",
+      "description": "Pimentón rojo crudo. Fuente USDA FoodData Central, FDC 170108: Peppers, sweet, red, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 26,
+        "protein": 0.99,
+        "carbohydrates": 6.03,
+        "fat": 0.3,
+        "fiber": 2.1,
+        "sugar": 4.2,
+        "sodium": 4
+      },
+      "servings": [
+        {
+          "id": "0a3cc0cd-94e8-5f1d-a80b-33d7439eedbb",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "utensils",
+      "colorHex": "#EF6C00"
+    },
+    {
+      "id": "9300cf51-9ff1-5790-af64-c5f847271030",
+      "externalId": "fdc:170457",
+      "name": "Tomate rojo maduro crudo",
+      "description": "Tomate rojo maduro crudo. Fuente USDA FoodData Central, FDC 170457: Tomatoes, red, ripe, raw, year round average.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 18,
+        "protein": 0.88,
+        "carbohydrates": 3.89,
+        "fat": 0.2,
+        "fiber": 1.2,
+        "sugar": 2.63,
+        "sodium": 5
+      },
+      "servings": [
+        {
+          "id": "ae42c0d4-4848-56e1-a347-e31eeec7258e",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "vegan",
+      "colorHex": "#9E6B3A"
+    },
+    {
+      "id": "7f14399e-9881-5347-a1d3-c4129acc84a3",
+      "externalId": "fdc:170026",
+      "name": "Papa con piel cruda",
+      "description": "Papa con piel cruda. Fuente USDA FoodData Central, FDC 170026: Potatoes, flesh and skin, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 77,
+        "protein": 2.05,
+        "carbohydrates": 17.5,
+        "fat": 0.09,
+        "fiber": 2.1,
+        "sugar": 0.82,
+        "sodium": 6
+      },
+      "servings": [
+        {
+          "id": "d8211358-9032-519f-a3ea-cbe5b4e2d6bf",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "carrot",
+      "colorHex": "#5D4037"
+    },
+    {
+      "id": "3681ae24-45b6-5611-ace0-39dec9f2672a",
+      "externalId": "fdc:169985",
+      "name": "Yuca cruda",
+      "description": "Yuca cruda. Fuente USDA FoodData Central, FDC 169985: Cassava, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 160,
+        "protein": 1.36,
+        "carbohydrates": 38.1,
+        "fat": 0.28,
+        "fiber": 1.8,
+        "sugar": 1.7,
+        "sodium": 14
+      },
+      "servings": [
+        {
+          "id": "1a676710-a290-5012-aafb-ae2cbb3fde40",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "carrot",
+      "colorHex": "#546E7A"
+    },
+    {
+      "id": "e98e3459-4fde-5977-a9f1-6e7f57e20341",
+      "externalId": "fdc:168215",
+      "name": "Plátano verde crudo",
+      "description": "Plátano verde crudo. Fuente USDA FoodData Central, FDC 168215: Plantains, green, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 152,
+        "protein": 1.25,
+        "carbohydrates": 36.7,
+        "fat": 0.07,
+        "fiber": 2.2,
+        "sugar": 2.29,
+        "sodium": 2
+      },
+      "servings": [
+        {
+          "id": "28ebc333-f54b-5edb-a479-d04724d04f1c",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "banana",
+      "colorHex": "#2E7D32"
+    },
+    {
+      "id": "65f787fb-27d6-51de-a363-c311e8965ac6",
+      "externalId": "fdc:169130",
+      "name": "Plátano maduro crudo",
+      "description": "Plátano maduro crudo. Fuente USDA FoodData Central, FDC 169130: Plantains, yellow, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 122,
+        "protein": 1.3,
+        "carbohydrates": 31.9,
+        "fat": 0.35,
+        "fiber": 1.7,
+        "sugar": 17.5,
+        "sodium": 4
+      },
+      "servings": [
+        {
+          "id": "4f47126b-185b-5640-a4f3-adf1a489c879",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "banana",
+      "colorHex": "#558B2F"
+    },
+    {
+      "id": "820d7e11-ec22-54bc-acba-c1cdcb0ecc1f",
+      "externalId": "fdc:169998",
+      "name": "Maíz dulce amarillo crudo",
+      "description": "Maíz dulce amarillo crudo. Fuente USDA FoodData Central, FDC 169998: Corn, sweet, yellow, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 86,
+        "protein": 3.27,
+        "carbohydrates": 18.7,
+        "fat": 1.35,
+        "fiber": 2,
+        "sugar": 6.26,
+        "sodium": 15
+      },
+      "servings": [
+        {
+          "id": "c9b8de97-2519-50ce-a5fc-59304fb28b2f",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "wheat",
+      "colorHex": "#00897B"
+    },
+    {
+      "id": "6fd5b307-4252-5b23-ad83-5e92e3806eb9",
+      "externalId": "fdc:169704",
+      "name": "Arroz integral de grano largo cocido",
+      "description": "Arroz integral de grano largo cocido. Fuente USDA FoodData Central, FDC 169704: Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program).",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 123,
+        "protein": 2.74,
+        "carbohydrates": 25.6,
+        "fat": 0.97,
+        "fiber": 1.6,
+        "sugar": 0.24,
+        "sodium": 4
+      },
+      "servings": [
+        {
+          "id": "c8ea8ac8-1d40-51b8-a725-1de70cdc0473",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "wheat",
+      "colorHex": "#0277BD"
+    },
+    {
+      "id": "12c754c6-0788-56e9-afa8-9b557c10bd48",
+      "externalId": "fdc:168917",
+      "name": "Quinua cocida",
+      "description": "Quinua cocida. Fuente USDA FoodData Central, FDC 168917: Quinoa, cooked.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 120,
+        "protein": 4.4,
+        "carbohydrates": 21.3,
+        "fat": 1.92,
+        "fiber": 2.8,
+        "sugar": 0.87,
+        "sodium": 7
+      },
+      "servings": [
+        {
+          "id": "2c3182eb-47a5-5df9-af23-d17aee78ca75",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "wheat",
+      "colorHex": "#3949AB"
+    },
+    {
+      "id": "4939dc3b-2e44-58dd-a989-5363c1868781",
+      "externalId": "fdc:173735",
+      "name": "Fríjol negro cocido sin sal",
+      "description": "Fríjol negro cocido sin sal. Fuente USDA FoodData Central, FDC 173735: Beans, black, mature seeds, cooked, boiled, without salt.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 132,
+        "protein": 8.86,
+        "carbohydrates": 23.7,
+        "fat": 0.54,
+        "fiber": 8.7,
+        "sugar": 0.32,
+        "sodium": 1
+      },
+      "servings": [
+        {
+          "id": "e75652cb-fd07-5d73-a360-d1ceaf9c4fcc",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "utensils",
+      "colorHex": "#6A1B9A"
+    },
+    {
+      "id": "18673909-0754-5dd7-a94f-ed0eb10c4fa3",
+      "externalId": "fdc:175194",
+      "name": "Fríjol rojo cocido sin sal",
+      "description": "Fríjol rojo cocido sin sal. Fuente USDA FoodData Central, FDC 175194: Beans, kidney, red, mature seeds, cooked, boiled, without salt.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 127,
+        "protein": 8.67,
+        "carbohydrates": 22.8,
+        "fat": 0.5,
+        "fiber": 7.4,
+        "sugar": 0.32,
+        "sodium": 2
+      },
+      "servings": [
+        {
+          "id": "dae231e1-4718-5b5e-a7c7-d5e6b54dfcfd",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "utensils",
+      "colorHex": "#AD1457"
+    },
+    {
+      "id": "5a903881-d045-52f0-adbd-b65935529a25",
+      "externalId": "fdc:172421",
+      "name": "Lenteja cocida sin sal",
+      "description": "Lenteja cocida sin sal. Fuente USDA FoodData Central, FDC 172421: Lentils, mature seeds, cooked, boiled, without salt.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 116,
+        "protein": 9.02,
+        "carbohydrates": 20.1,
+        "fat": 0.38,
+        "fiber": 7.9,
+        "sugar": 1.8,
+        "sodium": 2
+      },
+      "servings": [
+        {
+          "id": "f6c39253-3c45-53a2-a8db-d3030eb0a2ff",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "bean",
+      "colorHex": "#C62828"
+    },
+    {
+      "id": "5e3ab049-cf91-5e4d-aa1c-a0e4daaa215b",
+      "externalId": "fdc:173757",
+      "name": "Garbanzo cocido sin sal",
+      "description": "Garbanzo cocido sin sal. Fuente USDA FoodData Central, FDC 173757: Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 164,
+        "protein": 8.86,
+        "carbohydrates": 27.4,
+        "fat": 2.59,
+        "fiber": 7.6,
+        "sugar": 4.8,
+        "sodium": 7
+      },
+      "servings": [
+        {
+          "id": "c2bf9492-0a8c-5d30-a690-b9d34e4ed6b3",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "bean",
+      "colorHex": "#EF6C00"
+    },
+    {
+      "id": "bd520641-f55d-5d86-af8c-66af73960977",
+      "externalId": "fdc:174030",
+      "name": "Carne molida de res 90 % magra, cruda",
+      "description": "Carne molida de res 90 % magra, cruda. Fuente USDA FoodData Central, FDC 174030: Beef, ground, 90% lean meat / 10% fat, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000004",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 176,
+        "protein": 20,
+        "carbohydrates": 0,
+        "fat": 10,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 66
+      },
+      "servings": [
+        {
+          "id": "8d3a2263-a69a-5142-a983-d13769bf2958",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "beef",
+      "colorHex": "#9E6B3A"
+    },
+    {
+      "id": "492dfb1c-51a8-5b49-a39d-1ad18d89307a",
+      "externalId": "fdc:172388",
+      "name": "Muslo de pollo sin piel asado",
+      "description": "Muslo de pollo sin piel asado. Fuente USDA FoodData Central, FDC 172388: Chicken, broilers or fryers, thigh, meat only, cooked, roasted.",
+      "categoryId": "10000000-0000-4000-8000-000000000004",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 179,
+        "protein": 24.8,
+        "carbohydrates": 0,
+        "fat": 8.15,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 106
+      },
+      "servings": [
+        {
+          "id": "3f2d7934-8b99-5aa8-a595-5f9089848317",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "drumstick",
+      "colorHex": "#5D4037"
+    },
+    {
+      "id": "0aa5202e-410e-5e12-a97c-e92c65e61282",
+      "externalId": "fdc:175176",
+      "name": "Tilapia cruda",
+      "description": "Tilapia cruda. Fuente USDA FoodData Central, FDC 175176: Fish, tilapia, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000005",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 96,
+        "protein": 20.1,
+        "carbohydrates": 0,
+        "fat": 1.7,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 52
+      },
+      "servings": [
+        {
+          "id": "e99f9960-8a75-5b0a-a67f-72d17fda087b",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "utensils",
+      "colorHex": "#546E7A"
+    },
+    {
+      "id": "225cfc2a-4fae-5eae-abb6-be65d9366855",
+      "externalId": "fdc:173709",
+      "name": "Atún claro en agua escurrido",
+      "description": "Atún claro en agua escurrido. Fuente USDA FoodData Central, FDC 173709: Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program).",
+      "categoryId": "10000000-0000-4000-8000-000000000005",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 86,
+        "protein": 19.4,
+        "carbohydrates": 0,
+        "fat": 0.96,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 247
+      },
+      "servings": [
+        {
+          "id": "bef28684-f909-584d-a971-82a78ef539e3",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "fish",
+      "colorHex": "#2E7D32"
+    },
+    {
+      "id": "95457ac7-9fef-5242-a73a-ad890646e66e",
+      "externalId": "fdc:175167",
+      "name": "Salmón atlántico de cultivo crudo",
+      "description": "Salmón atlántico de cultivo crudo. Fuente USDA FoodData Central, FDC 175167: Fish, salmon, Atlantic, farmed, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000005",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 208,
+        "protein": 20.4,
+        "carbohydrates": 0,
+        "fat": 13.4,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 59
+      },
+      "servings": [
+        {
+          "id": "d65275b3-b116-5f14-a316-b91b9304fa44",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "fish",
+      "colorHex": "#558B2F"
+    },
+    {
+      "id": "2a6d1adb-9e61-5968-a069-54253c7f97e1",
+      "externalId": "fdc:171287",
+      "name": "Huevo entero crudo",
+      "description": "Huevo entero crudo. Fuente USDA FoodData Central, FDC 171287: Egg, whole, raw, fresh.",
+      "categoryId": "10000000-0000-4000-8000-000000000006",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 143,
+        "protein": 12.6,
+        "carbohydrates": 0.72,
+        "fat": 9.51,
+        "fiber": 0,
+        "sugar": 0.37,
+        "sodium": 142
+      },
+      "servings": [
+        {
+          "id": "c05fdc50-bc8f-5ff1-af35-eb74e2455f8a",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "egg",
+      "colorHex": "#00897B"
+    },
+    {
+      "id": "fc383ad9-9f7d-5180-ad26-fbc439c5e706",
+      "externalId": "fdc:171265",
+      "name": "Leche entera con vitamina D",
+      "description": "Leche entera con vitamina D. Fuente USDA FoodData Central, FDC 171265: Milk, whole, 3.25% milkfat, with added vitamin D.",
+      "categoryId": "10000000-0000-4000-8000-000000000007",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 61,
+        "protein": 3.15,
+        "carbohydrates": 4.8,
+        "fat": 3.25,
+        "fiber": 0,
+        "sugar": 5.05,
+        "sodium": 43
+      },
+      "servings": [
+        {
+          "id": "b1672a13-bac7-54ea-ab4f-b09aec7c00e6",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "milk",
+      "colorHex": "#0277BD"
+    },
+    {
+      "id": "29f02450-5ba7-53b7-ae80-79415f817401",
+      "externalId": "fdc:170845",
+      "name": "Queso mozzarella de leche entera",
+      "description": "Queso mozzarella de leche entera. Fuente USDA FoodData Central, FDC 170845: Cheese, mozzarella, whole milk.",
+      "categoryId": "10000000-0000-4000-8000-000000000007",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 299,
+        "protein": 22.2,
+        "carbohydrates": 2.4,
+        "fat": 22.1,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 486
+      },
+      "servings": [
+        {
+          "id": "e13bf411-ff13-5c9d-a4cf-aebb6a175623",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "milk",
+      "colorHex": "#3949AB"
+    },
+    {
+      "id": "b1758483-0cb9-50b1-ae00-e35cb7ec2f54",
+      "externalId": "fdc:173414",
+      "name": "Queso cheddar",
+      "description": "Queso cheddar. Fuente USDA FoodData Central, FDC 173414: Cheese, cheddar (Includes foods for USDA's Food Distribution Program).",
+      "categoryId": "10000000-0000-4000-8000-000000000007",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 403,
+        "protein": 22.9,
+        "carbohydrates": 3.37,
+        "fat": 33.3,
+        "fiber": 0,
+        "sugar": 0.48,
+        "sodium": 653
+      },
+      "servings": [
+        {
+          "id": "dcf8ad6b-949b-5bf0-a0c5-ac143236e566",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "milk",
+      "colorHex": "#6A1B9A"
+    },
+    {
+      "id": "7c31e282-c8be-5b99-a893-a6458c17c352",
+      "externalId": "fdc:171284",
+      "name": "Yogur natural de leche entera",
+      "description": "Yogur natural de leche entera. Fuente USDA FoodData Central, FDC 171284: Yogurt, plain, whole milk.",
+      "categoryId": "10000000-0000-4000-8000-000000000007",
+      "verificationStatus": "verified",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 61,
+        "protein": 3.47,
+        "carbohydrates": 4.66,
+        "fat": 3.25,
+        "fiber": 0,
+        "sugar": 4.66,
+        "sodium": 46
+      },
+      "servings": [
+        {
+          "id": "cc6587b7-7c35-5991-a761-9997a69cbf25",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ],
+      "iconKey": "milk",
+      "colorHex": "#AD1457"
+    },
+    {
+      "id": "63a01f45-deac-534f-aa34-b6e3861dc61c",
+      "externalId": "fdc:174683",
+      "name": "Uvas rojas o verdes crudas",
+      "description": "Uvas rojas o verdes crudas. Fuente USDA FoodData Central, FDC 174683: Grapes, red or green (European type, such as Thompson seedless), raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "iconKey": "grape",
+      "colorHex": "#7E57C2",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 69,
+        "protein": 0.72,
+        "carbohydrates": 18.1,
+        "fat": 0.16,
+        "fiber": 0.9,
+        "sugar": 15.5,
+        "sodium": 2
+      },
+      "servings": [
+        {
+          "id": "26d748d5-cbe4-57bb-a280-91beb8d536de",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "8907ed57-7d82-5024-ad4e-f3689a066830",
+      "externalId": "fdc:168153",
+      "name": "Kiwi verde crudo",
+      "description": "Kiwi verde crudo. Fuente USDA FoodData Central, FDC 168153: Kiwifruit, green, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "iconKey": "vegan",
+      "colorHex": "#7CB342",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 61,
+        "protein": 1.14,
+        "carbohydrates": 14.7,
+        "fat": 0.52,
+        "fiber": 3,
+        "sugar": 8.99,
+        "sodium": 3
+      },
+      "servings": [
+        {
+          "id": "7734c0a0-691a-55c4-af6f-f24ab2102914",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "850b6b54-1e42-51bf-a168-1120ad134ae8",
+      "externalId": "fdc:171711",
+      "name": "Arándanos crudos",
+      "description": "Arándanos crudos. Fuente USDA FoodData Central, FDC 171711: Blueberries, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "iconKey": "cherry",
+      "colorHex": "#5C6BC0",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 57,
+        "protein": 0.74,
+        "carbohydrates": 14.5,
+        "fat": 0.33,
+        "fiber": 2.4,
+        "sugar": 9.96,
+        "sodium": 1
+      },
+      "servings": [
+        {
+          "id": "afa5a589-5101-53bd-a78c-34113a0499a7",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "2091e2ce-d9c9-5210-aeeb-7ef48148ce72",
+      "externalId": "fdc:167755",
+      "name": "Frambuesas crudas",
+      "description": "Frambuesas crudas. Fuente USDA FoodData Central, FDC 167755: Raspberries, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "iconKey": "cherry",
+      "colorHex": "#D81B60",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 52,
+        "protein": 1.2,
+        "carbohydrates": 11.9,
+        "fat": 0.65,
+        "fiber": 6.5,
+        "sugar": 4.42,
+        "sodium": 1
+      },
+      "servings": [
+        {
+          "id": "10056ece-0dfd-5272-a009-b64ce86ec05a",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "ebe94314-5d68-5326-a14d-d37021cc91ce",
+      "externalId": "fdc:169108",
+      "name": "Granadilla morada cruda",
+      "description": "Granadilla morada cruda. Fuente USDA FoodData Central, FDC 169108: Passion-fruit, (granadilla), purple, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "iconKey": "cherry",
+      "colorHex": "#8E24AA",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 97,
+        "protein": 2.2,
+        "carbohydrates": 23.4,
+        "fat": 0.7,
+        "fiber": 10.4,
+        "sugar": 11.2,
+        "sodium": 28
+      },
+      "servings": [
+        {
+          "id": "92757ad9-db43-58ab-af92-1ed442281ec7",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "25466dc7-d81e-5227-a398-39f7757bf31d",
+      "externalId": "fdc:169134",
+      "name": "Granada cruda",
+      "description": "Granada cruda. Fuente USDA FoodData Central, FDC 169134: Pomegranates, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "iconKey": "cherry",
+      "colorHex": "#C62828",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 83,
+        "protein": 1.67,
+        "carbohydrates": 18.7,
+        "fat": 1.17,
+        "fiber": 4,
+        "sugar": 13.7,
+        "sodium": 3
+      },
+      "servings": [
+        {
+          "id": "cfb90522-a1fa-547a-a3e3-a8c5a7302e7c",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "7b1aae2e-3b3f-5eb8-a84f-43a6ac692148",
+      "externalId": "fdc:168155",
+      "name": "Lima cruda",
+      "description": "Lima cruda. Fuente USDA FoodData Central, FDC 168155: Limes, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "iconKey": "citrus",
+      "colorHex": "#7CB342",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 30,
+        "protein": 0.7,
+        "carbohydrates": 10.5,
+        "fat": 0.2,
+        "fiber": 2.8,
+        "sugar": 1.69,
+        "sodium": 2
+      },
+      "servings": [
+        {
+          "id": "7af7e2a1-f0c2-5c70-ab63-5a26a34596fe",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "33e2d991-104f-5d59-a317-9babccf71e18",
+      "externalId": "fdc:167746",
+      "name": "Limón crudo sin cáscara",
+      "description": "Limón crudo sin cáscara. Fuente USDA FoodData Central, FDC 167746: Lemons, raw, without peel.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "iconKey": "citrus",
+      "colorHex": "#C0CA33",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 29,
+        "protein": 1.1,
+        "carbohydrates": 9.32,
+        "fat": 0.3,
+        "fiber": 2.8,
+        "sugar": 2.5,
+        "sodium": 2
+      },
+      "servings": [
+        {
+          "id": "a9095e26-36dc-5bde-a43e-7448af4e9fe0",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "53279518-05b4-542c-aca4-106fe396bba5",
+      "externalId": "fdc:170169",
+      "name": "Coco fresco crudo",
+      "description": "Coco fresco crudo. Fuente USDA FoodData Central, FDC 170169: Nuts, coconut meat, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "iconKey": "vegan",
+      "colorHex": "#8D6E63",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 354,
+        "protein": 3.33,
+        "carbohydrates": 15.2,
+        "fat": 33.5,
+        "fiber": 9,
+        "sugar": 6.23,
+        "sodium": 20
+      },
+      "servings": [
+        {
+          "id": "4cde35cb-3be4-5ca2-aee3-05d155aa4605",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "ef4b70c3-cd82-501c-a75b-8cd9650ef7c5",
+      "externalId": "fdc:173021",
+      "name": "Higo fresco crudo",
+      "description": "Higo fresco crudo. Fuente USDA FoodData Central, FDC 173021: Figs, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000001",
+      "verificationStatus": "verified",
+      "iconKey": "vegan",
+      "colorHex": "#6A1B9A",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 74,
+        "protein": 0.75,
+        "carbohydrates": 19.2,
+        "fat": 0.3,
+        "fiber": 2.9,
+        "sugar": 16.3,
+        "sodium": 1
+      },
+      "servings": [
+        {
+          "id": "2251c8c8-e81d-5687-aeea-c9c48382419b",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "e0b194f3-7ff1-5488-a868-bf40f76ac95d",
+      "externalId": "fdc:168389",
+      "name": "Espárragos crudos",
+      "description": "Espárragos crudos. Fuente USDA FoodData Central, FDC 168389: Asparagus, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "iconKey": "broccoli",
+      "colorHex": "#388E3C",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 20,
+        "protein": 2.2,
+        "carbohydrates": 3.88,
+        "fat": 0.12,
+        "fiber": 2.1,
+        "sugar": 1.88,
+        "sodium": 2
+      },
+      "servings": [
+        {
+          "id": "89eba694-b3e4-50a6-a8e7-6871f4e8b483",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "07984a28-aed3-5ac7-a6da-610836d507d2",
+      "externalId": "fdc:169961",
+      "name": "Habichuelas crudas",
+      "description": "Habichuelas crudas. Fuente USDA FoodData Central, FDC 169961: Beans, snap, green, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "iconKey": "bean",
+      "colorHex": "#43A047",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 31,
+        "protein": 1.83,
+        "carbohydrates": 6.97,
+        "fat": 0.22,
+        "fiber": 2.7,
+        "sugar": 3.26,
+        "sodium": 6
+      },
+      "servings": [
+        {
+          "id": "05f7e134-4317-593b-ada3-fdb7ce5d3bd8",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "74230a11-a2a4-57b3-a101-2720f32a05be",
+      "externalId": "fdc:170419",
+      "name": "Arvejas verdes crudas",
+      "description": "Arvejas verdes crudas. Fuente USDA FoodData Central, FDC 170419: Peas, green, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "iconKey": "bean",
+      "colorHex": "#7CB342",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 81,
+        "protein": 5.42,
+        "carbohydrates": 14.4,
+        "fat": 0.4,
+        "fiber": 5.7,
+        "sugar": 5.67,
+        "sodium": 5
+      },
+      "servings": [
+        {
+          "id": "e9964b57-e877-51f1-a45d-43d5a6ac6f32",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "801094e0-d71c-56d1-a02b-7e057f42d06c",
+      "externalId": "fdc:169291",
+      "name": "Calabacín con piel crudo",
+      "description": "Calabacín con piel crudo. Fuente USDA FoodData Central, FDC 169291: Squash, summer, zucchini, includes skin, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "iconKey": "vegan",
+      "colorHex": "#689F38",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 17,
+        "protein": 1.21,
+        "carbohydrates": 3.11,
+        "fat": 0.32,
+        "fiber": 1,
+        "sugar": 2.5,
+        "sodium": 8
+      },
+      "servings": [
+        {
+          "id": "8a6434b9-74ec-539c-a6c2-b2f2b70a245c",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "718c8193-d59c-5b16-a830-509b5d480186",
+      "externalId": "fdc:169228",
+      "name": "Berenjena cruda",
+      "description": "Berenjena cruda. Fuente USDA FoodData Central, FDC 169228: Eggplant, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "iconKey": "vegan",
+      "colorHex": "#6A1B9A",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 25,
+        "protein": 0.98,
+        "carbohydrates": 5.88,
+        "fat": 0.18,
+        "fiber": 3,
+        "sugar": 3.53,
+        "sodium": 2
+      },
+      "servings": [
+        {
+          "id": "fce9b7d0-2354-5721-ab08-6dae96b5bf1b",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "8e54b525-e7c1-5bec-adf1-37a34e93eb56",
+      "externalId": "fdc:168448",
+      "name": "Ahuyama cruda",
+      "description": "Ahuyama cruda. Fuente USDA FoodData Central, FDC 168448: Pumpkin, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "iconKey": "vegan",
+      "colorHex": "#FB8C00",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 26,
+        "protein": 1,
+        "carbohydrates": 6.5,
+        "fat": 0.1,
+        "fiber": 0.5,
+        "sugar": 2.76,
+        "sodium": 1
+      },
+      "servings": [
+        {
+          "id": "a05ea14a-6d41-57fa-ad9b-10c3df121237",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "fc2da130-b6d0-5f4f-ab18-249450a5c5af",
+      "externalId": "fdc:169276",
+      "name": "Rábanos crudos",
+      "description": "Rábanos crudos. Fuente USDA FoodData Central, FDC 169276: Radishes, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "iconKey": "carrot",
+      "colorHex": "#EC407A",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 16,
+        "protein": 0.68,
+        "carbohydrates": 3.4,
+        "fat": 0.1,
+        "fiber": 1.6,
+        "sugar": 1.86,
+        "sodium": 39
+      },
+      "servings": [
+        {
+          "id": "5ba1ef43-aae9-52ac-ae0a-89d64139bd27",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "e8db0d42-c176-5d2e-a629-3bb5971a716c",
+      "externalId": "fdc:170465",
+      "name": "Nabos crudos",
+      "description": "Nabos crudos. Fuente USDA FoodData Central, FDC 170465: Turnips, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "iconKey": "carrot",
+      "colorHex": "#8BC34A",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 28,
+        "protein": 0.9,
+        "carbohydrates": 6.43,
+        "fat": 0.1,
+        "fiber": 1.8,
+        "sugar": 3.8,
+        "sodium": 67
+      },
+      "servings": [
+        {
+          "id": "404b301f-1368-55f9-a3ef-0cc62a91909e",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "ad736177-c5be-5383-ae21-3825acbfd369",
+      "externalId": "fdc:168482",
+      "name": "Batata cruda",
+      "description": "Batata cruda. Fuente USDA FoodData Central, FDC 168482: Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program).",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "iconKey": "carrot",
+      "colorHex": "#EF6C00",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 86,
+        "protein": 1.57,
+        "carbohydrates": 20.1,
+        "fat": 0.05,
+        "fiber": 3,
+        "sugar": 4.18,
+        "sodium": 55
+      },
+      "servings": [
+        {
+          "id": "77b1a80b-245f-51f7-a964-11e014203f44",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "55f17c08-3d4b-5e6c-a2a4-f2cf46cf05f4",
+      "externalId": "fdc:170406",
+      "name": "Col berza cruda",
+      "description": "Col berza cruda. Fuente USDA FoodData Central, FDC 170406: Collards, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000002",
+      "verificationStatus": "verified",
+      "iconKey": "salad",
+      "colorHex": "#2E7D32",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 32,
+        "protein": 3.02,
+        "carbohydrates": 5.42,
+        "fat": 0.61,
+        "fiber": 4,
+        "sugar": 0.46,
+        "sodium": 17
+      },
+      "servings": [
+        {
+          "id": "02111814-7446-5687-a8f6-f539c1b52c3e",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "5fcd1278-7850-5a1f-afe5-807ae414c099",
+      "externalId": "fdc:170285",
+      "name": "Cebada perlada cocida",
+      "description": "Cebada perlada cocida. Fuente USDA FoodData Central, FDC 170285: Barley, pearled, cooked.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "iconKey": "wheat",
+      "colorHex": "#A1887F",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 123,
+        "protein": 2.26,
+        "carbohydrates": 28.2,
+        "fat": 0.44,
+        "fiber": 3.8,
+        "sugar": 0.28,
+        "sodium": 3
+      },
+      "servings": [
+        {
+          "id": "b6ad7750-2128-5773-a00e-c25aedd72bff",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "592e43b4-40f9-528d-a7cd-2179f830c1d9",
+      "externalId": "fdc:169700",
+      "name": "Cuscús cocido",
+      "description": "Cuscús cocido. Fuente USDA FoodData Central, FDC 169700: Couscous, cooked.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "iconKey": "wheat",
+      "colorHex": "#D4A373",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 112,
+        "protein": 3.79,
+        "carbohydrates": 23.2,
+        "fat": 0.16,
+        "fiber": 1.4,
+        "sugar": 0.1,
+        "sodium": 5
+      },
+      "servings": [
+        {
+          "id": "ab0246ce-4a10-525d-ad92-0c0a7f2508bf",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "1be6a621-5036-560a-ae3f-25b47eb3dee2",
+      "externalId": "fdc:168928",
+      "name": "Pasta cocida sin sal",
+      "description": "Pasta cocida sin sal. Fuente USDA FoodData Central, FDC 168928: Pasta, cooked, unenriched, without added salt.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "iconKey": "wheat",
+      "colorHex": "#E0A96D",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 158,
+        "protein": 5.8,
+        "carbohydrates": 30.9,
+        "fat": 0.93,
+        "fiber": 1.8,
+        "sugar": 0.56,
+        "sodium": 1
+      },
+      "servings": [
+        {
+          "id": "a0e765bd-4181-532b-a86b-cd928a1e5108",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "342c6190-5c45-5a2f-ac51-8860ee16f75c",
+      "externalId": "fdc:169697",
+      "name": "Harina integral de maíz amarillo",
+      "description": "Harina integral de maíz amarillo. Fuente USDA FoodData Central, FDC 169697: Cornmeal, whole-grain, yellow.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "iconKey": "wheat",
+      "colorHex": "#F9A825",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 362,
+        "protein": 8.12,
+        "carbohydrates": 76.9,
+        "fat": 3.59,
+        "fiber": 7.3,
+        "sugar": 0.64,
+        "sodium": 35
+      },
+      "servings": [
+        {
+          "id": "cf0f54e1-4ea4-5fc2-ab1c-8ed2b6fe1a1f",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "e85d8c9c-03ac-5a08-aee4-145da30e08e3",
+      "externalId": "fdc:169761",
+      "name": "Harina de trigo blanca",
+      "description": "Harina de trigo blanca. Fuente USDA FoodData Central, FDC 169761: Wheat flour, white, all-purpose, unenriched.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "iconKey": "wheat",
+      "colorHex": "#BCAAA4",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 364,
+        "protein": 10.3,
+        "carbohydrates": 76.3,
+        "fat": 0.98,
+        "fiber": 2.7,
+        "sugar": 0.27,
+        "sodium": 2
+      },
+      "servings": [
+        {
+          "id": "c635d333-b84b-50a3-a8e8-089e762067de",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "16adaa65-8d10-5c7e-adc5-e0f73198c2ec",
+      "externalId": "fdc:170567",
+      "name": "Almendras",
+      "description": "Almendras. Fuente USDA FoodData Central, FDC 170567: Nuts, almonds.",
+      "categoryId": "10000000-0000-4000-8000-000000000010",
+      "verificationStatus": "verified",
+      "iconKey": "nut",
+      "colorHex": "#A1887F",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 579,
+        "protein": 21.2,
+        "carbohydrates": 21.6,
+        "fat": 49.9,
+        "fiber": 12.5,
+        "sugar": 4.35,
+        "sodium": 1
+      },
+      "servings": [
+        {
+          "id": "dbf6af16-dd18-5e51-a930-918aa0752640",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "efafaae3-ee24-5f5c-a846-bfa0970564fd",
+      "externalId": "fdc:172430",
+      "name": "Maní crudo",
+      "description": "Maní crudo. Fuente USDA FoodData Central, FDC 172430: Peanuts, all types, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000010",
+      "verificationStatus": "verified",
+      "iconKey": "nut",
+      "colorHex": "#8D6E63",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 567,
+        "protein": 25.8,
+        "carbohydrates": 16.1,
+        "fat": 49.2,
+        "fiber": 8.5,
+        "sugar": 4.72,
+        "sodium": 18
+      },
+      "servings": [
+        {
+          "id": "53ac1084-4f6a-5da6-aa39-1ae8767079c5",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "69736c22-bf24-5390-af66-749934ff6f67",
+      "externalId": "fdc:170187",
+      "name": "Nueces",
+      "description": "Nueces. Fuente USDA FoodData Central, FDC 170187: Nuts, walnuts, english.",
+      "categoryId": "10000000-0000-4000-8000-000000000010",
+      "verificationStatus": "verified",
+      "iconKey": "utensils",
+      "colorHex": "#795548",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 654,
+        "protein": 15.2,
+        "carbohydrates": 13.7,
+        "fat": 65.2,
+        "fiber": 6.7,
+        "sugar": 2.61,
+        "sodium": 2
+      },
+      "servings": [
+        {
+          "id": "895afb04-0d8f-500a-a95e-dbaa631025d5",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "917f8cbc-3b49-5e4c-a280-9db933a34da7",
+      "externalId": "fdc:169593",
+      "name": "Cacao en polvo sin azúcar",
+      "description": "Cacao en polvo sin azúcar. Fuente USDA FoodData Central, FDC 169593: Cocoa, dry powder, unsweetened.",
+      "categoryId": "10000000-0000-4000-8000-000000000012",
+      "verificationStatus": "verified",
+      "iconKey": "candy",
+      "colorHex": "#6D4C41",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 228,
+        "protein": 19.6,
+        "carbohydrates": 57.9,
+        "fat": 13.7,
+        "fiber": 37,
+        "sugar": 1.75,
+        "sodium": 21
+      },
+      "servings": [
+        {
+          "id": "95358c32-d935-554d-a64d-06763e88d5a1",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "e17b110e-a41e-565e-a32f-2c1277c57dd5",
+      "externalId": "fdc:170562",
+      "name": "Semillas de girasol secas",
+      "description": "Semillas de girasol secas. Fuente USDA FoodData Central, FDC 170562: Seeds, sunflower seed kernels, dried.",
+      "categoryId": "10000000-0000-4000-8000-000000000010",
+      "verificationStatus": "verified",
+      "iconKey": "nut",
+      "colorHex": "#F9A825",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 584,
+        "protein": 20.8,
+        "carbohydrates": 20,
+        "fat": 51.5,
+        "fiber": 8.6,
+        "sugar": 2.62,
+        "sodium": 9
+      },
+      "servings": [
+        {
+          "id": "960ca004-9797-581e-a678-5115b4ff1645",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "0b7ea4ab-39cb-5ea6-a20d-b65a7002345c",
+      "externalId": "fdc:169451",
+      "name": "Hígado de res crudo",
+      "description": "Hígado de res crudo. Fuente USDA FoodData Central, FDC 169451: Beef, variety meats and by-products, liver, raw.",
+      "categoryId": "10000000-0000-4000-8000-000000000004",
+      "verificationStatus": "verified",
+      "iconKey": "beef",
+      "colorHex": "#8E2424",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 135,
+        "protein": 20.4,
+        "carbohydrates": 3.89,
+        "fat": 3.63,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 69
+      },
+      "servings": [
+        {
+          "id": "2feef9a5-e7d7-5fc9-a958-baf47565f32f",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "7ccd3162-0c3f-5961-a653-00967f4abca6",
+      "externalId": "fdc:168250",
+      "name": "Lomo de cerdo asado",
+      "description": "Lomo de cerdo asado. Fuente USDA FoodData Central, FDC 168250: Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted.",
+      "categoryId": "10000000-0000-4000-8000-000000000004",
+      "verificationStatus": "verified",
+      "iconKey": "ham",
+      "colorHex": "#D98282",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 143,
+        "protein": 26.2,
+        "carbohydrates": 0,
+        "fat": 3.51,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 57
+      },
+      "servings": [
+        {
+          "id": "8c193b0c-0416-5d06-aa43-30790215525b",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "39c5e1ee-af9e-5048-aef6-f4146c64ef75",
+      "externalId": "fdc:173630",
+      "name": "Ala de pollo asada con piel",
+      "description": "Ala de pollo asada con piel. Fuente USDA FoodData Central, FDC 173630: Chicken, broilers or fryers, wing, meat and skin, cooked, roasted.",
+      "categoryId": "10000000-0000-4000-8000-000000000004",
+      "verificationStatus": "verified",
+      "iconKey": "drumstick",
+      "colorHex": "#C47F58",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 254,
+        "protein": 23.8,
+        "carbohydrates": 0,
+        "fat": 16.9,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 98
+      },
+      "servings": [
+        {
+          "id": "fd1a81e9-26bd-5b6e-a781-1137c2673bcc",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "7b63ed4c-67b9-53cd-abca-0c8897be3a50",
+      "externalId": "fdc:171496",
+      "name": "Pechuga de pavo asada",
+      "description": "Pechuga de pavo asada. Fuente USDA FoodData Central, FDC 171496: Turkey, whole, breast, meat only, cooked, roasted.",
+      "categoryId": "10000000-0000-4000-8000-000000000004",
+      "verificationStatus": "verified",
+      "iconKey": "drumstick",
+      "colorHex": "#B97A57",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 147,
+        "protein": 30.1,
+        "carbohydrates": 0,
+        "fat": 2.08,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 99
+      },
+      "servings": [
+        {
+          "id": "e7f4e902-4b1f-5f57-a2c0-4b52f2bceff4",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "ed7c2426-600b-5bce-a1bd-bbbfd0e8b082",
+      "externalId": "fdc:169640",
+      "name": "Miel",
+      "description": "Miel. Fuente USDA FoodData Central, FDC 169640: Honey.",
+      "categoryId": "10000000-0000-4000-8000-000000000012",
+      "verificationStatus": "verified",
+      "iconKey": "candy",
+      "colorHex": "#F9A825",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 304,
+        "protein": 0.3,
+        "carbohydrates": 82.4,
+        "fat": 0,
+        "fiber": 0.2,
+        "sugar": 82.1,
+        "sodium": 4
+      },
+      "servings": [
+        {
+          "id": "af7beb3f-1433-5176-acb0-478407d94675",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "301ee840-d3df-5e67-a7bb-7f2cb06ee9a5",
+      "externalId": "fdc:171990",
+      "name": "Bacalao del Pacífico cocido",
+      "description": "Bacalao del Pacífico cocido. Fuente USDA FoodData Central, FDC 171990: Fish, cod, Pacific, cooked, dry heat (may contain additives to retain moisture).",
+      "categoryId": "10000000-0000-4000-8000-000000000005",
+      "verificationStatus": "verified",
+      "iconKey": "fish",
+      "colorHex": "#42A5F5",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 85,
+        "protein": 18.7,
+        "carbohydrates": 0,
+        "fat": 0.5,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 372
+      },
+      "servings": [
+        {
+          "id": "a3749644-c211-5201-a705-7ab1743a7d50",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "fc511300-2def-5ec4-abae-1d07378f8d7d",
+      "externalId": "fdc:175139",
+      "name": "Sardinas en aceite con hueso",
+      "description": "Sardinas en aceite con hueso. Fuente USDA FoodData Central, FDC 175139: Fish, sardine, Atlantic, canned in oil, drained solids with bone.",
+      "categoryId": "10000000-0000-4000-8000-000000000005",
+      "verificationStatus": "verified",
+      "iconKey": "fish",
+      "colorHex": "#607D8B",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 208,
+        "protein": 24.6,
+        "carbohydrates": 0,
+        "fat": 11.4,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 307
+      },
+      "servings": [
+        {
+          "id": "60a4c090-97a8-5e0a-a3b4-4ef9abf93346",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "5ee07903-0fcb-5d94-a13b-c2f9326e3dd4",
+      "externalId": "fdc:173718",
+      "name": "Trucha arcoíris cocida",
+      "description": "Trucha arcoíris cocida. Fuente USDA FoodData Central, FDC 173718: Fish, trout, rainbow, farmed, cooked, dry heat.",
+      "categoryId": "10000000-0000-4000-8000-000000000005",
+      "verificationStatus": "verified",
+      "iconKey": "fish",
+      "colorHex": "#29B6F6",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 168,
+        "protein": 23.8,
+        "carbohydrates": 0,
+        "fat": 7.38,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 61
+      },
+      "servings": [
+        {
+          "id": "14d37b75-2852-5844-aa94-bc451b843daa",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "ad4b824d-168b-51a3-a115-55879c8cbc51",
+      "externalId": "fdc:171278",
+      "name": "Leche de cabra con vitamina D",
+      "description": "Leche de cabra con vitamina D. Fuente USDA FoodData Central, FDC 171278: Milk, goat, fluid, with added vitamin D.",
+      "categoryId": "10000000-0000-4000-8000-000000000007",
+      "verificationStatus": "verified",
+      "iconKey": "milk",
+      "colorHex": "#F5F5DC",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 69,
+        "protein": 3.56,
+        "carbohydrates": 4.45,
+        "fat": 4.14,
+        "fiber": 0,
+        "sugar": 4.45,
+        "sodium": 50
+      },
+      "servings": [
+        {
+          "id": "bff3694c-34df-54ec-a4a5-44f69cf29c1c",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "69ec5029-f77b-5c2e-a5ba-807b1edbacac",
+      "externalId": "fdc:173454",
+      "name": "Leche entera en polvo",
+      "description": "Leche entera en polvo. Fuente USDA FoodData Central, FDC 173454: Milk, dry, whole, without added vitamin D.",
+      "categoryId": "10000000-0000-4000-8000-000000000007",
+      "verificationStatus": "verified",
+      "iconKey": "milk",
+      "colorHex": "#FFF3E0",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 496,
+        "protein": 26.3,
+        "carbohydrates": 38.4,
+        "fat": 26.7,
+        "fiber": 0,
+        "sugar": 38.4,
+        "sodium": 371
+      },
+      "servings": [
+        {
+          "id": "02a2245e-fc86-5dd5-ab05-11f6af36fe20",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "786af626-7129-5e14-ae43-889b934278b8",
+      "externalId": "fdc:172179",
+      "name": "Queso cottage cremoso",
+      "description": "Queso cottage cremoso. Fuente USDA FoodData Central, FDC 172179: Cheese, cottage, creamed, large or small curd.",
+      "categoryId": "10000000-0000-4000-8000-000000000007",
+      "verificationStatus": "verified",
+      "iconKey": "milk",
+      "colorHex": "#FFF8E1",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 98,
+        "protein": 11.1,
+        "carbohydrates": 3.38,
+        "fat": 4.3,
+        "fiber": 0,
+        "sugar": 2.67,
+        "sodium": 315
+      },
+      "servings": [
+        {
+          "id": "4aee9ec5-3be6-5693-a60b-b96624e10202",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "fb432c2c-c93a-5e47-a5fa-da70e7d72892",
+      "externalId": "fdc:170848",
+      "name": "Queso parmesano duro",
+      "description": "Queso parmesano duro. Fuente USDA FoodData Central, FDC 170848: Cheese, parmesan, hard.",
+      "categoryId": "10000000-0000-4000-8000-000000000007",
+      "verificationStatus": "verified",
+      "iconKey": "milk",
+      "colorHex": "#FDD835",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 392,
+        "protein": 35.8,
+        "carbohydrates": 3.22,
+        "fat": 25,
+        "fiber": 0,
+        "sugar": 0.11,
+        "sodium": 1180
+      },
+      "servings": [
+        {
+          "id": "bfaa9006-e1ce-5217-aa39-e92960eaef6a",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "97cc1f0e-b4bd-5bb3-aa22-a715c7b9f173",
+      "externalId": "fdc:173418",
+      "name": "Queso crema",
+      "description": "Queso crema. Fuente USDA FoodData Central, FDC 173418: Cheese, cream.",
+      "categoryId": "10000000-0000-4000-8000-000000000007",
+      "verificationStatus": "verified",
+      "iconKey": "milk",
+      "colorHex": "#FFFDE7",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 350,
+        "protein": 6.15,
+        "carbohydrates": 5.52,
+        "fat": 34.4,
+        "fiber": 0,
+        "sugar": 3.76,
+        "sodium": 314
+      },
+      "servings": [
+        {
+          "id": "d2946e29-8ab6-5c06-a7da-77eb2ca07b8a",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "aedc7b22-11b2-5380-ad2c-66ba6aae9641",
+      "externalId": "fdc:174924",
+      "name": "Pan blanco comercial",
+      "description": "Pan blanco comercial. Fuente USDA FoodData Central, FDC 174924: Bread, white, commercially prepared (includes soft bread crumbs).",
+      "categoryId": "10000000-0000-4000-8000-000000000009",
+      "verificationStatus": "verified",
+      "iconKey": "croissant",
+      "colorHex": "#D7B899",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 266,
+        "protein": 8.85,
+        "carbohydrates": 49.4,
+        "fat": 3.33,
+        "fiber": 2.7,
+        "sugar": 5.67,
+        "sodium": 490
+      },
+      "servings": [
+        {
+          "id": "d4073024-da1a-524b-aeb1-37658e9ec8e2",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "3cb0dba7-4531-5dce-a223-fb6fa32a8c22",
+      "externalId": "fdc:175036",
+      "name": "Tortilla de maíz",
+      "description": "Tortilla de maíz. Fuente USDA FoodData Central, FDC 175036: Tortillas, ready-to-bake or -fry, corn.",
+      "categoryId": "10000000-0000-4000-8000-000000000009",
+      "verificationStatus": "verified",
+      "iconKey": "croissant",
+      "colorHex": "#FBC02D",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 218,
+        "protein": 5.7,
+        "carbohydrates": 44.6,
+        "fat": 2.85,
+        "fiber": 6.3,
+        "sugar": 0.88,
+        "sodium": 45
+      },
+      "servings": [
+        {
+          "id": "f465ef68-0adc-54cc-ae2e-78c2d9c13d5b",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "26a3d926-717c-5e14-a5fd-19b7001a2c78",
+      "externalId": "fdc:173905",
+      "name": "Avena cocida en agua sin sal",
+      "description": "Avena cocida en agua sin sal. Fuente USDA FoodData Central, FDC 173905: Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt.",
+      "categoryId": "10000000-0000-4000-8000-000000000003",
+      "verificationStatus": "verified",
+      "iconKey": "wheat",
+      "colorHex": "#BCAAA4",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 71,
+        "protein": 2.54,
+        "carbohydrates": 12,
+        "fat": 1.52,
+        "fiber": 1.7,
+        "sugar": 0.27,
+        "sodium": 4
+      },
+      "servings": [
+        {
+          "id": "749789a4-8e40-5d63-a82c-4ea914c82b7d",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "1c16b7e5-9a2a-5cb7-a568-d51c7b0e2c80",
+      "externalId": "fdc:167558",
+      "name": "Totopos de maíz blanco con sal",
+      "description": "Totopos de maíz blanco con sal. Fuente USDA FoodData Central, FDC 167558: Snacks, tortilla chips, plain, white corn, salted.",
+      "categoryId": "10000000-0000-4000-8000-000000000010",
+      "verificationStatus": "verified",
+      "iconKey": "popcorn",
+      "colorHex": "#FFEE58",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 472,
+        "protein": 7.1,
+        "carbohydrates": 67.8,
+        "fat": 20.7,
+        "fiber": 5.4,
+        "sugar": 0.78,
+        "sodium": 328
+      },
+      "servings": [
+        {
+          "id": "c2b3c40e-3a03-5963-ace3-870f6ceba238",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "00712242-29bf-5721-ab50-ac19c4689307",
+      "externalId": "fdc:171413",
+      "name": "Aceite de oliva",
+      "description": "Aceite de oliva. Fuente USDA FoodData Central, FDC 171413: Oil, olive, salad or cooking.",
+      "categoryId": "10000000-0000-4000-8000-000000000012",
+      "verificationStatus": "verified",
+      "iconKey": "cooking-pot",
+      "colorHex": "#9E9D24",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 884,
+        "protein": 0,
+        "carbohydrates": 0,
+        "fat": 100,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 2
+      },
+      "servings": [
+        {
+          "id": "26ef5b9b-436c-5127-a07f-c6899af7b316",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "5ad1e9fe-72bb-5bae-a965-43b930cfeff0",
+      "externalId": "fdc:171411",
+      "name": "Aceite de soya",
+      "description": "Aceite de soya. Fuente USDA FoodData Central, FDC 171411: Oil, soybean, salad or cooking.",
+      "categoryId": "10000000-0000-4000-8000-000000000012",
+      "verificationStatus": "verified",
+      "iconKey": "cooking-pot",
+      "colorHex": "#FBC02D",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 884,
+        "protein": 0,
+        "carbohydrates": 0,
+        "fat": 100,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 0
+      },
+      "servings": [
+        {
+          "id": "2c480251-3f74-51b6-a473-dff7df1e94ec",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": "24aa900d-a972-585f-adc2-0187672c4661",
+      "externalId": "fdc:168833",
+      "name": "Azúcar morena",
+      "description": "Azúcar morena. Fuente USDA FoodData Central, FDC 168833: Sugars, brown.",
+      "categoryId": "10000000-0000-4000-8000-000000000012",
+      "verificationStatus": "verified",
+      "iconKey": "candy",
+      "colorHex": "#8D6E63",
+      "reference": {
+        "value": 100,
+        "unit": "gram",
+        "sourceUpdatedAt": "2019-04-01T00:00:00Z"
+      },
+      "nutrients": {
+        "energyKcal": 380,
+        "protein": 0.12,
+        "carbohydrates": 98.1,
+        "fat": 0,
+        "fiber": 0,
+        "sugar": 97,
+        "sodium": 28
+      },
+      "servings": [
+        {
+          "id": "a962d09e-5b4f-5ae7-a222-efe47828d430",
+          "label": "100 g",
+          "value": 100,
+          "unit": "gram",
+          "isDefault": true
+        }
+      ]
+    }
+  ],
+  "retiredProductIds": [
+    "30000000-0000-4000-8000-000000000011",
+    "30000000-0000-4000-8000-000000000012",
+    "30000000-0000-4000-8000-000000000013",
+    "30000000-0000-4000-8000-000000000014",
+    "30000000-0000-4000-8000-000000000015",
+    "30000000-0000-4000-8000-000000000016",
+    "30000000-0000-4000-8000-000000000017",
+    "30000000-0000-4000-8000-000000000018",
+    "30000000-0000-4000-8000-000000000019",
+    "30000000-0000-4000-8000-000000000020",
+    "30000000-0000-4000-8000-000000000021",
+    "30000000-0000-4000-8000-000000000022",
+    "30000000-0000-4000-8000-000000000023",
+    "30000000-0000-4000-8000-000000000024",
+    "30000000-0000-4000-8000-000000000025",
+    "30000000-0000-4000-8000-000000000026",
+    "30000000-0000-4000-8000-000000000027",
+    "30000000-0000-4000-8000-000000000028",
+    "30000000-0000-4000-8000-000000000029",
+    "30000000-0000-4000-8000-000000000030",
+    "30000000-0000-4000-8000-000000000007",
+    "30000000-0000-4000-8000-000000000008"
+  ]
+}

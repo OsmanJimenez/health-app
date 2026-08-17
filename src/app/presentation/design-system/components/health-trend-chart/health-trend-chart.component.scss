@@ -1,0 +1,70 @@
+.chart {
+  overflow-x: auto;
+  padding: 8px;
+  border-radius: var(--health-shape-large);
+  background: linear-gradient(
+    180deg,
+    color-mix(
+      in srgb,
+      var(--health-color-primary-container) 24%,
+      var(--health-color-surface-container-high)
+    ),
+    var(--health-color-surface-container-high)
+  );
+}
+svg {
+  display: block;
+  min-width: 100%;
+  height: 220px;
+}
+.axis {
+  stroke: var(--health-color-outline-variant);
+  stroke-width: 1;
+}
+rect {
+  fill: var(--health-color-primary);
+  rx: 8px;
+  transition: opacity 150ms ease;
+}
+rect:hover {
+  opacity: 0.78;
+}
+rect.empty {
+  fill: transparent;
+  stroke: var(--health-color-outline);
+  stroke-dasharray: 3 3;
+}
+.target {
+  stroke: var(--health-color-tertiary);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+text {
+  fill: var(--health-color-on-surface-variant);
+  font-size: 10px;
+  text-anchor: middle;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+  color: var(--health-color-on-surface-variant);
+  font-size: 0.78rem;
+}
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 4px;
+  background: var(--health-color-primary);
+}
+.legend i.goal {
+  height: 2px;
+  border-radius: 0;
+  background: var(--health-color-tertiary);
+}

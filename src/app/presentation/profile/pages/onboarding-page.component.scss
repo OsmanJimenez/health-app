@@ -1,0 +1,11 @@
+.profile-edit-content {
+  width: min(100%, 720px);
+  margin: var(--health-spacing-5) auto 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 479px) {
+  .profile-edit-content {
+    padding: var(--health-spacing-4);
+  }
+}

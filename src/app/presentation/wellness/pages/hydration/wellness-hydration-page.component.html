@@ -1,0 +1,44 @@
+<ion-content [fullscreen]="true"
+  ><app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Cuidado diario"
+      title="Hidratación"
+      subtitle="Registra tu consumo de agua y ajusta una meta realista."
+      backHref="/app/wellness"
+      backLabel="Volver a bienestar"
+    />
+    @if (store.error()) {
+      <p class="wellness-error" role="alert">{{ store.error() }}</p>
+    }
+    @if (validationError()) {
+      <p class="wellness-error" role="alert">{{ validationError() }}</p>
+    }
+    <section class="wellness-module">
+      <div class="wellness-module__heading">
+        <span class="wellness-module__icon"><ion-icon name="water-outline" /></span>
+        <div>
+          <p>Progreso de hoy</p>
+          <h2>{{ store.day().waterMl }} de {{ store.day().waterTargetMl }} ml</h2>
+        </div>
+      </div>
+      <app-health-progress
+        [value]="store.waterProgress()"
+        accessibleLabel="Progreso de hidratación"
+      />
+      <div class="wellness-module__actions">
+        <ion-button fill="outline" (click)="store.removeWater()">− 250 ml</ion-button
+        ><ion-button (click)="store.addWater(250)">+ 250 ml</ion-button>
+      </div>
+      <div class="wellness-module__form">
+        <app-health-text-field
+          fieldLabel="Meta diaria (ml)"
+          fieldType="number"
+          [(ngModel)]="waterTarget"
+        /><app-health-button
+          label="Guardar meta"
+          [loading]="store.status() === 'saving'"
+          (clicked)="saveTarget()"
+        />
+      </div>
+    </section> </app-health-page-scaffold
+></ion-content>

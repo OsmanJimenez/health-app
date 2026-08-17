@@ -1,0 +1,70 @@
+<ion-content [fullscreen]="true">
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Tu diario"
+      [title]="entry()?.productName || 'Editar registro'"
+      subtitle="Actualiza la fecha, el momento o la cantidad registrada."
+      [backHref]="back"
+      backLabel="Volver al diario"
+    />
+    @if (loading()) {
+      <app-health-state variant="loading" stateTitle="Cargando registro" />
+    } @else if (entry(); as item) {
+      <form class="entry-form" [formGroup]="form" (ngSubmit)="save()">
+        <p class="entry-form__snapshot">
+          La información nutricional conserva los datos existentes en el momento del registro.
+        </p>
+        <app-health-date-field label="Fecha" formControlName="date" [max]="today" />
+        <app-health-select-field fieldLabel="Comida" formControlName="meal">
+          <ion-select-option value="breakfast">Desayuno</ion-select-option>
+          <ion-select-option value="lunch">Almuerzo</ion-select-option>
+          <ion-select-option value="dinner">Cena</ion-select-option>
+          <ion-select-option value="snack">Snacks</ion-select-option>
+          @for (section of sections(); track section.id) {
+            <ion-select-option [value]="section.mealType">{{ section.name }}</ion-select-option>
+          }
+        </app-health-select-field>
+        <app-health-text-field
+          fieldLabel="Cantidad"
+          fieldType="number"
+          [min]="0.0001"
+          [max]="100000"
+          [step]="0.01"
+          formControlName="quantity"
+          [errorMessage]="quantityError()"
+          [forceError]="showValidation()"
+        />
+        <section class="entry-form__card">
+          <h2>Snapshot nutricional</h2>
+          <p>Referencia: {{ item.nutritionReference.value }} {{ item.nutritionReference.unit }}</p>
+          @if (item.selectedServing) {
+            <p>
+              Porción: {{ item.selectedServing.label }} =
+              {{ item.selectedServing.equivalentValue }}
+              {{ item.selectedServing.equivalentUnit }}
+            </p>
+          }
+          @for (nutrient of item.nutrients; track nutrient.nutrientCode) {
+            <div>{{ nutrient.nutrientCode }}: {{ preview(nutrient.amountPerReference, item) }}</div>
+          }
+        </section>
+        @if (error()) {
+          <p class="error">{{ error() }}</p>
+        }
+        @if (showValidation() && form.invalid) {
+          <p class="error" role="alert">Revisa los campos marcados antes de guardar.</p>
+        }
+        <app-health-button block label="Guardar cambios" [loading]="saving()" (clicked)="save()" />
+      </form>
+    } @else {
+      <app-health-state
+        variant="error"
+        stateTitle="No pudimos abrir el registro"
+        [description]="loadError()"
+        hasAction
+        actionLabel="Reintentar"
+        (actionClicked)="retryLoad()"
+      />
+    }
+  </app-health-page-scaffold>
+</ion-content>

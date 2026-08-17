@@ -1,0 +1,16 @@
+app-product-recommendations {
+  display: block;
+  margin-top: var(--health-spacing-5);
+}
+.nutrient-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--health-spacing-2);
+  margin-top: var(--health-spacing-3);
+}
+@media (max-width: 479px) {
+  .nutrient-shortcuts ion-button {
+    flex: 1 1 calc(50% - var(--health-spacing-2));
+    min-width: 0;
+  }
+}

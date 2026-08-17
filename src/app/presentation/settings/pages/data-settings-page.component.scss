@@ -1,0 +1,42 @@
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--health-spacing-4);
+  margin-top: var(--health-spacing-5);
+}
+
+.data-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: clamp(16px, 4vw, 24px);
+  border-radius: var(--health-shape-extra-large);
+  background: var(--health-color-surface-container-low);
+  border: 1px solid var(--health-color-outline-variant);
+}
+.data-card h2,
+.data-card p {
+  margin: 0;
+}
+.data-card p {
+  margin-top: var(--health-spacing-2);
+  color: var(--health-color-on-surface-variant);
+  line-height: 1.55;
+}
+.data-card ion-icon {
+  font-size: 34px;
+  color: var(--health-color-primary);
+}
+.data-notice {
+  margin-top: var(--health-spacing-4);
+  padding: var(--health-spacing-4);
+  border-radius: var(--health-shape-large);
+  background: var(--health-color-surface-container-high);
+  color: var(--health-color-on-surface-variant);
+}
+
+@media (max-width: 680px) {
+  .data-grid {
+    grid-template-columns: 1fr;
+  }
+}

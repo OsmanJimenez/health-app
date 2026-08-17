@@ -1,0 +1,33 @@
+<article class="recent">
+  <header>
+    <div>
+      <span>Vuelve rápidamente</span>
+      <h2>Usados recientemente</h2>
+    </div>
+    <app-health-share-button [text]="model.shareText" label="Copiar productos recientes" />
+  </header>
+  @if (model.products.length) {
+    <div class="recent__rail" aria-label="Productos usados recientemente">
+      @for (product of model.products; track product.id) {
+        <a [routerLink]="product.route"
+          ><app-product-food-icon
+            [iconKey]="product.iconKey ?? undefined"
+            [colorHex]="product.colorHex ?? undefined"
+            [label]="product.name"
+          /><strong>{{ product.name }}</strong
+          ><small>{{ product.caloriesLabel }}</small></a
+        >
+      }
+    </div>
+  } @else {
+    <div class="recent__empty">
+      <ion-icon name="hourglass-outline" /><span
+        ><strong>Aún no hay recientes</strong
+        ><small>Los alimentos que registres aparecerán aquí.</small></span
+      >
+    </div>
+  }
+  <a class="recent__all" [routerLink]="model.route"
+    >Ver todos <ion-icon name="chevron-forward-outline"
+  /></a>
+</article>

@@ -1,0 +1,66 @@
+<main class="auth-page legal-page">
+  <article class="auth-card legal-card">
+    <header class="legal-header">
+      <a routerLink="/auth/register" aria-label="Volver al registro">←</a>
+      <div>
+        <p class="legal-eyebrow">Health App</p>
+        <h1>{{ isTerms() ? 'Términos de uso' : 'Política de privacidad' }}</h1>
+        <p>Última actualización: 20 de julio de 2026</p>
+      </div>
+    </header>
+
+    @if (isTerms()) {
+      <section>
+        <h2>Uso de la aplicación</h2>
+        <p>
+          Health App permite registrar alimentación, objetivos y datos de bienestar para fines
+          informativos y de organización personal. Debes aportar información veraz y proteger el
+          acceso a tu cuenta.
+        </p>
+      </section>
+      <section>
+        <h2>Alcance del servicio</h2>
+        <p>
+          La aplicación no diagnostica enfermedades ni sustituye la valoración de profesionales de
+          salud. Las recomendaciones se calculan a partir del catálogo y de los objetivos que tú
+          configuras.
+        </p>
+      </section>
+      <section>
+        <h2>Contenido y disponibilidad</h2>
+        <p>
+          Los datos nutricionales pueden variar según el fabricante. Puedes corregir tus productos
+          personales y eliminar tus registros. El servicio puede cambiar para mejorar seguridad,
+          compatibilidad o funcionalidad.
+        </p>
+      </section>
+    } @else {
+      <section>
+        <h2>Datos que tratamos</h2>
+        <p>
+          Guardamos la cuenta, el perfil, las preferencias, productos personales, diario,
+          objetivos, favoritos y registros de bienestar que decidas proporcionar.
+        </p>
+      </section>
+      <section>
+        <h2>Para qué se utilizan</h2>
+        <p>
+          Usamos tus datos para sincronizar tu cuenta, calcular resúmenes, mostrar tendencias y
+          generar recomendaciones relacionadas con tus objetivos. No vendemos tu información.
+        </p>
+      </section>
+      <section>
+        <h2>Control y seguridad</h2>
+        <p>
+          Los datos privados se aíslan mediante autenticación y políticas de acceso en Supabase.
+          Desde el perfil puedes exportar información o solicitar la eliminación de la cuenta.
+        </p>
+      </section>
+    }
+
+    <p class="legal-contact">
+      Al crear una cuenta confirmas que leíste y aceptaste estos documentos.
+    </p>
+    <a class="legal-return" routerLink="/auth/register">Volver al registro</a>
+  </article>
+</main>

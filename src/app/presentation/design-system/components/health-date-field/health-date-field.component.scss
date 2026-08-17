@@ -1,0 +1,31 @@
+:host {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+label {
+  padding-inline: 4px;
+  color: var(--health-color-on-surface-variant);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+.date-trigger {
+  width: 100%;
+}
+.date-trigger::part(native) {
+  width: 100%;
+  min-height: 52px;
+  justify-content: flex-start;
+  padding-inline: 16px;
+  border: 1px solid var(--health-color-outline);
+  border-radius: var(--health-shape-medium);
+  color: var(--health-color-on-surface);
+  background: transparent;
+}
+.date-trigger--empty::part(native) {
+  color: var(--health-color-on-surface-variant);
+}
+.date-trigger:focus-visible::part(native) {
+  outline: 2px solid var(--health-color-primary);
+  outline-offset: 2px;
+}

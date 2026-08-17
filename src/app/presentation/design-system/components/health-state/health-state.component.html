@@ -1,0 +1,15 @@
+<div
+  class="health-state"
+  [class]="'health-state--' + variant"
+  [attr.role]="isError ? 'alert' : 'status'"
+  [attr.aria-live]="isError ? 'assertive' : 'polite'"
+>
+  <ion-icon [name]="resolvedIcon" class="health-state__icon" aria-hidden="true" />
+  <p class="health-title-medium health-state__title">{{ stateTitle }}</p>
+  @if (description) {
+    <p class="health-body-medium health-state__description">{{ description }}</p>
+  }
+  @if (hasAction) {
+    <app-health-button variant="tonal" [label]="actionLabel" (clicked)="actionClicked.emit()" />
+  }
+</div>

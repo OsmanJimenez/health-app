@@ -1,0 +1,61 @@
+<main class="auth-page">
+  <section class="auth-card">
+    <div class="auth-brand">
+      <img class="auth-brand__mark" src="assets/branding/icon.png" alt="Health App" />
+      <div>
+        <h1>Crea tu cuenta</h1>
+        <p>Empieza a construir hábitos a tu ritmo.</p>
+      </div>
+    </div>
+    @if (store.error(); as error) {
+      <div class="auth-error" role="alert">{{ error.message }}</div>
+    }
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+      <app-health-text-field
+        fieldLabel="Correo"
+        fieldType="email"
+        formControlName="email"
+        [errorMessage]="error('email')"
+        [forceError]="showValidation()"
+      />
+      <app-health-text-field
+        fieldLabel="Contraseña"
+        fieldType="password"
+        revealable
+        helpText="Entre 8 y 72 caracteres"
+        formControlName="password"
+        [errorMessage]="error('password')"
+        [forceError]="showValidation()"
+      />
+      <app-health-text-field
+        fieldLabel="Confirmar contraseña"
+        fieldType="password"
+        revealable
+        formControlName="confirm"
+        [errorMessage]="error('confirm')"
+        [forceError]="showValidation()"
+      />
+      <div class="auth-terms">
+        <ion-checkbox
+          aria-label="Aceptar términos y política de privacidad"
+          formControlName="terms"
+        />
+        <p>
+          Acepto los <a routerLink="/legal/terms">términos de uso</a> y la
+          <a routerLink="/legal/privacy">política de privacidad</a>.
+        </p>
+      </div>
+      @if (showValidation() && !form.controls.terms.value) {
+        <div class="auth-error" role="alert">
+          Debes aceptar los términos y la política de privacidad.
+        </div>
+      }
+      <app-health-button
+        type="submit"
+        label="Crear cuenta"
+        [loading]="store.loadingAction() === 'signUp'"
+      />
+    </form>
+    <nav class="auth-links"><a routerLink="/auth/login">Ya tengo una cuenta</a></nav>
+  </section>
+</main>

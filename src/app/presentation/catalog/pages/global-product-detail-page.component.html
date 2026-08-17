@@ -1,0 +1,110 @@
+<ion-content [fullscreen]="true">
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Catálogo global"
+      [title]="store.product()?.name || 'Detalle del producto'"
+      [subtitle]="store.product()?.brandName || store.product()?.categoryName || null"
+      backHref="/app/products/catalog"
+      backLabel="Volver al catálogo"
+    >
+      @if (store.product(); as headerProduct) {
+        <ion-button
+          healthSubpageAction
+          [routerLink]="['/app/diary', today, 'add', 'global', headerProduct.id]"
+          ><ion-icon slot="start" name="add-outline" />Agregar</ion-button
+        >
+      }
+    </app-health-subpage-header>
+    @if (store.status() === 'loading') {
+      <app-health-state variant="loading" stateTitle="Cargando producto" />
+    } @else if (store.status() === 'notFound') {
+      <app-health-state variant="empty" stateTitle="Este producto no está disponible" />
+    } @else if (store.status() === 'error') {
+      <app-health-state
+        variant="error"
+        stateTitle="No pudimos cargar este producto"
+        [description]="store.error()?.message ?? null"
+        hasAction
+        (actionClicked)="store.retry()"
+      />
+    } @else if (store.product(); as product) {
+      @if (product.primaryImageUrl && !primaryFailed) {
+        <img
+          class="hero"
+          [src]="product.primaryImageUrl"
+          [alt]="'Imagen de ' + product.name"
+          (error)="primaryFailed = true"
+        />
+      } @else {
+        <div class="hero placeholder">
+          <app-product-food-icon
+            [iconKey]="product.iconKey"
+            [colorHex]="product.colorHex"
+            [label]="'Icono de ' + product.name"
+          />
+        </div>
+      }
+      @if (product.additionalImageUrls.length) {
+        <div class="gallery" aria-label="Imágenes adicionales">
+          @for (url of product.additionalImageUrls; track url) {
+            <img [src]="url" [alt]="'Vista adicional de ' + product.name" loading="lazy" />
+          }
+        </div>
+      }
+      <div class="detail-actions">
+        <ion-button fill="outline" (click)="toggleFavorite(product.id)"
+          ><ion-icon slot="start" name="heart-outline" />{{
+            favorite() ? 'Quitar de favoritos' : 'Agregar a favoritos'
+          }}</ion-button
+        >
+      </div>
+      <section class="surface verification">
+        <h2>{{ product.verificationLabel }}</h2>
+        <p>{{ product.verificationDescription }}</p>
+      </section>
+      @if (product.description) {
+        <section class="surface">
+          <h2>Descripción</h2>
+          <p>{{ product.description }}</p>
+        </section>
+      }
+      <section class="surface">
+        <h2>Información nutricional</h2>
+        <p>{{ product.referenceLabel }}</p>
+        <dl class="nutrients">
+          @for (nutrient of product.nutrients; track nutrient.label) {
+            <div>
+              <dt>{{ nutrient.label }}</dt>
+              <dd>{{ nutrient.value }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+      @if (product.servings.length) {
+        <section class="surface">
+          <h2>Porciones</h2>
+          <ul>
+            @for (serving of product.servings; track serving.label) {
+              <li>
+                {{ serving.label }} = {{ serving.equivalentLabel }}
+                @if (serving.isDefault) {
+                  <strong> · Predeterminada</strong>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+      @if (product.barcode) {
+        <p><strong>Código de barras:</strong> {{ product.barcode }}</p>
+      }
+      <p><strong>Actualizado:</strong> {{ product.updatedAtLabel }}</p>
+      <app-product-recommendations
+        [productId]="product.id"
+        productSource="global"
+        title="Alternativas similares"
+        description="Productos que pueden sustituir esta opción por categoría y perfil nutricional."
+      />
+    }
+  </app-health-page-scaffold>
+</ion-content>

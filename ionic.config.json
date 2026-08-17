@@ -1,0 +1,7 @@
+{
+  "name": "Health-App",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

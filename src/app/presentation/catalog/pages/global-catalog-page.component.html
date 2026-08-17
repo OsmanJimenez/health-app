@@ -1,0 +1,66 @@
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)"
+    ><ion-refresher-content
+  /></ion-refresher>
+  <app-health-page-scaffold>
+    <app-health-subpage-header
+      eyebrow="Explora y consulta"
+      title="Productos globales"
+      subtitle="Encuentra información nutricional y porciones de referencia."
+      backHref="/app/products"
+      backLabel="Volver a productos"
+    />
+    <app-health-route-tabs active="global" ariaLabel="Tipo de catálogo" [tabs]="catalogTabs" />
+    <section class="search-panel" aria-labelledby="global-search-title">
+      <div class="search-panel__heading">
+        <p>Catálogo verificado</p>
+        <h2 id="global-search-title">Encuentra un alimento</h2>
+      </div>
+      <app-health-text-field
+        fieldLabel="Buscar productos"
+        placeholder="Busca por nombre"
+        prefixIcon="search-outline"
+        [ngModel]="store.query()"
+        (ngModelChange)="store.search($event)"
+      />
+      <div class="categories" aria-label="Filtrar por categoría">
+        @for (category of store.categories(); track category.id) {
+          <app-health-chip
+            [chipLabel]="category.label"
+            [selected]="store.selectedCategoryId() === category.id"
+            (selectionChange)="store.selectCategory(category.id)"
+          />
+        }
+      </div>
+    </section>
+    <p class="result-status" aria-live="polite">
+      {{ store.products().length }}
+      {{ store.products().length === 1 ? 'producto mostrado' : 'productos mostrados' }}
+    </p>
+    @if (store.status() === 'loading') {
+      <app-health-state variant="loading" stateTitle="Cargando productos" />
+    } @else if (store.status() === 'error') {
+      <app-health-state
+        variant="error"
+        stateTitle="No pudimos cargar los productos"
+        [description]="store.error()?.message ?? null"
+        hasAction
+        (actionClicked)="store.retry()"
+      />
+    } @else if (store.status() === 'empty') {
+      <app-health-state variant="empty" stateTitle="No encontramos productos con esos filtros" />
+    } @else {
+      <section class="products" aria-label="Productos globales">
+        @for (product of store.products(); track product.id) {
+          <app-global-product-card [product]="product" (selected)="open($event)" />
+        }
+      </section>
+      @if (store.error()) {
+        <p class="load-more-error" role="alert">{{ store.error()?.message }}</p>
+      }
+    }
+    <ion-infinite-scroll [disabled]="!store.hasMore()" (ionInfinite)="more($event)">
+      <ion-infinite-scroll-content loadingText="Cargando más productos" />
+    </ion-infinite-scroll>
+  </app-health-page-scaffold>
+</ion-content>

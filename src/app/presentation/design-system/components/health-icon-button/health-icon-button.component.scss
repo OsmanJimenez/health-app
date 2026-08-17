@@ -1,0 +1,18 @@
+:host {
+  display: inline-flex;
+}
+
+ion-button {
+  margin: 0;
+  min-width: var(--health-touch-target);
+  min-height: var(--health-touch-target);
+  --border-radius: var(--health-shape-full);
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+.health-icon-btn-tonal {
+  --background: var(--health-color-secondary-container);
+  --color: var(--health-color-on-secondary-container);
+  --background-hover: color-mix(in srgb, var(--health-color-secondary-container) 90%, black);
+}

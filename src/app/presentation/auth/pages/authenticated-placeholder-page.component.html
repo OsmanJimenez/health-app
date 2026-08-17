@@ -1,0 +1,13 @@
+<main class="auth-page">
+  <section class="auth-card">
+    <h1>Hola, {{ profile.profile()?.displayName }}</h1>
+    <p>Tu onboarding está completo. El catálogo será la siguiente funcionalidad.</p>
+    <p><a routerLink="/app/profile">Editar perfil</a></p>
+    <app-health-button
+      label="Cerrar sesión"
+      leadingIcon="log-out-outline"
+      [loading]="store.loadingAction() === 'signOut'"
+      (clicked)="signOut()"
+    />
+  </section>
+</main>

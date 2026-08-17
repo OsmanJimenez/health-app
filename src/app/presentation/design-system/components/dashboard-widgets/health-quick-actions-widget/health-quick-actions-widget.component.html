@@ -1,0 +1,28 @@
+<section class="quick-actions-widget" aria-labelledby="quick-actions-title">
+  <header>
+    <div>
+      <span>Accesos directos</span>
+      <h2 id="quick-actions-title">¿Qué quieres hacer?</h2>
+    </div>
+    <ion-icon name="grid-outline" aria-hidden="true" />
+  </header>
+
+  <div class="quick-actions-widget__grid">
+    @for (action of model.actions; track action.label) {
+      <a
+        class="quick-actions-widget__action"
+        [class]="'quick-actions-widget__action quick-actions-widget__action--' + action.tone"
+        [routerLink]="action.route"
+      >
+        <span class="quick-actions-widget__icon">
+          <ion-icon [name]="action.icon" aria-hidden="true" />
+        </span>
+        <span class="quick-actions-widget__copy">
+          <strong>{{ action.label }}</strong>
+          <small>{{ action.support }}</small>
+        </span>
+        <ion-icon name="chevron-forward-outline" aria-hidden="true" />
+      </a>
+    }
+  </div>
+</section>

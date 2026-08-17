@@ -1,0 +1,59 @@
+.wellness-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--health-spacing-2);
+  margin-block: var(--health-spacing-6) var(--health-spacing-8);
+}
+.wellness-summary div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--health-shape-large);
+  background: var(--health-color-primary-container);
+  color: var(--health-color-on-primary-container);
+}
+.wellness-summary span,
+.wellness-summary small {
+  font-size: 0.75rem;
+}
+.wellness-summary strong {
+  font-size: clamp(1.1rem, 4vw, 1.55rem);
+  overflow-wrap: anywhere;
+}
+.wellness-modules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--health-spacing-3);
+  margin-top: var(--health-spacing-3);
+}
+.wellness-section {
+  min-width: 0;
+}
+
+.wellness-section + .wellness-section {
+  margin-top: var(--health-spacing-8);
+}
+.wellness-modules--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wellness-error {
+  color: var(--health-color-error);
+}
+@media (max-width: 480px) {
+  .wellness-summary {
+    gap: var(--health-spacing-2);
+    margin-block: var(--health-spacing-5) var(--health-spacing-8);
+  }
+
+  .wellness-summary div {
+    padding: var(--health-spacing-3);
+  }
+  .wellness-summary strong {
+    font-size: 1.05rem;
+  }
+  .wellness-modules,
+  .wellness-modules--two {
+    grid-template-columns: 1fr;
+  }
+}

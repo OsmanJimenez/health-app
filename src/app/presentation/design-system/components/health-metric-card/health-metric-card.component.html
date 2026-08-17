@@ -1,0 +1,12 @@
+<article class="health-metric-card" [class]="'health-metric-card--' + tone">
+  <div class="health-metric-card__header">
+    <span>{{ label }}</span>
+    @if (icon) {
+      <ion-icon [name]="icon" aria-hidden="true" />
+    }
+  </div>
+  <strong>{{ value }}</strong>
+  @if (support) {
+    <small>{{ support }}</small>
+  }
+</article>

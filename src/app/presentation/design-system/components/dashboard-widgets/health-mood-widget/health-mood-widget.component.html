@@ -1,0 +1,44 @@
+<article class="mood">
+  <header>
+    <div>
+      <span>Bienestar emocional</span>
+      <h2>¿Cómo te sientes?</h2>
+    </div>
+    <app-health-share-button [text]="model.shareText" label="Copiar estado de ánimo" />
+  </header>
+  <div class="mood__picker" role="group" aria-label="Registrar estado de ánimo">
+    @for (mood of moods; track mood.value) {
+      <button
+        type="button"
+        [class.selected]="model.current === mood.value"
+        [attr.aria-pressed]="model.current === mood.value"
+        [attr.aria-label]="mood.label"
+        (click)="moodSelected.emit(mood.value)"
+      >
+        <span>{{ mood.emoji }}</span
+        ><small>{{ mood.label }}</small>
+      </button>
+    }
+  </div>
+  <div
+    class="mood__week"
+    role="img"
+    [attr.aria-label]="
+      model.average === null
+        ? 'Sin promedio semanal de estado de ánimo'
+        : 'Promedio semanal de estado de ánimo ' + model.average + ' de 5'
+    "
+  >
+    @for (day of model.days; track day.date) {
+      <span aria-hidden="true" [class.has-value]="day.value"
+        ><i [style.--mood]="day.value ?? 0"></i><small>{{ day.label }}</small></span
+      >
+    }
+  </div>
+  <a [routerLink]="model.route"
+    ><span>{{
+      model.average === null ? 'Sin promedio semanal' : 'Promedio semanal ' + model.average + '/5'
+    }}</span
+    ><ion-icon name="chevron-forward-outline"
+  /></a>
+</article>
