@@ -1,0 +1,16 @@
+# Health App
+
+> Aplicación Android en desarrollo para seguimiento nutricional personal. Permite registrar alimentos por fecha y momento de comida, consultar productos y revisar objetivos e historial; no diagnostica ni prescribe dietas.
+
+El MVP documentado usa Angular standalone, Ionic, Material Design 3, Capacitor y Supabase. Incluye autenticación, onboarding, catálogo global y productos personales, búsqueda, favoritos, registros recientes y diario. Cada registro conserva una instantánea de nombre, cantidad, unidad y nutrientes al guardarlo; editar o desactivar un producto no reescribe el historial.
+
+Los objetivos son opcionales y se versionan por fecha de vigencia. El seguimiento distingue valores desconocidos de cero y presenta tendencias descriptivas. La arquitectura separa dominio, datos y presentación. Antes de publicar, la documentación exige revisión legal, catálogo validado y firma Android; este índice no anuncia una distribución pública ni contiene datos personales de salud, recomendaciones médicas o valores nutricionales de ejemplo.
+
+## Documentación del proyecto
+
+- [README](https://github.com/OsmanJimenez/health-app/blob/main/README.md): alcance, funciones, arquitectura, estado y limitaciones.
+- [Arquitectura limpia](https://github.com/OsmanJimenez/health-app/blob/main/docs/architecture/ADR-001-clean-architecture.md): separación de capas.
+- [Diario de alimentación](https://github.com/OsmanJimenez/health-app/blob/main/docs/architecture/ADR-010-food-diary.md): diseño de registros.
+- [Instantáneas nutricionales](https://github.com/OsmanJimenez/health-app/blob/main/docs/diary/nutrition-snapshots.md): conservación histórica de registros.
+- [Versionado de objetivos](https://github.com/OsmanJimenez/health-app/blob/main/docs/nutrition-goals/versioning.md): tratamiento temporal de referencias elegidas por el usuario.
+- [Navegación](https://github.com/OsmanJimenez/health-app/blob/main/docs/architecture/ADR-013-primary-navigation-information-architecture.md): organización de Inicio, Bienestar, Diario, Productos y Perfil.
