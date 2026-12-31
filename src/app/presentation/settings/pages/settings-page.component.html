@@ -28,10 +28,7 @@
         <p class="settings-error" role="alert">{{ themeError() }}</p>
       }
       <h3>Color de acento</h3>
-      <app-health-palette-picker
-        [value]="theme.palette()"
-        (valueChange)="setPalette($event)"
-      />
+      <app-health-palette-picker [value]="theme.palette()" (valueChange)="setPalette($event)" />
       @if (savingPalette()) {
         <p role="status">Guardando color de acento…</p>
       }
