@@ -106,11 +106,7 @@ export class SaveThemePreferenceUseCase {
     private readonly repo: UserPreferencesRepository,
     private readonly clock: Clock,
   ) {}
-  async execute(
-    userId: UserId,
-    themePreference: ThemePreference,
-    cached?: UserPreferences | null,
-  ) {
+  async execute(userId: UserId, themePreference: ThemePreference, cached?: UserPreferences | null) {
     const persisted = await this.repo.findByUserId(userId);
     const existing = persisted ?? cached;
     const now = this.clock.now();
